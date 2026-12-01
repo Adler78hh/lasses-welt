@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mathe-Adventskalender</title>
+<meta name="theme-color" content="#1f3a30">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tafel: #2b4a3f;
+    --tafel-dunkel: #1f3a30;
+    --kreide: #f6efdc;
+    --kreide-blass: rgba(246, 239, 220, .16);
+    --rot: #e0483a;
+    --rot-hell: #f26b55;
+    --gold: #e9b44c;
+    --tanne: #2f7a4f;
+    --creme: #fbf4e6;
+    --text: #3b2a22;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,.7) 0 2px, transparent 3px) 0 0 / 46px 46px,
+      radial-gradient(circle at 70% 60%, rgba(255,255,255,.55) 0 1.5px, transparent 2.5px) 0 0 / 34px 34px,
+      linear-gradient(180deg, #f9e9e4 0%, var(--creme) 40%, #f3e7d2 100%);
+    background-color: var(--creme);
+    overflow-x: hidden;
+  }
+
+  /* ---------- Schneefall ---------- */
+  .schnee { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .flocke {
+    position: absolute; top: -20px; color: #fff;
+    text-shadow: 0 0 3px rgba(150, 170, 190, .6);
+    animation: fallen linear infinite;
+    user-select: none;
+  }
+  @keyframes fallen {
+    to { transform: translate3d(var(--drift, 30px), 110vh, 0) rotate(360deg); }
+  }
+
+  /* ---------- Kopf ---------- */
+  header {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 16px 8px;
+  }
+  .girlande { display: block; width: 100%; height: 70px; }
+  h1 {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    margin: 4px 0 0;
+    color: var(--rot);
+    letter-spacing: .5px;
+    text-shadow: 0 3px 0 #fff, 0 5px 0 rgba(0,0,0,.08);
+  }
+  h1 span { color: var(--tanne); }
+  .untertitel {
+    font-family: "Patrick Hand", cursive;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    margin: 4px 0 0;
+    color: #6b4f3f;
+  }
+  .heute {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: #fff;
+    border: 2px dashed var(--rot-hell);
+    font-weight: 700;
+    color: var(--rot);
+  }
+
+  /* ---------- Kalender ---------- */
+  main { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 18px 16px 60px; }
+  .kalender {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: minmax(150px, auto);
+    grid-auto-flow: dense;
+    gap: 14px;
+  }
+  @media (max-width: 860px) { .kalender { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 520px) {
+    .kalender { grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(128px, auto); gap: 10px; }
+  }
+
+  .tuer {
+    position: relative;
+    perspective: 900px;
+    border: 0; padding: 0; background: none;
+    cursor: pointer;
+    font: inherit;
+    transform: rotate(var(--neigung, 0deg));
+    transition: transform .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tuer.gross { grid-column: span 2; grid-row: span 2; }
+  .tuer.breit { grid-column: span 2; }
+  .tuer:hover:not(.zu), .tuer:focus-visible:not(.zu) { transform: rotate(0deg) scale(1.03); z-index: 3; }
+  .tuer:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 14px; }
+
+  .tafel {
+    position: absolute; inset: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: var(--tafel);
+    background-image:
+      var(--kritzel),
+      radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.07), transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(0,0,0,.2), transparent 60%);
+    background-size: 260px 260px, 100% 100%, 100% 100%;
+    background-position: var(--kritzel-pos, 0 0), 0 0, 0 0;
+    box-shadow: 0 6px 0 #173027, 0 10px 18px rgba(60, 30, 20, .25);
+    border: 3px solid #f2e6c9;
+    transform-origin: left center;
+    transition: transform .7s cubic-bezier(.4, .1, .3, 1);
+    backface-visibility: hidden;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  /* Tannenzweig-Ecken */
+  .tafel::before, .tafel::after {
+    content: ""; position: absolute; width: 70px; height: 70px; pointer-events: none;
+    background: var(--zweig) no-repeat center / contain;
+  }
+  .tafel::before { top: -14px; left: -14px; }
+  .tafel::after { bottom: -14px; right: -14px; transform: rotate(180deg); }
+  .tuer.gross .tafel::before, .tuer.gross .tafel::after { width: 110px; height: 110px; }
+  @media (max-width: 520px) {
+    .tafel::before, .tafel::after { width: 46px; height: 46px; top: -10px; left: -10px; }
+    .tafel::after { top: auto; left: auto; bottom: -10px; right: -10px; }
+  }
+
+  .kugel { width: 64%; max-width: 150px; margin-top: 0; flex: 0 0 auto; }
+  .tuer.gross .kugel { width: 52%; max-width: 230px; }
+  .tuer.breit .kugel { width: 34%; }
+  .kugel svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tuer:hover:not(.zu) .kugel svg, .tuer:focus-visible .kugel svg { animation: baumeln 1.6s ease-in-out infinite; transform-origin: 50% 0; }
+  @keyframes baumeln { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+  .spruch {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 600;
+    color: var(--kreide);
+    text-align: center;
+    line-height: 1.1;
+    padding: 2px 10px 12px;
+    font-size: clamp(.72rem, 1.6vw, .95rem);
+    margin-top: auto;
+  }
+  .tuer.gross .spruch { font-size: clamp(1rem, 2.6vw, 1.6rem); padding-bottom: 20px; }
+
+  /* Zustände */
+  .tuer.zu .tafel { filter: saturate(.6) brightness(.78); }
+  .tuer:not(.zu) .tafel { border-color: var(--gold); }
+  .schloss {
+    position: absolute; left: 8px; bottom: 8px;
+    font-size: .9rem; line-height: 1;
+    background: rgba(246, 239, 220, .9); border-radius: 999px; padding: 4px 6px;
+  }
+  .tuer.offen .tafel::after { display: none; }
+  .stern {
+    position: absolute; top: 8px; right: 10px;
+    color: var(--gold); font-size: 1.3rem;
+    text-shadow: 0 0 6px rgba(233, 180, 76, .7);
+  }
+  .tuer.wackeln { animation: wackeln .45s ease; }
+  @keyframes wackeln {
+    0%,100% { transform: rotate(var(--neigung,0deg)); }
+    20% { transform: rotate(-5deg); } 40% { transform: rotate(5deg); }
+    60% { transform: rotate(-3deg); } 80% { transform: rotate(3deg); }
+  }
+  .tuer.klapp .tafel { transform: rotateY(-100deg); }
+
+  /* ---------- Hinweis-Toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 50;
+    transform: translate(-50%, 140%);
+    background: #fff; color: var(--text);
+    border: 3px solid var(--rot-hell);
+    padding: 12px 20px; border-radius: 18px;
+    font-family: "Patrick Hand", cursive; font-size: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), visibility 0s .35s;
+    visibility: hidden;
+    max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.zeigen { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
+
+  /* ---------- Rätselseite ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 40;
+    background: rgba(40, 20, 15, .55);
+    backdrop-filter: blur(3px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  .overlay.offen { opacity: 1; pointer-events: auto; }
+  .seite {
+    position: relative;
+    width: min(760px, 100%);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background-color: var(--tafel);
+    background-image:
+      var(--kritzel),
+      radial-gradient(ellipse at 20% 0%, rgba(255,255,255,.08), transparent 55%),
+      radial-gradient(ellipse at 100% 100%, rgba(0,0,0,.25), transparent 60%);
+    background-size: 320px 320px, 100% 100%, 100% 100%;
+    color: var(--kreide);
+    border-radius: 22px;
+    border: 4px solid #f2e6c9;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    transform: scale(.85) rotate(-2deg);
+    transition: transform .45s cubic-bezier(.3, 1.4, .5, 1);
+  }
+  .overlay.offen .seite { transform: none; }
+  .rahmen {
+    margin: 22px;
+    border: 3px dotted rgba(246, 239, 220, .85);
+    border-radius: 6px;
+    padding: 28px 28px 24px;
+    position: relative;
+  }
+  @media (max-width: 520px) {
+    .rahmen { margin: 14px; padding: 22px 16px 18px; }
+  }
+  .weihnachtsstern {
+    position: absolute; top: -50px; left: -46px; width: 170px; pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,.25));
+  }
+  @media (max-width: 520px) { .weihnachtsstern { width: 120px; top: -38px; left: -34px; } }
+  .seite-kopf {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    padding-left: 92px; min-height: 70px;
+  }
+  @media (max-width: 520px) { .seite-kopf { padding-left: 70px; } }
+  .seite h2 {
+    font-family: "Fredoka", sans-serif; font-weight: 700;
+    font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+    margin: 6px 0 0; color: #fff;
+  }
+  .tag-marke {
+    font-family: "Patrick Hand", cursive; font-size: 1.1rem; color: var(--gold);
+    display: block; margin-bottom: 2px;
+  }
+  .deko-zahl {
+    font-family: "Fredoka", sans-serif; font-weight: 500;
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--kreide);
+    white-space: nowrap; line-height: 1;
+  }
+  .geschichte { font-size: clamp(1rem, 2.4vw, 1.12rem); line-height: 1.6; margin-top: 18px; }
+  .geschichte p { margin: 0 0 .25em; }
+  .geschichte p + p { text-indent: 1.2em; }
+  .geschichte p.neu { text-indent: 0; margin-top: .8em; }
+  .frage {
+    margin-top: 1.4em;
+    font-family: "Patrick Hand", cursive;
+    font-size: 1.5rem;
+    color: #fff;
+  }
+  .loesung-knopf {
+    margin-top: 18px;
+    font: 700 1rem "Nunito", sans-serif;
+    background: transparent; color: var(--kreide);
+    border: 2px dashed rgba(246, 239, 220, .7);
+    border-radius: 999px; padding: 8px 18px; cursor: pointer;
+  }
+  .loesung-knopf:hover { background: rgba(246, 239, 220, .1); }
+  .loesung {
+    margin-top: 14px; padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .2);
+    font-family: "Patrick Hand", cursive; font-size: 1.35rem; line-height: 1.4;
+  }
+  .loesung strong { color: var(--gold); font-weight: normal; }
+  .stift { display: block; width: 190px; margin: 14px 0 -6px auto; opacity: .85; }
+  .zu-knopf {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid var(--kreide); background: var(--rot);
+    color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer;
+    box-shadow: 0 3px 0 #9e2b20;
+  }
+  .leer { text-align: center; padding: 30px 0 10px; font-family: "Patrick Hand", cursive; font-size: 1.5rem; }
+
+  footer {
+    position: relative; z-index: 2;
+    text-align: center; font-family: "Patrick Hand", cursive; color: #8a6a57;
+    padding: 0 16px 30px; font-size: 1.1rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="schnee" aria-hidden="true"></div>
+
+<header>
+  <svg class="girlande" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 8 Q150 60 300 12 T600 12 T900 12 T1200 8" fill="none" stroke="#2f7a4f" stroke-width="16" stroke-linecap="round"/>
+    <path d="M0 8 Q150 60 300 12 T600 12 T900 12 T1200 8" fill="none" stroke="#3f9563" stroke-width="7" stroke-dasharray="3 9" stroke-linecap="round"/>
+    <g id="lichter"></g>
+  </svg>
+  <h1>Mathe-<span>Advents</span>kalender</h1>
+  <p class="untertitel">24 knifflige Rätsel bis Heiligabend</p>
+  <div class="heute" id="heute"></div>
+</header>
+
+<main>
+  <div class="kalender" id="kalender"></div>
+</main>
+
+<footer>Jeden Tag darf ein neues Türchen geöffnet werden – alle früheren bleiben offen. ✨</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="seite-titel">
+  <div class="seite" id="seite">
+    <button class="zu-knopf" id="zu" aria-label="Schließen">×</button>
+    <div class="rahmen" id="rahmen"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   INHALTE – hier werden die Türchen befüllt.
+   spruch : Text unter der Kugel auf dem Türchen (\n = Zeilenumbruch)
+   titel  : Überschrift des Rätsels
+   deko   : große Kontur-Zahl oben rechts (z. B. "8 × 8")
+   absaetze: Absätze der Geschichte; "§" am Anfang = neuer Abschnitt ohne Einrückung
+   frage  : Schlussfrage
+   loesung: (optional) wird erst auf Knopfdruck gezeigt
+   ===================================================================== */
+const TUERCHEN = {
+  1: {
+    spruch: "Erst die Arbeit,\ndann die Geschenke",
+    titel: "Achtmal die Acht",
+    deko: "8 × 8",
+    absaetze: [
+      "Luis wünscht sich zu Weihnachten mehrere Tiermodelle, die ihm noch in seinem Spielzoo fehlen.",
+      "»Wie viele brauchst du denn noch, bis der Zoo komplett ist?«, fragt ihn seine Mutter, die als Mathematiklehrerin an seiner Schule tätig ist.",
+      "»Acht Stück«, antwortet Luis kleinlaut. »Aber ich würde mich auch schon über die Hälfte freuen.«",
+      "Die Mutter denkt eine Weile nach, dann sagt sie: »Du bekommst alle acht. Aber nur, wenn du vorher acht Achten durch Pluszeichen so miteinander verbindest, dass die Summe am Ende genau 1000 ergibt. Dabei darfst du die Achten vor dem Addieren nach Belieben zu mehrstelligen Zahlen verbinden.«",
+      "Schon nach einer knappen halben Stunde präsentiert Luis seiner Mutter die Lösung."
+    ],
+    frage: "Wie lautet die?",
+    loesung: "<strong>888 + 88 + 8 + 8 + 8 = 1000</strong><br>Das sind genau acht Achten: drei in der 888, zwei in der 88 und noch drei einzelne."
+  }
+};
+
+/* ---------- Datum: welche Türchen sind schon frei? ----------
+   Zum Ausprobieren: ?datum=2026-12-06 an die Adresse hängen. */
+function heutigesDatum() {
+  const p = new URLSearchParams(location.search).get("datum");
+  if (p && /^\d{4}-\d{2}-\d{2}$/.test(p)) {
+    const [j, m, t] = p.split("-").map(Number);
+    return new Date(j, m - 1, t);
+  }
+  return new Date();
+}
+const HEUTE = heutigesDatum();
+function freiBis() {
+  const m = HEUTE.getMonth(), t = HEUTE.getDate();
+  if (m === 11) return Math.min(t, 24);   // Dezember
+  if (m === 0) return 24;                  // im Januar ist noch alles offen
+  return 0;                                // sonst: Geduld!
+}
+const FREI = freiBis();
+
+/* ---------- Geöffnete Türchen merken (nur auf diesem Gerät) ---------- */
+const SPEICHER = "mathe-advent-" + HEUTE.getFullYear();
+function geoeffnet() {
+  try { return new Set(JSON.parse(localStorage.getItem(SPEICHER) || "[]")); } catch (e) { return new Set(); }
+}
+function merke(n) {
+  const s = geoeffnet(); s.add(n);
+  try { localStorage.setItem(SPEICHER, JSON.stringify([...s])); } catch (e) {}
+}
+
+/* ---------- Zufall mit festem Startwert: Anordnung bleibt jedes Jahr gleich ---------- */
+function zufall(seed) {
+  return function () {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const rnd = zufall(HEUTE.getFullYear() * 31 + 24);
+
+/* ---------- Grafiken ---------- */
+const KRITZEL_SVG = `<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'>
+<g fill='none' stroke='rgba(246,239,220,.13)' stroke-width='1.6' stroke-linecap='round' font-family='Comic Sans MS,cursive' font-size='15'>
+<path d='M20 200 L20 120 M14 128 L20 118 L26 128 M12 190 L110 190 M100 184 L112 190 L100 196'/>
+<path d='M24 186 Q60 180 90 130'/>
+<path d='M150 40 L210 40 L180 90 Z'/>
+<path d='M182 160 m-14 0 a14 8 0 1 0 28 0 a14 8 0 1 0 -28 0 M196 160 a14 8 0 1 0 28 0 a14 8 0 1 0 -28 0'/>
+<path d='M140 230 L230 230 M150 230 L150 200 L220 200 L220 230'/>
+</g>
+<g fill='rgba(246,239,220,.14)' font-family='Comic Sans MS,cursive' font-size='15'>
+<text x='16' y='40'>A = ½·g·h</text>
+<text x='40' y='80'>a² + b²</text>
+<text x='130' y='130'>V = s³</text>
+<text x='70' y='250'>π ≈ 3,14</text>
+</g></svg>`;
+const ZWEIG_SVG = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<g stroke-linecap='round'>
+<path d='M8 8 Q40 30 80 80' stroke='#6b4a2f' stroke-width='3' fill='none'/>
+${Array.from({length: 14}, (_, i) => {
+  const t = i / 14, x = 8 + 72 * t, y = 8 + 72 * t * t * .6 + 72 * t * .4;
+  const c = i % 2 ? '#2f7a4f' : '#3f9563';
+  return `<path d='M${x} ${y} l${-14 + i * .3} ${12 - i * .2} M${x} ${y} l${12 - i * .2} ${-13 + i * .3} M${x} ${y} l${-6} ${16} M${x} ${y} l${16} ${-6}' stroke='${c}' stroke-width='2.4'/>`;
+}).join('')}
+<circle cx='42' cy='46' r='5' fill='#e0483a'/><circle cx='50' cy='40' r='4' fill='#c73527'/>
+</g></svg>`;
+document.documentElement.style.setProperty("--kritzel", `url("data:image/svg+xml,${encodeURIComponent(KRITZEL_SVG)}")`);
+document.documentElement.style.setProperty("--zweig", `url("data:image/svg+xml,${encodeURIComponent(ZWEIG_SVG)}")`);
+
+function schneeflocke(x, y, r) {
+  let d = "";
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3, c = Math.cos(a), s = Math.sin(a);
+    const ex = x + c * r, ey = y + s * r;
+    d += `M${x} ${y}L${ex.toFixed(1)} ${ey.toFixed(1)}`;
+    // kleine Seitenäste
+    const mx = x + c * r * .6, my = y + s * r * .6;
+    for (const w of [0.6, -0.6]) {
+      const aa = a + w;
+      d += `M${mx.toFixed(1)} ${my.toFixed(1)}l${(Math.cos(aa) * r * .35).toFixed(1)} ${(Math.sin(aa) * r * .35).toFixed(1)}`;
+    }
+  }
+  return `<path d="${d}" stroke="#fbe3d6" stroke-width="2.2" stroke-linecap="round" fill="none"/>`;
+}
+
+function kugel(n) {
+  const id = "k" + n;
+  return `<svg viewBox="0 0 200 250" role="img" aria-label="Christbaumkugel ${n}">
+    <defs>
+      <radialGradient id="${id}" cx="38%" cy="35%" r="70%">
+        <stop offset="0" stop-color="#f7735c"/>
+        <stop offset=".55" stop-color="#e0483a"/>
+        <stop offset="1" stop-color="#b8302a"/>
+      </radialGradient>
+      <linearGradient id="${id}g" x1="0" x2="1">
+        <stop offset="0" stop-color="#c98a2e"/><stop offset=".5" stop-color="#f5cf74"/><stop offset="1" stop-color="#c98a2e"/>
+      </linearGradient>
+    </defs>
+    <line x1="100" y1="-60" x2="100" y2="44" stroke="#f3e7cf" stroke-width="2.5"/>
+    <circle cx="100" cy="50" r="9" fill="none" stroke="#d9733a" stroke-width="4"/>
+    <rect x="84" y="56" width="32" height="20" rx="4" fill="url(#${id}g)"/>
+    <circle cx="100" cy="155" r="85" fill="url(#${id})"/>
+    <path d="M42 120 A70 70 0 0 1 120 82 A80 80 0 0 0 52 160 Z" fill="#fff" opacity=".13"/>
+    ${schneeflocke(52, 112, 15)}${schneeflocke(150, 110, 15)}
+    ${schneeflocke(46, 200, 13)}${schneeflocke(152, 200, 13)}${schneeflocke(100, 228, 11)}
+    <text x="100" y="${n > 9 ? 183 : 186}" text-anchor="middle"
+      font-family="Fredoka, Nunito, sans-serif" font-weight="600"
+      font-size="${n > 9 ? 84 : 96}" fill="#fdf6e9"
+      stroke="#b8302a" stroke-width="1.5" paint-order="stroke">${n}</text>
+  </svg>`;
+}
+
+const WEIHNACHTSSTERN = `<svg class="weihnachtsstern" viewBox="0 0 200 200" aria-hidden="true">
+  <g transform="translate(100 100)">
+    ${[20, 92, 164, 236, 308].map(a => `<path transform="rotate(${a + 36})" d="M0 0 C 22 -18 26 -60 0 -90 C -26 -60 -22 -18 0 0Z" fill="#3f8f5a"/>`).join("")}
+    ${[0, 72, 144, 216, 288].map(a => `<g transform="rotate(${a})"><path d="M0 0 C 26 -20 30 -66 0 -96 C -30 -66 -26 -20 0 0Z" fill="#e8524a"/>
+      <path d="M0 -6 L0 -86 M0 -30 l-12 -14 M0 -30 l12 -14 M0 -55 l-10 -12 M0 -55 l10 -12" stroke="#b8302a" stroke-width="2" fill="none" stroke-linecap="round"/></g>`).join("")}
+    <circle r="8" fill="#e9b44c"/><circle r="3" fill="#c98a2e"/>
+  </g>
+</svg>`;
+
+const STIFT = `<svg class="stift" viewBox="0 0 220 60" aria-hidden="true">
+  <g fill="none" stroke="#f6efdc" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 30 L40 16 L200 16 L200 44 L40 44 Z"/>
+    <path d="M40 16 L40 44 M180 16 L180 44 M10 30 L22 24.5 L22 35.5 Z"/>
+    <path d="M60 23 L170 23 M60 37 L170 37" opacity=".5"/>
+  </g>
+</svg>`;
+
+/* ---------- Kalender aufbauen ---------- */
+const kalender = document.getElementById("kalender");
+const zahlen = Array.from({length: 24}, (_, i) => i + 1);
+for (let i = zahlen.length - 1; i > 0; i--) {
+  const j = Math.floor(rnd() * (i + 1));
+  [zahlen[i], zahlen[j]] = [zahlen[j], zahlen[i]];
+}
+// ein paar große und breite Türchen, damit es lebendig aussieht
+const formen = {};
+zahlen.forEach((n, i) => {
+  if (n === 24 || n === 1 || n === 6 || n === 13) formen[n] = "gross";
+  else if (rnd() < 0.18) formen[n] = "breit";
+});
+
+function baueTuerchen() {
+  const offen = geoeffnet();
+  kalender.innerHTML = "";
+  zahlen.forEach((n) => {
+    const t = TUERCHEN[n] || {};
+    const b = document.createElement("button");
+    b.className = "tuer " + (formen[n] || "") + (n > FREI ? " zu" : "") + (offen.has(n) ? " offen" : "");
+    b.style.setProperty("--neigung", ((rnd() - .5) * 4).toFixed(2) + "deg");
+    b.setAttribute("aria-label", `Türchen ${n}` + (n > FREI ? " (noch verschlossen)" : ""));
+    b.dataset.n = n;
+    b.innerHTML = `<div class="tafel" style="--kritzel-pos:${Math.floor(rnd() * 260)}px ${Math.floor(rnd() * 260)}px">
+        <div class="kugel">${kugel(n)}</div>
+        ${t.spruch ? `<div class="spruch">${t.spruch.replace(/\n/g, "<br>")}</div>` : ""}
+        ${n > FREI ? `<span class="schloss" aria-hidden="true">🔒</span>` : ""}
+        ${offen.has(n) ? `<span class="stern" aria-hidden="true">★</span>` : ""}
+      </div>`;
+    b.addEventListener("click", () => klick(b, n));
+    kalender.appendChild(b);
+  });
+}
+
+/* ---------- Interaktion ---------- */
+const overlay = document.getElementById("overlay");
+const rahmen = document.getElementById("rahmen");
+const toast = document.getElementById("toast");
+let toastTimer;
+
+function zeigeToast(text) {
+  toast.textContent = text;
+  toast.classList.add("zeigen");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("zeigen"), 2600);
+}
+
+function klick(b, n) {
+  if (n > FREI) {
+    b.classList.remove("wackeln"); void b.offsetWidth; b.classList.add("wackeln");
+    const warten = HEUTE.getMonth() === 11 ? n - HEUTE.getDate() : null;
+    zeigeToast(warten && warten > 0
+      ? `Psst! Türchen ${n} öffnet sich erst am ${n}. Dezember – noch ${warten} ${warten === 1 ? "Tag" : "Tage"} Geduld! 🎄`
+      : `Türchen ${n} öffnet sich am ${n}. Dezember. 🎄`);
+    return;
+  }
+  b.classList.add("klapp");
+  setTimeout(() => { oeffne(n); b.classList.remove("klapp"); }, 450);
+}
+
+function oeffne(n) {
+  const t = TUERCHEN[n];
+  merke(n);
+  if (!t || !t.titel) {
+    rahmen.innerHTML = `${WEIHNACHTSSTERN}
+      <div class="seite-kopf"><div><span class="tag-marke">${n}. Dezember</span>
+      <h2 id="seite-titel">Türchen ${n}</h2></div></div>
+      <p class="leer">Hier wohnt bald ein neues Rätsel … 🎁</p>${STIFT}`;
+  } else {
+    const absaetze = t.absaetze.map(a =>
+      `<p class="${a.startsWith("§") ? "neu" : ""}">${a.replace(/^§/, "")}</p>`).join("");
+    rahmen.innerHTML = `${WEIHNACHTSSTERN}
+      <div class="seite-kopf">
+        <div><span class="tag-marke">${n}. Dezember</span><h2 id="seite-titel">${t.titel}</h2></div>
+        ${t.deko ? `<div class="deko-zahl" aria-hidden="true">${t.deko}</div>` : ""}
+      </div>
+      <div class="geschichte">${absaetze}</div>
+      <p class="frage">${t.frage || ""}</p>
+      ${t.loesung ? `<button class="loesung-knopf" id="loesung-knopf">Lösung zeigen</button>
+        <div class="loesung" id="loesung" hidden>${t.loesung}</div>` : ""}
+      ${STIFT}`;
+    const lk = document.getElementById("loesung-knopf");
+    if (lk) lk.addEventListener("click", () => {
+      const l = document.getElementById("loesung");
+      l.hidden = !l.hidden;
+      lk.textContent = l.hidden ? "Lösung zeigen" : "Lösung verstecken";
+    });
+  }
+  document.getElementById("seite").scrollTop = 0;
+  overlay.classList.add("offen");
+  document.getElementById("zu").focus();
+  baueTuerchenNeu = true;
+}
+
+let baueTuerchenNeu = false;
+function schliessen() {
+  overlay.classList.remove("offen");
+  if (baueTuerchenNeu) {
+    // Stern auf dem gerade geöffneten Türchen ergänzen, ohne neu zu mischen
+    const offen = geoeffnet();
+    kalender.querySelectorAll(".tuer").forEach(b => {
+      const n = +b.dataset.n;
+      if (offen.has(n) && !b.classList.contains("offen")) {
+        b.classList.add("offen");
+        const s = document.createElement("span");
+        s.className = "stern"; s.setAttribute("aria-hidden", "true"); s.textContent = "★";
+        b.querySelector(".tafel").appendChild(s);
+      }
+    });
+    baueTuerchenNeu = false;
+  }
+}
+document.getElementById("zu").addEventListener("click", schliessen);
+overlay.addEventListener("click", e => { if (e.target === overlay) schliessen(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") schliessen(); });
+
+/* ---------- Kopfzeile ---------- */
+const heuteEl = document.getElementById("heute");
+if (HEUTE.getMonth() === 11 && HEUTE.getDate() <= 24) {
+  const rest = 24 - HEUTE.getDate();
+  heuteEl.textContent = rest === 0
+    ? "Heute ist Heiligabend – alle Türchen sind offen! 🎄"
+    : `Heute ist der ${HEUTE.getDate()}. Dezember – noch ${rest} ${rest === 1 ? "Tag" : "Tage"} bis Heiligabend`;
+} else if (FREI === 24) {
+  heuteEl.textContent = "Alle 24 Türchen sind offen – frohe Weihnachten! 🎄";
+} else {
+  heuteEl.textContent = "Ab dem 1. Dezember geht's los!";
+}
+
+/* Lichterkette an der Girlande */
+const lichter = document.getElementById("lichter");
+const farben = ["#e0483a", "#e9b44c", "#4da3d9", "#f26b55", "#8fd16a"];
+const pfad = document.querySelector(".girlande path");
+const laenge = pfad.getTotalLength();
+for (let i = 0; i < 24; i++) {
+  const pt = pfad.getPointAtLength((i + .5) / 24 * laenge);
+  lichter.insertAdjacentHTML("beforeend",
+    `<ellipse cx="${pt.x.toFixed(1)}" cy="${(pt.y + 11).toFixed(1)}" rx="5" ry="8" fill="${farben[i % farben.length]}">
+       <animate attributeName="opacity" values="1;.45;1" dur="${(1.4 + (i % 4) * .4).toFixed(1)}s" repeatCount="indefinite"/>
+     </ellipse>`);
+}
+
+/* Schneefall */
+const schnee = document.querySelector(".schnee");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  for (let i = 0; i < 36; i++) {
+    const f = document.createElement("span");
+    f.className = "flocke";
+    f.textContent = ["❄", "❅", "•", "❆"][i % 4];
+    f.style.left = (Math.random() * 100) + "vw";
+    f.style.fontSize = (8 + Math.random() * 14) + "px";
+    f.style.opacity = (.5 + Math.random() * .5).toFixed(2);
+    f.style.animationDuration = (9 + Math.random() * 12) + "s";
+    f.style.animationDelay = (-Math.random() * 20) + "s";
+    f.style.setProperty("--drift", ((Math.random() - .5) * 120) + "px");
+    schnee.appendChild(f);
+  }
+}
+
+baueTuerchen();
+</script>
+</body>
+</html>
