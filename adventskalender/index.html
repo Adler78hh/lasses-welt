@@ -272,7 +272,45 @@
     font-size: 1.5rem;
     color: #fff;
   }
-  .stift { display: block; width: 190px; margin: 14px 0 -6px auto; opacity: .85; }
+  .bild { display: block; width: 190px; max-width: 45%; margin: 14px 0 -6px auto; opacity: .9; }
+  .bild.klein { width: 120px; }
+  .frage-zeile { white-space: nowrap; letter-spacing: .5px; }
+
+  /* Seite im Stil "rot": rote Karte auf goldgelbem Grund */
+  .seite.rot {
+    background-color: #f0b95f;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,.75) 0 2px, transparent 3px),
+      radial-gradient(circle, rgba(255,255,255,.5) 0 1.5px, transparent 2.5px);
+    background-size: 70px 70px, 43px 43px;
+    background-position: 0 0, 20px 30px;
+    border-color: #f7dca4;
+  }
+  .seite.rot .rahmen {
+    margin: 36px 34px;
+    background: linear-gradient(160deg, #a83350, #8d2236);
+    border-color: rgba(247, 220, 164, .9);
+    box-shadow: 0 0 0 14px #9a2a42;
+  }
+  /* Seite im Stil "rahmen": Tafel mit rot-goldenem Rahmen auf Schneeflocken-Grund */
+  .seite.eingerahmt {
+    background-color: #e7e3df;
+    background-image: var(--flocken);
+    background-size: 120px 120px;
+    border-color: #f4f1ec;
+  }
+  .seite.eingerahmt .rahmen {
+    margin: 34px;
+    border: 0; border-radius: 2px;
+    background-color: var(--tafel);
+    background-image: radial-gradient(ellipse at 30% 10%, rgba(255,255,255,.08), transparent 60%);
+    box-shadow: 0 0 0 4px #d9b25a, 0 0 0 11px #9a2a42, 0 0 0 13px #d9b25a, 0 0 0 16px #9a2a42;
+  }
+  @media (max-width: 520px) {
+    .seite.rot .rahmen { margin: 26px 22px; box-shadow: 0 0 0 10px #9a2a42; }
+    .seite.eingerahmt .rahmen { margin: 26px 22px; }
+  }
+  .seite.rot .weihnachtsstern, .seite.eingerahmt .weihnachtsstern { width: 110px; top: -24px; left: -20px; }
   .zu-knopf {
     position: absolute; top: 10px; right: 10px; z-index: 2;
     width: 40px; height: 40px; border-radius: 50%;
@@ -326,13 +364,16 @@
    titel  : Überschrift des Rätsels
    deko   : große Kontur-Zahl oben rechts (z. B. "8 × 8")
    absaetze: Absätze der Geschichte; "§" am Anfang = neuer Abschnitt ohne Einrückung
-   frage  : Schlussfrage
+   frage  : Schlussfrage (optional)
+   stil   : "tafel" (grün, gepunktet), "rot" (rote Karte auf Gelb) oder "rahmen" (Tafel mit rot-goldenem Rahmen)
+   bild   : Kreidezeichnung unten rechts: stift, apfel, wecker, birne, fragezeichen
    ===================================================================== */
 const TUERCHEN = {
   1: {
     spruch: "Erst die Arbeit,\ndann die Geschenke",
     titel: "Achtmal die Acht",
     deko: "8 × 8",
+    stil: "tafel", bild: "stift",
     absaetze: [
       "Luis wünscht sich zu Weihnachten mehrere Tiermodelle, die ihm noch in seinem Spielzoo fehlen.",
       "»Wie viele brauchst du denn noch, bis der Zoo komplett ist?«, fragt ihn seine Mutter, die als Mathematiklehrerin an seiner Schule tätig ist.",
@@ -341,6 +382,58 @@ const TUERCHEN = {
       "Schon nach einer knappen halben Stunde präsentiert Luis seiner Mutter die Lösung."
     ],
     frage: "Wie lautet die?"
+  },
+  2: {
+    spruch: "Geschenke\nfür die Kinder",
+    titel: "Ein Apfel zu wenig",
+    stil: "rot", bild: "apfel",
+    absaetze: [
+      "Der Weihnachtsmann hat ein Problem: Er hat für die Kinder von Familie Meyer fünf Äpfel mitgebracht und leider zu spät bemerkt, dass es nicht fünf, sondern sechs Kinder sind.",
+      "»Was machen wir jetzt?«, fragt er Knecht Ruprecht. Der überlegt kurz, dann sagt er: »Wir werden die Äpfel zerschneiden müssen.«",
+      "»Stimmt«, sagt der Weihnachtsmann. »Wir schneiden jeden Apfel in sechs gleiche Teile. Dann haben wir insgesamt dreißig Stücke, und von denen bekommt jedes Kind fünf. So kommt keines zu kurz.«",
+      "»Aber es ist gar nicht nötig, sie derart zu zerstückeln«, sagt Ruprecht. »Es reicht völlig, jeden Apfel in nicht mehr als drei Teile zu zerlegen.«",
+      "Der Weihnachtsmann zieht die Stirn kraus. »Verstehe ich jetzt nicht.«"
+    ],
+    frage: "Kannst du ihm helfen?"
+  },
+  3: {
+    spruch: "Zahlenspielereien",
+    titel: "Die 1-Minuten-Aufgabe",
+    stil: "rahmen", bild: "wecker",
+    absaetze: [
+      "Während der gemeinsam mit dem Weihnachtsmann unternommenen langen Fahrten im Rentierschlitten zu den Kindern dieser Welt wird es Knecht Ruprecht manchmal doch recht langweilig. Dann vertreibt der Weihnachtsmann ihm oft mit einer Rechenaufgabe die Zeit. So wie mit der folgenden, zu deren Lösung man, wenn man vorher etwas nachdenkt, nicht einmal eine Minute braucht:",
+      "§»Finde alle zehnstelligen Primzahlen, die die zehn Ziffern 0, 1, 2, 3, 4, 5, 6, 7, 8 und 9 enthalten.«",
+      "§Kleiner Tipp: Man muss für die Lösung gar nicht viel rechnen."
+    ]
+  },
+  4: {
+    spruch: "Guten Appetit!",
+    titel: "Die Weihnachtssuppe",
+    stil: "tafel", bild: "fragezeichen",
+    absaetze: [
+      "Am Mittwoch vor Weihnachten können die Besucher der Innenstadt an einem von der Gemeinschaft der Ladeninhaber finanzierten Stand Suppe essen, ohne dafür bezahlen zu müssen. Die Suppe mit einem Gewicht von 50 Kilo hat einen Wassergehalt von 94 Prozent, der Rest sind Nudeln und Grünzeug. Plötzlich ergießt sich ein gewaltiger Regenschauer über die Stadt. Alle Besucher und Standinhaber stellen sich irgendwo unter, niemand denkt an die Suppe. Als der Regen endlich aufhört, hat sich deren Wassergehalt auf 96 Prozent erhöht."
+    ],
+    frage: "Wie viel wiegt die Suppe nun?"
+  },
+  5: {
+    spruch: "Mit dem Weihnachtsmann\nauf Tour",
+    titel: "Die beiden Fähren",
+    stil: "rot", bild: "birne",
+    absaetze: [
+      "Auf ihrer Schlittenfahrt kommen der Weihnachtsmann und Knecht Ruprecht an einen breiten Fluss. Um ihn zu überqueren, müssen sie eine von zwei Fähren benutzen, die im Gegenverkehr zwischen beiden Ufern pendeln.",
+      "Nachdem sie eines der beiden Boote betreten haben, erkundigt sich Knecht Ruprecht bei dessen Steuermann: »Wie breit ist eigentlich der Fluss?«",
+      "Der Mann schmunzelt und antwortet: »Beide Fähren sind um 10 Uhr gleichzeitig vom linken beziehungsweise rechten Ufer abgefahren. Unsere ist die langsamere von beiden, deshalb werden wir der anderen schon vor der Flussmitte, nämlich nach 400 Meter Strecke, begegnen. Am Ziel angekommen, machen beide Fähren jeweils eine fünfminütige Pause zum Ein- und Aussteigen. Danach fahren sie wieder zurück, und dabei werden wir der anderen Fähre schon 200 Meter nach dem Ablegen begegnen.«",
+      "§»Daraus lässt sich doch ganz einfach die Breite des Flusses errechnen, oder?«"
+    ]
+  },
+  6: {
+    spruch: "Nicht schwierig",
+    titel: "Nächste Zahl?",
+    stil: "rahmen", bild: "fragezeichen",
+    absaetze: [
+      "Die Schmach, ohne Finn nicht weitergekommen zu sein, will Levin nicht auf sich sitzen lassen. Deshalb nimmt er ein Blatt Papier zur Hand und schreibt darauf <span class=\"frage-zeile\">2 4 1 2 5 8 8 3 7 2 3 6</span>.",
+      "§Den Zettel hält er Finn vor die Nase und fragt: »Wie könnte die nächste Zahl heißen?«"
+    ]
   }
 };
 
@@ -464,13 +557,67 @@ const WEIHNACHTSSTERN = `<svg class="weihnachtsstern" viewBox="0 0 200 200" aria
   </g>
 </svg>`;
 
-const STIFT = `<svg class="stift" viewBox="0 0 220 60" aria-hidden="true">
+const STIFT = `<svg class="bild" viewBox="0 0 220 60" aria-hidden="true">
   <g fill="none" stroke="#f6efdc" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
     <path d="M10 30 L40 16 L200 16 L200 44 L40 44 Z"/>
     <path d="M40 16 L40 44 M180 16 L180 44 M10 30 L22 24.5 L22 35.5 Z"/>
     <path d="M60 23 L170 23 M60 37 L170 37" opacity=".5"/>
   </g>
 </svg>`;
+const KREIDE = 'fill="none" stroke="#f6efdc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+const BILDER = {
+  stift: STIFT,
+  apfel: `<svg class="bild klein" viewBox="0 0 120 130" aria-hidden="true"><g ${KREIDE}>
+    <path d="M60 34 C40 18 12 28 12 62 C12 96 38 120 60 108 C82 120 108 96 108 62 C108 28 80 18 60 34Z"/>
+    <path d="M60 34 C58 24 60 14 66 6"/>
+    <path d="M62 22 C74 8 92 10 96 16 C86 26 72 28 62 22Z"/>
+    <path d="M28 58 C30 46 38 40 46 40" opacity=".7"/></g></svg>`,
+  wecker: `<svg class="bild klein" viewBox="0 0 140 150" aria-hidden="true"><g ${KREIDE}>
+    <circle cx="70" cy="80" r="50"/><circle cx="70" cy="80" r="40"/>
+    ${Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6;
+      return `<path d="M${(70 + Math.cos(a) * 33).toFixed(1)} ${(80 + Math.sin(a) * 33).toFixed(1)}L${(70 + Math.cos(a) * 38).toFixed(1)} ${(80 + Math.sin(a) * 38).toFixed(1)}"/>`; }).join("")}
+    <path d="M70 80 L70 56 M70 80 L86 90"/>
+    <path d="M30 42 A18 18 0 0 1 52 26 Z M110 42 A18 18 0 0 0 88 26 Z"/>
+    <path d="M70 30 L70 22 M62 20 L78 20"/>
+    <path d="M38 122 L28 138 M102 122 L112 138"/></g></svg>`,
+  birne: `<svg class="bild klein" viewBox="0 0 140 150" aria-hidden="true"><g ${KREIDE}>
+    <path d="M52 96 C52 80 34 72 34 50 A36 36 0 0 1 106 50 C106 72 88 80 88 96 Z"/>
+    <path d="M54 104 H86 M56 112 H84 M62 120 H78"/>
+    <path d="M60 96 C60 80 62 66 70 60 C78 66 80 80 80 96" opacity=".7"/>
+    <path d="M70 4 V-2 M22 18 L14 10 M118 18 L126 10 M10 52 H2 M130 52 H138" transform="translate(0 4)"/></g></svg>`,
+  fragezeichen: `<svg class="bild klein" viewBox="0 0 140 120" aria-hidden="true">
+    <g fill="none" stroke="#f6efdc" stroke-width="2.4" font-family="Fredoka, Nunito, sans-serif" font-weight="600">
+      <text x="10" y="100" font-size="96" transform="rotate(-14 40 70)">?</text>
+      <text x="74" y="86" font-size="66" transform="rotate(12 96 60)">?</text>
+    </g></svg>`
+};
+
+const EUKALYPTUS = `<svg class="weihnachtsstern" viewBox="0 0 160 160" aria-hidden="true">
+  <g fill="none" stroke="#a7705a" stroke-width="2.5" stroke-linecap="round">
+    <path d="M30 150 C50 110 70 70 120 20"/><path d="M62 92 C80 84 100 82 120 86"/><path d="M50 116 C40 96 32 80 30 60"/>
+  </g>
+  ${[[120,20,11],[106,36,10],[92,52,12],[78,70,11],[120,86,10],[102,84,11],[30,60,10],[36,82,11],[44,102,10],[58,128,9]]
+    .map(([x, y, r], i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${i % 2 ? "#6fa58a" : "#5a9478"}" opacity=".95"/>`).join("")}
+</svg>`;
+const KUGELZWEIG = `<svg class="weihnachtsstern" viewBox="0 0 160 160" aria-hidden="true">
+  <g stroke-linecap="round">
+    <path d="M20 150 C30 110 40 80 44 50" stroke="#3d7a52" stroke-width="3" fill="none"/>
+    ${[[44,50,-30],[40,74,-50],[34,98,-40],[30,120,-60],[46,64,30],[42,90,40],[36,112,30]].map(([x, y, w]) =>
+      `<ellipse cx="${x}" cy="${y}" rx="7" ry="20" transform="rotate(${w} ${x} ${y})" fill="#4b9466"/>`).join("")}
+    <path d="M96 0 V40" stroke="#f3e7cf" stroke-width="1.5"/>
+    <rect x="89" y="38" width="14" height="9" rx="2" fill="#e9b44c"/>
+    <circle cx="96" cy="72" r="28" fill="#e0483a"/>
+    ${schneeflocke(96, 72, 16)}
+  </g>
+</svg>`;
+const SCHMUCK = { tafel: WEIHNACHTSSTERN, rot: EUKALYPTUS, rahmen: KUGELZWEIG };
+const STILKLASSE = { tafel: "", rot: "rot", rahmen: "eingerahmt" };
+const FLOCKEN_SVG = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'>
+  <g transform='translate(30 30)'>${schneeflocke(0, 0, 16).replace(/#fbe3d6/, "#ffffff")}</g>
+  <g transform='translate(90 86)'>${schneeflocke(0, 0, 12).replace(/#fbe3d6/, "#ffffff")}</g>
+  <circle cx='86' cy='22' r='3' fill='#fff'/><circle cx='22' cy='96' r='2.5' fill='#fff'/></svg>`.replace(/"/g, "'");
+document.documentElement.style.setProperty("--flocken", `url("data:image/svg+xml,${encodeURIComponent(FLOCKEN_SVG)}")`);
+
 
 /* ---------- Kalender aufbauen ---------- */
 const kalender = document.getElementById("kalender");
@@ -527,10 +674,12 @@ function klick(b, n) {
   setTimeout(() => { oeffne(n); b.classList.remove("klapp"); }, 450);
 }
 
+const seiteEl = document.getElementById("seite");
 function oeffne(n) {
   const t = TUERCHEN[n];
   merke(n);
   if (!t || !t.titel) {
+    seiteEl.className = "seite";
     rahmen.innerHTML = `${WEIHNACHTSSTERN}
       <div class="seite-kopf"><div><span class="tag-marke">${n}. Dezember</span>
       <h2 id="seite-titel">Türchen ${n}</h2></div></div>
@@ -538,14 +687,16 @@ function oeffne(n) {
   } else {
     const absaetze = t.absaetze.map(a =>
       `<p class="${a.startsWith("§") ? "neu" : ""}">${a.replace(/^§/, "")}</p>`).join("");
-    rahmen.innerHTML = `${WEIHNACHTSSTERN}
+    const stil = t.stil || "tafel";
+    seiteEl.className = "seite " + (STILKLASSE[stil] || "");
+    rahmen.innerHTML = `${SCHMUCK[stil] || WEIHNACHTSSTERN}
       <div class="seite-kopf">
         <div><span class="tag-marke">${n}. Dezember</span><h2 id="seite-titel">${t.titel}</h2></div>
         ${t.deko ? `<div class="deko-zahl" aria-hidden="true">${t.deko}</div>` : ""}
       </div>
       <div class="geschichte">${absaetze}</div>
-      <p class="frage">${t.frage || ""}</p>
-      ${STIFT}`;
+      ${t.frage ? `<p class="frage">${t.frage}</p>` : ""}
+      ${BILDER[t.bild] || STIFT}`;
   }
   document.getElementById("seite").scrollTop = 0;
   overlay.classList.add("offen");
