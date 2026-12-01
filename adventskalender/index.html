@@ -275,6 +275,16 @@
   .bild { display: block; width: 190px; max-width: 45%; margin: 14px 0 -6px auto; opacity: .9; }
   .bild.klein { width: 120px; }
   .frage-zeile { white-space: nowrap; letter-spacing: .5px; }
+  .zettel {
+    display: inline-block; margin: .3em 0 0 0;
+    font-family: "Patrick Hand", cursive; font-size: 1.45rem; line-height: 1.45;
+    padding: 10px 22px; border-radius: 10px; background: rgba(0, 0, 0, .18);
+  }
+  .auswahl { list-style: none; padding: 0; margin: 1.1em 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+  @media (max-width: 520px) { .auswahl { grid-template-columns: 1fr; } }
+  .auswahl li { display: flex; gap: 8px; line-height: 1.5; }
+  .auswahl b { font-family: "Fredoka", sans-serif; color: var(--gold); flex: 0 0 auto; }
+  .seite.rot .auswahl b { color: #f7dca4; }
 
   /* Seite im Stil "rot": rote Karte auf goldgelbem Grund */
   .seite.rot {
@@ -366,7 +376,8 @@
    absaetze: Absätze der Geschichte; "§" am Anfang = neuer Abschnitt ohne Einrückung
    frage  : Schlussfrage (optional)
    stil   : "tafel" (grün, gepunktet), "rot" (rote Karte auf Gelb) oder "rahmen" (Tafel mit rot-goldenem Rahmen)
-   bild   : Kreidezeichnung unten rechts: stift, apfel, wecker, birne, fragezeichen
+   bild   : Kreidezeichnung unten rechts: stift, apfel, wecker, birne, fragezeichen, kugeln, tiere, baum, plus
+   auswahl: (optional) Antwortmöglichkeiten als [Buchstabe, Text]
    ===================================================================== */
 const TUERCHEN = {
   1: {
@@ -433,6 +444,74 @@ const TUERCHEN = {
     absaetze: [
       "Die Schmach, ohne Finn nicht weitergekommen zu sein, will Levin nicht auf sich sitzen lassen. Deshalb nimmt er ein Blatt Papier zur Hand und schreibt darauf <span class=\"frage-zeile\">2 4 1 2 5 8 8 3 7 2 3 6</span>.",
       "§Den Zettel hält er Finn vor die Nase und fragt: »Wie könnte die nächste Zahl heißen?«"
+    ]
+  },
+  7: {
+    spruch: "Weihnachtsgeschichte",
+    titel: "Die Brücke von Bethlehem",
+    stil: "tafel", bild: "stift",
+    absaetze: [
+      "In der Weihnachtsgeschichte aus dem Lukas-Evangelium heißt es: »Und es geschah, als die Engel von ihnen fort in den Himmel gefahren waren, da sagten die Hirten untereinander: ›Auf, lasst uns nach Bethlehem gehen und dieses Ereignis sehen, das der Herr uns kundgetan hat.‹ Und sie kamen eilends und fanden Maria und Josef und das Kind in der Krippe liegen.«",
+      "Wie viele Hirten es waren, bleibt unklar. Auch, auf welchem Weg sie nach Bethlehem gingen und wie lange sie bis zu ihrem Ziel brauchten, wissen wir nicht.",
+      "Gehen wir darum einmal von folgendem Szenario aus: Es sind vier Hirten, und als sie kurz vor Bethlehem angekommen sind, müssen sie noch einen Fluss überqueren. Direkt dahinter befindet sich das mächtige Stadttor. Leider wird es dunkel, sodass die Hirten die einzige Fackel, die sie dabeihaben, ständig mitführen müssen, um den Hin- und Rückweg über die Brücke zu finden. Dazu bleiben ihnen gerade mal 18 Minuten Zeit, danach wird das Stadttor bis zum nächsten Morgen geschlossen. Dummerweise ist die Brücke aber so schwach, dass nur jeweils zwei Hirten sie betreten können. Diese sind ganz unterschiedlich gut zu Fuß. Hirt 1 benötigt für die Überquerung eine Minute, Hirt 2 benötigt zwei Minuten, Hirt 3 benötigt fünf Minuten, und Hirt 4 – der älteste und schwächste von ihnen – benötigt zehn Minuten. Jeder Hirt wird von einem Hirten begleitet, der die Fackel anschließend wieder zurückträgt."
+    ],
+    frage: "Wie können die vier es schaffen, noch rechtzeitig das Stadttor zu passieren?"
+  },
+  8: {
+    spruch: "Bunte Kugeln",
+    titel: "Drei Schachteln",
+    stil: "rot", bild: "kugeln",
+    absaetze: [
+      "An einem Weihnachtsbaum hängen goldene und silberne Kugeln. Nach dem Jahreswechsel bittet Herr Müller seinen Sohn Jakob, die Kugeln in drei große Schachteln zu packen, und zwar in die eine Schachtel nur goldene, in die zweite Schachtel nur silberne und in die dritte Schachtel alle goldenen und silbernen, die in den ersten beiden Schachteln keinen Platz mehr gefunden haben. Dann soll er auf die drei Schachteln noch Etiketten mit den Aufschriften »Goldene Weihnachtskugeln«, »Silberne Weihnachtskugeln« und »Gemischte Weihnachtskugeln« kleben.",
+      "Doch als Jakob fertig ist, muss er zugeben, dass er die Etiketten vertauscht hat, sodass nun alle drei Schachteln falsch beschriftet sind. Da überlegt Herr Müller eine Weile und beschließt dann, das Denkvermögen seines Sohnes auf die Probe zu stellen, indem er ihn fragt: »Wenn du genau weißt, dass kein Etikett auf der richtigen Schachtel klebt, kannst du dann herausfinden, welche Kugeln in welcher Schachtel sind, indem du nur aus einer Schachtel eine einzige Kugel herausnimmst und sie dir ansiehst?«",
+      "Jakob, der in Mathematik eine glatte »Eins« hat, denkt eine Weile nach, dann erklärt er seinem Vater messerscharf, ob das möglich ist oder nicht. Was sagt Jakob?"
+    ],
+    auswahl: [
+      ["a", "»Nein, das geht nicht!«"],
+      ["b", "»Ja, das geht. Ich muss in die Schachtel mit der Beschriftung ›Goldene Weihnachtskugeln‹ greifen.«"],
+      ["c", "»Ja, das geht. Ich muss in die Schachtel mit der Beschriftung ›Gemischte Weihnachtskugeln‹ greifen.«"],
+      ["d", "»Ja, das geht. Ich darf nur nicht in die Schachtel mit der Beschriftung ›Gemischte Weihnachtskugeln‹ greifen.«"]
+    ]
+  },
+  9: {
+    spruch: "Im Stall\nvon Bethlehem",
+    titel: "Gänse und Ziegen",
+    stil: "rahmen", bild: "tiere",
+    absaetze: [
+      "Nachdem die Hirten abgezogen sind, herrscht wieder Ruhe im Stall von Bethlehem. Da hören Josef und Maria aus dem Nachbarstall merkwürdige Geräusche. Und als Josef durch einen Spalt in der Bretterwand blickt, erkennt er, dass es Tiere sind, die nebenan umhertappen, schnattern und blöken. Tatsächlich leben dort zahlreiche Gänse und Ziegen. Wie viele mögen das wohl sein?",
+      "»Frag doch den Wirt«, schlägt Maria vor, und Josef nickt zustimmend. Doch der Vermieter des Stalls grinst nur breit und sagt: »Meine Tiere haben zusammen 40 Augen und 62 Beine. Demnach habe ich wie viele Ziegen?«",
+      "Josef denkt nach, bis ihm der Kopf raucht. Aber er kommt auf kein Ergebnis."
+    ],
+    frage: "Kannst du ihm vielleicht helfen?"
+  },
+  10: {
+    spruch: "Weihnachtsbäume",
+    titel: "Vorsicht: brennende Kerzen!",
+    stil: "tafel", bild: "baum",
+    absaetze: [
+      "Während Herr Christmann im Wohnzimmer die Kerzen des Weihnachtsbaums schon mal vorweihnachtlich testet und anzündet, geht ihm plötzlich durch den Kopf, dass es schlau wäre, Wasser bereitzustellen für den Fall, dass der Baum Feuer fängt. Also weist er seinen Sohn Julius an, die beiden in der Wohnung vorhandenen Eimer mit Wasser zu füllen und ins Wohnzimmer zu bringen.",
+      "Doch nachdem Julius den ersten Eimer restlos vollgemacht und vor Anstrengung schnaufend herbeigeschleppt hat, hat er keine Lust mehr, sich noch einmal so anzustrengen, und füllt den zweiten, größeren Eimer nur noch zur Hälfte. Als sein Vater das sieht, schimpft er und fordert seinen Sohn auf, beide Eimer randvoll zu machen. Also kippt Julius das Wasser aus dem ersten Eimer in den nur zur Hälfte gefüllten zweiten, und siehe da: Es passt genau hinein, der größere Eimer ist jetzt randvoll, und nichts ist übergelaufen. Zusammen passen in beide Eimer exakt 24 Liter, das wissen die beiden genau."
+    ],
+    frage: "Wie viel Wasser passt denn in jeden einzelnen von ihnen?"
+  },
+  11: {
+    spruch: "Nicht rechnen,\ndenken!",
+    titel: "Skurrile Rechnerei!",
+    stil: "rot", bild: "fragezeichen",
+    absaetze: [
+      "Rasch macht die Nachricht von der Geburt des Jesuskindes in Bethlehem die Runde, und es dauert nicht lange, bis die ersten Bürger – sei es, weil sie neugierig sind oder weil sie dem Heiligen Paar gratulieren wollen – vor dem Stall mit der Krippe stehen und Einlass begehren. Da tritt Josef zu ihnen und verteilt einen Zettel, auf dem er eine mathematische Aufgabe notiert hat.",
+      "»Wer die fehlende Zahl, die sich logisch aus den davorstehenden ergibt, als Erster errät, darf hereinkommen, Maria beglückwünschen und das Baby betrachten«, verkündet er.",
+      "Hier die Aufschrift auf dem Papier:",
+      "§<span class=\"zettel\">17 + 22 = 512<br>4 + 16 = 1211<br>8 + 11 = 310<br>22 + 9 = 1313<br>43 + 56 = 1318<br>31 + 23 = ?</span>"
+    ],
+    frage: "Mit welchem Ergebnis erhält der erste Besucher Einlass?"
+  },
+  12: {
+    spruch: "Wenn Weise warten",
+    titel: "Noch eine weise Aufgabe",
+    stil: "rahmen", bild: "plus",
+    absaetze: [
+      "Setze beliebig viele Pluszeichen (+) so in die Zahlenfolge <span class=\"frage-zeile\">1 2 3 4 5 6 7</span> ein, dass die Summe der sich dadurch ergebenden Zahlen 100 ist."
     ]
   }
 };
@@ -592,6 +671,34 @@ const BILDER = {
     </g></svg>`
 };
 
+BILDER.kugeln = `<svg class="bild klein" viewBox="0 0 160 120" aria-hidden="true"><g ${KREIDE}>
+    ${[[40, 70, 26], [92, 58, 30], [134, 82, 20]].map(([x, y, r]) => `<path d="M${x} 0 V${y - r - 10}"/>
+      <rect x="${x - 7}" y="${y - r - 10}" width="14" height="10" rx="2"/><circle cx="${x}" cy="${y}" r="${r}"/>
+      <path d="M${x - r * .6} ${y - r * .25} Q${x} ${y + r * .15} ${x + r * .6} ${y - r * .25}" opacity=".7"/>`).join("")}</g></svg>`;
+BILDER.tiere = `<svg class="bild" viewBox="0 0 260 120" aria-hidden="true"><g ${KREIDE}>
+    <path d="M20 92 C14 70 34 58 56 64 C70 68 80 70 86 62 C80 52 76 40 80 28 C84 18 98 18 100 28 C102 38 94 48 98 62 C102 82 86 100 60 100 C40 100 24 100 20 92Z"/>
+    <path d="M100 26 L112 30 L100 34"/><circle cx="91" cy="26" r="1.5"/>
+    <path d="M40 76 C50 86 66 86 74 78" opacity=".7"/><path d="M52 100 L50 112 M66 100 L68 112 M44 112 H56 M62 112 H74"/>
+    <path d="M140 60 H214 C222 60 226 66 226 74 V84 C226 92 220 96 212 96 H146 C138 96 134 90 134 82 V68 C134 62 136 60 140 60Z"/>
+    <path d="M146 96 V114 M160 96 V114 M200 96 V114 M214 96 V114"/>
+    <path d="M214 62 C216 48 222 38 232 36 C244 34 252 42 250 52 C248 60 240 64 232 62"/>
+    <path d="M226 38 C222 26 214 20 206 20 M236 36 C238 24 246 18 254 18"/>
+    <path d="M244 60 C246 68 244 76 240 80" /><circle cx="236" cy="46" r="1.5"/>
+    <path d="M134 66 C128 62 126 56 128 52"/></g></svg>`;
+BILDER.baum = `<svg class="bild klein" viewBox="0 0 120 150" aria-hidden="true"><g ${KREIDE}>
+    <path d="M60 10 L64 20 L74 20 L66 26 L69 36 L60 30 L51 36 L54 26 L46 20 L56 20 Z"/>
+    <path d="M60 36 L30 76 H46 L20 112 H40 L12 136 H108 L80 112 H100 L74 76 H90 Z"/>
+    <path d="M52 136 V146 H68 V136"/>
+    <path d="M44 66 V58 M76 66 V58 M34 100 V92 M86 100 V92 M60 96 V88 M48 128 V120 M72 128 V120"/>
+    <circle cx="52" cy="84" r="3"/><circle cx="70" cy="110" r="3"/><circle cx="40" cy="120" r="3"/><circle cx="84" cy="124" r="3"/></g></svg>`;
+BILDER.plus = `<svg class="bild klein" viewBox="0 0 160 120" aria-hidden="true">
+  <g stroke="#f2c84b" stroke-linecap="round" fill="none">
+    <path d="M40 40 V84 M18 62 H62" stroke-width="14"/>
+    <path d="M78 22 V34 M72 28 H84" stroke-width="5"/>
+    <path d="M112 64 V96 M96 80 H128" stroke-width="9"/>
+    <path d="M140 30 V44 M133 37 H147" stroke-width="5"/>
+  </g></svg>`;
+
 const EUKALYPTUS = `<svg class="weihnachtsstern" viewBox="0 0 160 160" aria-hidden="true">
   <g fill="none" stroke="#a7705a" stroke-width="2.5" stroke-linecap="round">
     <path d="M30 150 C50 110 70 70 120 20"/><path d="M62 92 C80 84 100 82 120 86"/><path d="M50 116 C40 96 32 80 30 60"/>
@@ -695,6 +802,7 @@ function oeffne(n) {
         ${t.deko ? `<div class="deko-zahl" aria-hidden="true">${t.deko}</div>` : ""}
       </div>
       <div class="geschichte">${absaetze}</div>
+      ${t.auswahl ? `<ul class="auswahl">${t.auswahl.map(([b, x]) => `<li><b>${b})</b><span>${x}</span></li>`).join("")}</ul>` : ""}
       ${t.frage ? `<p class="frage">${t.frage}</p>` : ""}
       ${BILDER[t.bild] || STIFT}`;
   }
