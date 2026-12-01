@@ -160,13 +160,7 @@
   .tuer.gross .spruch { font-size: clamp(1rem, 2.6vw, 1.6rem); padding-bottom: 20px; }
 
   /* Zustände */
-  .tuer.zu .tafel { filter: saturate(.6) brightness(.78); }
   .tuer:not(.zu) .tafel { border-color: var(--gold); }
-  .schloss {
-    position: absolute; left: 8px; bottom: 8px;
-    font-size: .9rem; line-height: 1;
-    background: rgba(246, 239, 220, .9); border-radius: 999px; padding: 4px 6px;
-  }
   .tuer.offen .tafel::after { display: none; }
   .stern {
     position: absolute; top: 8px; right: 10px;
@@ -621,14 +615,22 @@ function schneeflocke(x, y, r) {
   return `<path d="${d}" stroke="#fbe3d6" stroke-width="2.2" stroke-linecap="round" fill="none"/>`;
 }
 
+// Kugelfarben: Bordeaux, dunkle Aubergine, dunkles Orange, Moos
+const KUGELFARBEN = [
+  ["#b23a55", "#7d1f35", "#4f1121"],
+  ["#835080", "#52304f", "#311b30"],
+  ["#e08a3e", "#b85a1a", "#7f3a0c"],
+  ["#869856", "#5c6b35", "#38421f"]
+];
 function kugel(n) {
+  const [hell, mittel, dunkel] = KUGELFARBEN[n % 4];
   const id = "k" + n;
   return `<svg viewBox="0 0 200 250" role="img" aria-label="Christbaumkugel ${n}">
     <defs>
       <radialGradient id="${id}" cx="38%" cy="35%" r="70%">
-        <stop offset="0" stop-color="#f7735c"/>
-        <stop offset=".55" stop-color="#e0483a"/>
-        <stop offset="1" stop-color="#b8302a"/>
+        <stop offset="0" stop-color="${hell}"/>
+        <stop offset=".55" stop-color="${mittel}"/>
+        <stop offset="1" stop-color="${dunkel}"/>
       </radialGradient>
       <linearGradient id="${id}g" x1="0" x2="1">
         <stop offset="0" stop-color="#c98a2e"/><stop offset=".5" stop-color="#f5cf74"/><stop offset="1" stop-color="#c98a2e"/>
@@ -644,7 +646,7 @@ function kugel(n) {
     <text x="100" y="${n > 9 ? 183 : 186}" text-anchor="middle"
       font-family="Fredoka, Nunito, sans-serif" font-weight="600"
       font-size="${n > 9 ? 84 : 96}" fill="#fdf6e9"
-      stroke="#b8302a" stroke-width="1.5" paint-order="stroke">${n}</text>
+      stroke="${dunkel}" stroke-width="1.5" paint-order="stroke">${n}</text>
   </svg>`;
 }
 
@@ -783,7 +785,6 @@ function baueTuerchen() {
     b.innerHTML = `<div class="tafel" style="--kritzel-pos:${Math.floor(rnd() * 260)}px ${Math.floor(rnd() * 260)}px">
         <div class="kugel">${kugel(n)}</div>
         ${t.spruch ? `<div class="spruch">${t.spruch.replace(/\n/g, "<br>")}</div>` : ""}
-        ${n > FREI ? `<span class="schloss" aria-hidden="true">🔒</span>` : ""}
         ${offen.has(n) ? `<span class="stern" aria-hidden="true">★</span>` : ""}
       </div>`;
     b.addEventListener("click", () => klick(b, n));
