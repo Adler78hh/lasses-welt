@@ -86,13 +86,12 @@
   .kalender {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    grid-auto-rows: minmax(150px, auto);
-    grid-auto-flow: dense;
+    grid-auto-flow: row;
     gap: 14px;
   }
   @media (max-width: 860px) { .kalender { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 520px) {
-    .kalender { grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(128px, auto); gap: 10px; }
+    .kalender { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   }
 
   .tuer {
@@ -105,8 +104,7 @@
     transition: transform .2s ease;
     -webkit-tap-highlight-color: transparent;
   }
-  .tuer.gross { grid-column: span 2; grid-row: span 2; }
-  .tuer.breit { grid-column: span 2; }
+  .tuer { aspect-ratio: 3 / 4; }
   .tuer:hover:not(.zu), .tuer:focus-visible:not(.zu) { transform: rotate(0deg) scale(1.03); z-index: 3; }
   .tuer:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 14px; }
 
@@ -154,9 +152,10 @@
     color: var(--kreide);
     text-align: center;
     line-height: 1.1;
-    padding: 2px 10px 12px;
+    padding: 2px 10px 24px;
     font-size: clamp(.72rem, 1.6vw, .95rem);
     margin-top: auto;
+    position: relative; z-index: 1;
   }
   .tuer.gross .spruch { font-size: clamp(1rem, 2.6vw, 1.6rem); padding-bottom: 20px; }
 
@@ -497,12 +496,6 @@ for (let i = zahlen.length - 1; i > 0; i--) {
   const j = Math.floor(rnd() * (i + 1));
   [zahlen[i], zahlen[j]] = [zahlen[j], zahlen[i]];
 }
-// ein paar große und breite Türchen, damit es lebendig aussieht
-const formen = {};
-zahlen.forEach((n, i) => {
-  if (n === 24 || n === 1 || n === 6 || n === 13) formen[n] = "gross";
-  else if (rnd() < 0.18) formen[n] = "breit";
-});
 
 function baueTuerchen() {
   const offen = geoeffnet();
@@ -510,7 +503,7 @@ function baueTuerchen() {
   zahlen.forEach((n) => {
     const t = TUERCHEN[n] || {};
     const b = document.createElement("button");
-    b.className = "tuer " + (formen[n] || "") + (n > FREI ? " zu" : "") + (offen.has(n) ? " offen" : "");
+    b.className = "tuer" + (n > FREI ? " zu" : "") + (offen.has(n) ? " offen" : "");
     b.style.setProperty("--neigung", ((rnd() - .5) * 4).toFixed(2) + "deg");
     b.setAttribute("aria-label", `Türchen ${n}` + (n > FREI ? " (noch verschlossen)" : ""));
     b.dataset.n = n;
