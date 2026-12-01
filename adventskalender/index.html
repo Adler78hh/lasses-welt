@@ -370,7 +370,7 @@
    absaetze: Absätze der Geschichte; "§" am Anfang = neuer Abschnitt ohne Einrückung
    frage  : Schlussfrage (optional)
    stil   : "tafel" (grün, gepunktet), "rot" (rote Karte auf Gelb) oder "rahmen" (Tafel mit rot-goldenem Rahmen)
-   bild   : Kreidezeichnung unten rechts: stift, apfel, wecker, birne, fragezeichen, kugeln, tiere, baum, plus, tacho, sanduhr
+   bild   : Kreidezeichnung unten rechts: stift, apfel, wecker, birne, fragezeichen, kugeln, tiere, baum, plus, tacho, sanduhr, geld, schneemann, geschenke
    auswahl: (optional) Antwortmöglichkeiten als [Buchstabe, Text]
    ===================================================================== */
 const TUERCHEN = {
@@ -530,7 +530,90 @@ const TUERCHEN = {
     frage: "Wie kann Josef mithilfe der beiden Sanduhren die präzise Garzeit abmessen?"
   },
   15: {
-    spruch: "Adventsgenüsse"
+    spruch: "Adventsgenüsse",
+    titel: "Immer jünger?",
+    stil: "tafel", bild: "birne",
+    absaetze: [
+      "Eine Frau ist 1990 30 Jahre alt, 1995 ist sie 25. Wie kann das sein?",
+      "§Kleiner Tipp: Die Sache hat durchaus etwas mit Weihnachten zu tun."
+    ]
+  },
+  16: {
+    titel: "Gewinn oder Verlust?",
+    stil: "rahmen", bild: "geld",
+    absaetze: [
+      "Herr Melchior kauft als Weihnachtsgeschenk für seinen Sohn Linus ein ferngesteuertes Rennauto für 52 Euro. Doch als er dieses seinem Freund Herrn Balthasar zeigt, ist der davon so begeistert, dass er es ihm gerne – auch zu einem höheren Preis – abkaufen möchte. Nach einigem Hin und Her überlässt Herr Melchior Herrn Balthasar das Auto schließlich für 66 Euro.",
+      "Aber ein paar Tage später bereut er den Verkauf schon wieder und überredet seinen Freund, ihm das Auto zurückzuverkaufen. Dafür bezahlt er 78 Euro. Doch damit nicht genug. Denn nun ist es Herr Balthasar, der den Verkauf bereut und Herrn Melchior eindringlich anfleht, ihm das Auto doch bitte wieder zu überlassen. Schließlich legt er dafür 90 Euro auf den Tisch.",
+      "Jetzt steht Herr Melchior zwar ohne Geschenk da, aber immerhin hat er bei der Hin-und-Her-Verkauferei Geld verdient, sodass er Linus jetzt ein deutlich teureres Geschenk machen kann. Denkt er zumindest. Hat er recht, oder hat er am Ende vielleicht sogar einen Verlust gemacht?"
+    ],
+    frage: "Wie viel Geld hat Herr Melchior bei der ganzen Aktion gewonnen oder verloren?"
+  },
+  19: {
+    spruch: "Opa Simon und\ndie Heimkinder",
+    titel: "Die zwei Schneemänner",
+    stil: "tafel", bild: "schneemann",
+    absaetze: [
+      "Nach dem Essen beim Italiener wollen einige Heimkinder im Garten von Opa Simon noch einen Schnee-Weihnachtsmann bauen. Der soll der Zwillingsbruder zu dem Schnee-Weihnachtsmann werden, den sie schon gestern aufgestellt haben. Von dessen Erbauung wissen sie, dass sie für die mittlere Kugel ⅔ der Zeit brauchen, die die große, untere Kugel in Anspruch nahm. Und für die kleine Kopfkugel brauchen sie wiederum ⅔ der Zeit der mittleren Kugel. Um Punkt 13 Uhr fangen sie mit dem Bauen an, und als Opa Simon sie um 16 Uhr zu Tee und Plätzchen ins Haus ruft, haben sie gerade die größte und die mittlere Kugel fertig."
+    ],
+    frage: "Wie lange werden sie nach der Pause noch für die kleinste Kugel benötigen?"
+  },
+  20: {
+    spruch: "Noch mehr\nGeschenke",
+    titel: "Genau 200 Euro",
+    stil: "rot", bild: "geld",
+    absaetze: [
+      "Julia hat von ihrer Mutter zu Weihnachten 200 Euro geschenkt bekommen. Sie ist darüber sehr glücklich und überlegt noch am Heiligen Abend, was sie sich dafür kaufen könnte. Da fallen ihr die tollen Stiefel ein, die sie neulich im Schaufenster eines Schuhgeschäfts gesehen hat. Die will sie unbedingt haben. Dann müsste eigentlich noch Geld für ein einfaches Sommerkleid übrig bleiben.",
+      "Gleich nach dem Fest geht sie in die Stadt, kauft die Stiefel und dazu noch ein hübsches blaues Kleid. Die Stiefel haben 65 Euro mehr gekostet als das Kleid, und als sie nach dem Einkauf in ihren Geldbeutel blickt, stellt sie fest, dass von dem geschenkten Geld nichts mehr übrig ist. Es hat genau für beide Einkäufe gereicht."
+    ],
+    frage: "Wie viel hat das Kleid und wie viel haben die Stiefel gekostet?"
+  },
+  21: {
+    spruch: "Auf dem Weg\nzu den Kindern",
+    titel: "Fünf Geschenke für fünf Kinder",
+    stil: "rahmen", bild: "geschenke",
+    absaetze: [
+      "Am Ende seiner Geschenkeverteiltour hat der Weihnachtsmann noch fünf Päckchen übrig, und wie es der Zufall so will, leben in dem Haus, das er ganz zuletzt besucht, genau fünf Kinder."
+    ],
+    frage: "Wie viele Möglichkeiten, die letzten fünf Geschenke auf die fünf Kinder zu verteilen, hat er, wenn keines der Kinder leer ausgehen soll?"
+  },
+  22: {
+    spruch: "Noch zweimal\nschlafen",
+    titel: "Die palindromische Weihnachtsfeier",
+    stil: "tafel", bild: "stift",
+    absaetze: [
+      "Marie ist Filialleiterin eines bedeutenden Unternehmens, dessen Stammsitz 150 Kilometer von ihrem Arbeitsplatz entfernt ist. Dort soll am vierten Advent die alljährliche große Weihnachtsfeier mit üppigem Menü, Musik und großzügigen Geschenken, überreicht vom Firmenchef in Weihnachtsmannkostüm, stattfinden. Aber wie es oft so ist – ausgerechnet heute will es mit der Terminplanung überhaupt nicht klappen, ständig kommen unvorhergesehene Dinge dazwischen.",
+      "Als Marie endlich im Auto sitzt und Richtung Firmenzentrale losfährt, bleiben ihr noch genau 1,5 Stunden Zeit. Nervös blickt sie alle paar Minuten abwechselnd auf ihre Uhr und den Kilometerzähler. Dabei fällt ihr gleich zu Anfang der Fahrt auf, dass die Anzeige ein Palindrom darstellt – eine von links nach rechts und von rechts nach links identische Zahlenfolge, nämlich 78987.",
+      "Und was noch verblüffender ist: Als sie nach einer Stunde Fahrt wieder auf den Kilometerzähler schaut, steht da doch tatsächlich schon wieder ein Palindrom."
+    ],
+    frage: "Hat Marie noch eine Chance, die Weihnachtsfeier rechtzeitig zu erreichen?"
+  },
+  23: {
+    spruch: "Das liebe Geld",
+    titel: "110 Euro",
+    stil: "rot", bild: "geld",
+    absaetze: [
+      "Alexander und Julia möchten ihrer Tochter Lara zu Weihnachten gerne ihre beiden größten Wünsche erfüllen: eine Flöte und ein dazu passendes Heft mit Noten der bekanntesten Volkslieder.",
+      "Sie gehen in ein Musikgeschäft und freuen sich, dass es dort beide Geschenke in ansprechender Ausführung gibt. Zusammen kosten sie 110 Euro.",
+      "§Dazu zwei trickreiche Fragen:"
+    ],
+    auswahl: [
+      ["a", "Wie kann man 110 Euro mit genau zwei Geldscheinen bezahlen, wenn einer davon kein 10-Euro-Schein sein darf?"],
+      ["b", "Wenn die Flöte 100 Euro teurer ist als das Notenheft, was kosten dann die beiden Geschenke einzeln?"]
+    ]
+  },
+  24: {
+    spruch: "Der festliche\nWeihnachtsgottesdienst",
+    titel: "Der genügsame Mesner",
+    stil: "rahmen", bild: "baum",
+    absaetze: [
+      "Nach dem aufwendig gestalteten Festgottesdienst am Heiligen Abend ist der Pfarrer total erschöpft. So viele Menschen ist er sonst nicht gewohnt, das stresst ihn ungemein. Und dann noch das obligatorische Krippenspiel, bei dem er von Anfang bis Ende hofft, dass alles klappen möge.",
+      "Er wankt in die Sakristei und genehmigt sich zur Beruhigung die letzte Flasche Wein, die er aus einem Kasten mit zwölf Flaschen nimmt.",
+      "»Heiliger Gott!«, stöhnt er. »Schon wieder leer, der Kasten.« Und da er noch genau weiß, wann er ihn gekauft hat, kann er leicht ausrechnen, dass er den kompletten Kasten in zwei Wochen, also in 14 Tagen, geleert hat.",
+      "»Wenn ich nur so genügsam wie der Rudolf wäre«, denkt er.",
+      "Denn als er und Rudolf, der Mesner, den letzten Kasten Wein gemeinsam getrunken haben, war dieser nur vier Tage früher, also nach zehn Tagen, leer. Dann reicht ein Kasten dem Rudolf, wenn der ihn ganz allein trinkt, also … also …",
+      "Der Pfarrer zermartert sich den Kopf, aber der Wein hat sein Denkvermögen bereits vernebelt."
+    ],
+    frage: "Was meinst du: Wie lange kommt der Mesner allein mit einem Kasten Wein aus?"
   }
 };
 
@@ -741,6 +824,21 @@ BILDER.sanduhr = `<svg class="bild klein" viewBox="0 0 160 130" aria-hidden="tru
                M${x + w} ${y + 6} C${x + w} ${y + h * .7} ${x + 4} ${y + h * .8} ${x + 4} ${y + h + 6} C${x + 4} ${y + h * 1.2 + 6} ${x + w} ${y + h * 1.3 + 6} ${x + w} ${y + 2 * h + 6}"/>
       <path d="M${x} ${y + h + 8} V${y + 2 * h - 6}" opacity=".6"/>
       <path d="M${x - w + 6} ${y + 2 * h + 4} Q${x} ${y + 2 * h - 14 * f} ${x + w - 6} ${y + 2 * h + 4}" opacity=".7"/>`; }).join("")}
+  </g></svg>`;
+
+BILDER.geld = `<svg class="bild klein" viewBox="0 0 160 110" aria-hidden="true"><g ${KREIDE}>
+    <g transform="rotate(-12 60 60)"><rect x="14" y="30" width="96" height="50" rx="4"/><circle cx="62" cy="55" r="12"/><path d="M24 40 H38 M86 70 H100"/></g>
+    <g transform="rotate(8 100 60)"><rect x="54" y="40" width="96" height="50" rx="4"/><path d="M108 58 C102 52 92 54 92 65 C92 76 102 78 108 72 M86 62 H100 M86 68 H100"/></g>
+  </g></svg>`;
+BILDER.schneemann = `<svg class="bild klein" viewBox="0 0 120 150" aria-hidden="true"><g ${KREIDE}>
+    <circle cx="60" cy="112" r="30"/><circle cx="60" cy="66" r="21"/><circle cx="60" cy="32" r="14"/>
+    <path d="M44 20 H76 M50 20 V4 H70 V20"/><path d="M60 34 L72 37 L60 38"/>
+    <circle cx="55" cy="29" r="1.5"/><circle cx="65" cy="29" r="1.5"/><circle cx="60" cy="60" r="1.5"/><circle cx="60" cy="72" r="1.5"/>
+    <path d="M40 62 L18 50 M24 53 L18 44 M80 62 L102 50 M96 53 L102 44"/></g></svg>`;
+BILDER.geschenke = `<svg class="bild klein" viewBox="0 0 170 120" aria-hidden="true"><g ${KREIDE}>
+    ${[[10, 56, 50, 54], [66, 40, 44, 70], [116, 66, 44, 44]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>
+      <path d="M${x + w / 2} ${y} V${y + h} M${x} ${y + h / 2.6} H${x + w}"/>
+      <path d="M${x + w / 2} ${y} C${x + w / 2 - 16} ${y - 16} ${x + w / 2 - 20} ${y - 2} ${x + w / 2} ${y} C${x + w / 2 + 16} ${y - 16} ${x + w / 2 + 20} ${y - 2} ${x + w / 2} ${y}"/>`).join("")}
   </g></svg>`;
 
 const EUKALYPTUS = `<svg class="weihnachtsstern" viewBox="0 0 160 160" aria-hidden="true">
