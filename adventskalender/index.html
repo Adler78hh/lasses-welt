@@ -615,14 +615,15 @@ function schneeflocke(x, y, r) {
   return `<path d="${d}" stroke="#fbe3d6" stroke-width="2.2" stroke-linecap="round" fill="none"/>`;
 }
 
-// Kugelfarben: Bordeaux, dunkle Aubergine, dunkles Orange, Moos, dunkles Fuchsia, Weihnachtsrot
+// Kugelfarben: Bordeaux, dunkle Aubergine, dunkles Orange, Moos, dunkles Fuchsia, Weihnachtsrot, warmes Petrol
 const KUGELFARBEN = [
   ["#b23a55", "#7d1f35", "#4f1121"],
   ["#835080", "#52304f", "#311b30"],
   ["#e08a3e", "#b85a1a", "#7f3a0c"],
   ["#869856", "#5c6b35", "#38421f"],
   ["#c2448a", "#8e1f5e", "#5a103a"],
-  ["#e2463c", "#bf2026", "#7e1015"]
+  ["#e2463c", "#bf2026", "#7e1015"],
+  ["#3fa6a0", "#227a76", "#134d4b"]
 ];
 function kugel(n) {
   const [hell, mittel, dunkel] = KUGELFARBEN[n % KUGELFARBEN.length];
