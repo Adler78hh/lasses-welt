@@ -1320,7 +1320,7 @@ function fuelleText(t, s) {
   const v = s.vergleich;
   const faktor = v ? Number(g) / v.wert : 0;
   return t.replace(/\{gesamt\}/g, punkte(g)).replace(/\{neu\}/g, punkte(neuAmTag(tag))).replace(/\{tag\}/g, tag)
-    .replace(/\{gesamtWorte\}/g, kurzWorte(g).replace("≈ ", "Rund ")).replace(/\{faktor\}/g, dezimal(faktor, 1));
+    .replace(/\{gesamtWorte\}/g, kurzWorte(g).replace("≈ ", "Rund ")).replace(/\{faktor\}/g, dezimal(faktor, faktor < 10 ? 2 : 0));
 }
 function zeigeText(s) {
   el.textbox.classList.add("weg");
@@ -1333,7 +1333,7 @@ function zeigeText(s) {
     if (v) {
       const g = Number(gesamtNachTag(s.tag));
       const r = g / v.wert;
-      const anteil = r < 1 ? `<b>${Math.round(r * 100)} %</b> davon erreicht` : `Kettenbriefe: <b>${r < 10 ? dezimal(r, 1) : dezimal(r, 0)}-mal</b> so viele`;
+      const anteil = r < 1 ? `<b>${Math.round(r * 100)} %</b> davon erreicht` : `Kettenbriefe: <b>${r < 10 ? dezimal(r, 2) : dezimal(r, 0)}-mal</b> so viele`;
       el.vergleich.innerHTML = `Vergleich: ${v.name} (${v.anzeige}) · ${anteil}`;
     } else el.vergleich.innerHTML = "";
     el.textbox.classList.remove("weg");
