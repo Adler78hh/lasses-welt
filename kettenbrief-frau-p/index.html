@@ -728,11 +728,26 @@ ZEICHNER.hamburg = () => {
   o += `<rect x="-1800" y="560" width="5200" height="2000" fill="url(#wasser)"/>`;
   // Häuserzeile
   let x = -600; let haeuser = "", fenster = "", daecher = "";
+  const ziele = [];          // Landeplätze für den Briefregen: { x, y, s, el (Markup), gruppe }
+  const landung = { dach: "", wasser: "", kai: "", schiff: "" };
+  const neuesZiel = (art, gx, gy, s, lx = gx, ly = gy, rot = (R() - 0.5) * 50) => {
+    const id = ziele.length;
+    landung[art] += `<g class="gelandet" data-id="${id}" opacity="0" transform="translate(${r1(lx)} ${r1(ly)})">` +
+      (art === "wasser" ? `<g class="wippen" style="animation-delay:-${r1(R() * 3)}s">${brief(0, 0, s, rot)}</g>` : brief(0, 0, s, rot)) + `</g>`;
+    ziele.push({ x: gx, y: gy, s });
+  };
   while (x < 2200) {
     const w = 60 + R() * 70, h = 110 + R() * 170;
     const farbe = ["#7b4b3a", "#8c5a44", "#5f6b7a", "#a0674c", "#6d4c41", "#4e5d6c"][Math.floor(R() * 6)];
     haeuser += `<rect x="${r1(x)}" y="${r1(560 - h)}" width="${r1(w)}" height="${r1(h)}" fill="${farbe}" stroke="#2c2018" stroke-width="2"/>`;
-    if (R() < 0.5) haeuser += `<path d="M${r1(x)} ${r1(560 - h)} L${r1(x + w / 2)} ${r1(560 - h - 34)} L${r1(x + w)} ${r1(560 - h)} Z" fill="#3e2c24"/>`;
+    const spitz = R() < 0.5;
+    if (spitz) haeuser += `<path d="M${r1(x)} ${r1(560 - h)} L${r1(x + w / 2)} ${r1(560 - h - 34)} L${r1(x + w)} ${r1(560 - h)} Z" fill="#3e2c24"/>`;
+    if (x > 220 && x < 1180) for (let i = 0; i < 6; i++) {
+      const fx = x + 8 + R() * (w - 16);
+      const dachY = spitz ? 560 - h - 34 * (1 - Math.abs(fx - x - w / 2) / (w / 2)) : 560 - h;
+      const gy = dachY - 6 - R() * 16 - i * 3;
+      neuesZiel("dach", fx, gy, 0.4);
+    }
     for (let fy = 560 - h + 18; fy < 540; fy += 30) for (let fx = x + 10; fx < x + w - 16; fx += 22) {
       const an = R() < 0.6;
       fenster += `<rect x="${r1(fx)}" y="${r1(fy)}" width="12" height="16" fill="${an ? "#ffd86b" : "#2d3a4f"}"/>`;
@@ -741,7 +756,7 @@ ZEICHNER.hamburg = () => {
     if (x > 200 && x < 1350) daecher += haufen(x + w / 2, 560 - h - 4, w * 0.9, 34, 7, Math.floor(x), 0.42);
     x += w + 4;
   }
-  o += haeuser + fenster + daecher;
+  o += haeuser + fenster + daecher + "<!--DACHLANDUNG-->";
   // Michel-artiger Kirchturm
   o += `<g transform="translate(520 560)"><rect x="-28" y="-300" width="56" height="300" fill="#8a5240" stroke="#2c2018" stroke-width="2"/><rect x="-22" y="-360" width="44" height="60" fill="#6a8f7a"/><path d="M-20 -360 L0 -470 L20 -360 Z" fill="#5f8d77" stroke="#2c2018" stroke-width="2"/><circle cx="0" cy="-250" r="14" fill="#f1e3c6" stroke="#2c2018" stroke-width="2"/>${haufen(0, -364, 36, 30, 5, 41, 0.38)}</g>`;
   // Fernsehturm
@@ -750,6 +765,17 @@ ZEICHNER.hamburg = () => {
   o += `<g transform="translate(1080 560)"><rect x="-110" y="-90" width="220" height="90" fill="#8a4c38" stroke="#2c2018" stroke-width="2"/><path d="M-110 -90 L-110 -170 Q-80 -210 -50 -175 Q-20 -215 10 -180 Q40 -225 75 -185 Q95 -205 110 -175 L110 -90 Z" fill="#a8c8e0" stroke="#2c2018" stroke-width="2"/>`;
   for (let i = -100; i < 110; i += 18) o += `<path d="M${i} -165 L${i} -95" stroke="#e8f2fa" stroke-width="2" opacity=".7"/>`;
   o += haufen(0, -190, 200, 34, 14, 43, 0.42) + `</g>`;
+  // Kai am Hafen mit Containerstapeln
+  o += `<rect x="1195" y="546" width="1400" height="44" fill="#8a8d94" stroke="#2c2018" stroke-width="2"/><path d="M1195 556 H2595" stroke="#6d7078" stroke-width="2"/>`;
+  [[1262, 2, "#2e86c1"], [1290, 1, "#f39c12"], [1385, 3, "#28b463"], [1420, 2, "#cb4335"]].forEach(([cx, n, fb]) => {
+    for (let k = 0; k < n; k++) o += `<rect x="${cx - 24}" y="${546 - (k + 1) * 26}" width="48" height="26" fill="${fb}" stroke="#222" stroke-width="1.5"/><path d="M${cx - 16} ${550 - (k + 1) * 26} v18 M${cx} ${550 - (k + 1) * 26} v18 M${cx + 16} ${550 - (k + 1) * 26} v18" stroke="#00000033" stroke-width="2"/>`;
+  });
+  for (let i = 0; i < 36; i++) {
+    const fx = 1205 + R() * 260;
+    const top = fx > 1238 && fx < 1286 ? 494 : fx > 1266 && fx < 1314 ? 520 : fx > 1361 && fx < 1409 ? 468 : fx > 1396 && fx < 1444 ? 494 : 546;
+    neuesZiel("kai", fx, top - 6 - R() * 14, 0.42);
+  }
+  o += "<!--KAILANDUNG-->";
   // Kräne
   [1230, 1330].forEach((kx, i) => {
     o += `<g transform="translate(${kx} 560)"><path d="M-8 0 L-8 -260 L8 -260 L8 0" fill="none" stroke="#d9731e" stroke-width="7"/><path d="M-60 -250 L90 -250" stroke="#d9731e" stroke-width="8"/><path d="M${60 - i * 20} -250 L${60 - i * 20} ${-150 + i * 20}" stroke="#333" stroke-width="2"/><g transform="translate(${60 - i * 20} ${-140 + i * 20})" class="wippen">${brief(0, 0, 0.8)}</g></g>`;
@@ -758,18 +784,68 @@ ZEICHNER.hamburg = () => {
   o += `<g transform="translate(1190 690)"><g class="wippen" style="animation-duration:5s"><path d="M-170 0 L170 0 L140 50 L-150 50 Z" fill="#b5332e" stroke="#2c2018" stroke-width="2"/><rect x="110" y="-60" width="40" height="60" fill="#eee" stroke="#2c2018" stroke-width="2"/>`;
   const farben = ["#2e86c1", "#28b463", "#f39c12", "#cb4335"];
   for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) o += `<rect x="${-155 + c * 52}" y="${-30 - r * 30}" width="50" height="28" fill="${farben[(r + c) % 4]}" stroke="#222" stroke-width="1.5"/>`;
-  o += haufen(-30, -64, 240, 40, 14, 44, 0.45) + `</g></g>`;
+  o += haufen(-30, -64, 240, 40, 14, 44, 0.45);
+  for (let i = 0; i < 40; i++) { const lx = -160 + R() * 300, ly = -70 - R() * 34; neuesZiel("schiff", 1190 + lx, 690 + ly, 0.45, lx, ly); }
+  o += "<!--SCHIFFLANDUNG-->" + `</g></g>`;
   // Alster: schwimmende Briefe, Wellen, Schwan
   for (let i = 0; i < 22; i++) {
     const bx = 300 + R() * 760, by = 640 + R() * 220;
     o += `<g transform="translate(${r1(bx)} ${r1(by)})"><g class="wippen" style="animation-delay:-${r1(R() * 3)}s">${brief(0, 0, 0.55 + (by - 600) / 500, (R() - 0.5) * 30)}</g></g>`;
   }
+  let w = 0;
+  while (w < 110) {
+    const bx = 240 + R() * 1120, by = 610 + R() * 270;
+    if (bx > 1000 && by < 760) continue;                    // da liegt das Schiff
+    if (Math.hypot(bx - 980, by - 790) < 60) continue;       // da schwimmt der Schwan
+    neuesZiel("wasser", bx, by, 0.45 + (by - 600) / 600, bx, by, (R() - 0.5) * 40); w++;
+  }
+  o += landung.wasser;
   for (let i = 0; i < 14; i++) o += `<path d="M${r1(250 + R() * 1100)} ${r1(600 + R() * 280)} q15 -8 30 0 q15 8 30 0" stroke="#9ec0e2" stroke-width="3" fill="none" opacity=".6"/>`;
   o += `<g transform="translate(980 790)"><g class="wippen" style="animation-duration:3.4s"><ellipse cx="0" cy="0" rx="42" ry="20" fill="#fff"/><path d="M28 -6 Q48 -40 30 -60 Q24 -66 18 -58" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M18 -58 L6 -56" stroke="#f39c12" stroke-width="6" stroke-linecap="round"/>${brief(-4, -58, 0.5, -10)}</g></g>`;
   // Briefe am Himmel
   for (let i = 0; i < 18; i++) o += `<g transform="translate(${r1(250 + R() * 1100)} ${r1(30 + R() * 200)})"><g class="schweben" style="animation-delay:-${r1(R() * 4)}s;animation-duration:${r1(3 + R() * 3)}s">${brief(0, 0, 0.5)}</g></g>`;
+  // Briefregen (per JS): jeder Brief fällt auf einen Landeplatz und bleibt dort liegen
+  const POOL = 70, ABSTAND = 0.045, START = 0.4;
+  let regen = "";
+  for (let i = 0; i < POOL; i++) regen += `<use href="#brief" x="-30" y="-20" width="60" height="40" opacity="0"/>`;
+  o += `<g class="regen">${regen}</g>`;
   o += frauP(390, 875, 0.42, "staunen");
-  return { svg: o };
+  o = o.replace("<!--DACHLANDUNG-->", landung.dach).replace("<!--KAILANDUNG-->", landung.kai).replace("<!--SCHIFFLANDUNG-->", landung.schiff);
+  // Reihenfolge der Landungen mischen
+  const reihe = ziele.map((_, i) => i);
+  for (let i = reihe.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [reihe[i], reihe[j]] = [reihe[j], reihe[i]]; }
+  const fall = reihe.map((zi) => ({ zi, dx: (R() - 0.5) * 240, ph: R() * 6, rot: (R() - 0.5) * 2, dauer: (ziele[zi].y + 450) / 430 }));
+  const T = fall.length;
+  const tropfen = (k) => fall[k % T];
+  return {
+    svg: o,
+    tick(t, wurzel) {
+      if (!this.regen) {
+        this.regen = [...wurzel.querySelectorAll(".regen use")];
+        this.gelandet = [];
+        wurzel.querySelectorAll(".gelandet").forEach((g) => (this.gelandet[+g.dataset.id] = g));
+        this.naechster = 0; this.fertig = new Uint8Array(T);
+      }
+      const jetzt = t / 1000 - START;
+      // gelandete Briefe sichtbar machen
+      for (let k = this.naechster; k < Math.min(T, this.naechster + POOL + 5); k++) {
+        if (!this.fertig[k] && k * ABSTAND + fall[k].dauer <= jetzt) { this.fertig[k] = 1; this.gelandet[fall[k].zi].setAttribute("opacity", 1); }
+      }
+      while (this.naechster < T && this.fertig[this.naechster]) this.naechster++;
+      // fallende Briefe
+      this.regen.forEach((e, j) => {
+        if (jetzt < j * ABSTAND) { e.setAttribute("opacity", 0); return; }
+        const k = j + POOL * Math.floor((jetzt - j * ABSTAND) / (POOL * ABSTAND));
+        const d = tropfen(k), z = ziele[d.zi];
+        const p = (jetzt - k * ABSTAND) / d.dauer;
+        if (p >= 1) { e.setAttribute("opacity", 0); return; }
+        const x = z.x + d.dx * (1 - p) + Math.sin(p * 7 + d.ph) * 18 * (1 - p);
+        const y = -450 + (z.y + 450) * p;
+        e.setAttribute("transform", `translate(${r1(x)} ${r1(y)}) rotate(${r1(d.rot * (1 - p) * 120)}) scale(${z.s})`);
+        e.setAttribute("opacity", 1);
+      });
+    },
+  };
 };
 
 /* ----- Karten: Deutschland & Europa ----- */
