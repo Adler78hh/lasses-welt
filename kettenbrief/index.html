@@ -24,7 +24,7 @@ body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Aria
 #monat{font-weight:800;color:var(--gold);font-size:calc(var(--leiste)*.36);letter-spacing:.04em;white-space:nowrap}
 #tage{flex:1;display:grid;grid-template-columns:repeat(24,1fr);gap:clamp(1px,.3vw,5px);height:var(--leiste)}
 .tag{position:relative;display:flex;align-items:center;justify-content:center;border-radius:clamp(3px,.6vh,8px);
-  background:#1b2b45;color:#6f86ad;font-weight:700;font-size:calc(var(--leiste)*.38);font-variant-numeric:tabular-nums;
+  background:#1b2b45;color:#6f86ad;font-weight:700;font-size:min(calc(var(--leiste)*.38),2.7vw);letter-spacing:-.03em;font-variant-numeric:tabular-nums;
   transition:background .15s,color .15s,transform .15s}
 .tag.szene::after{content:"";position:absolute;bottom:10%;width:18%;max-width:7px;aspect-ratio:1;border-radius:50%;background:#e0344a}
 .tag.vorbei{background:#3c5a8a;color:#dfe9ff}
@@ -106,7 +106,7 @@ body.bonus #bonusmarke{display:block}
   #zaehler{font-size:min(7vh,6.6vw)}
   #worte{font-size:min(3vh,5vw)}
   #wortevoll{font-size:min(1.6vh,3vw)}
-  #hinweis{font-size:clamp(12px,1.8vh,20px)}
+  #hinweis{font-size:clamp(12px,1.8vh,20px);bottom:auto;top:3%}
   #nav button{font-size:clamp(12px,1.8vh,18px);padding:.35em .7em}
 }
 
@@ -835,7 +835,7 @@ ZEICHNER.hamburg = () => {
 
 /* ----- Karten: Deutschland & Europa ----- */
 const DE = [[8.6,53.9],[8.9,54.05],[8.6,54.9],[9.4,54.83],[9.95,54.78],[10.0,54.5],[10.85,54.42],[11.2,54.48],[10.9,53.95],[11.5,54.05],[12.1,54.18],[12.9,54.45],[13.4,54.68],[13.75,54.2],[14.25,53.9],[14.4,53.3],[14.15,52.85],[14.65,52.6],[14.75,52.1],[14.6,51.75],[15.03,51.27],[14.82,50.87],[14.3,51.05],[13.6,50.72],[12.95,50.42],[12.2,50.32],[12.1,50.05],[12.55,49.65],[13.05,49.3],[13.83,48.77],[13.45,48.55],[12.9,48.2],[12.98,47.47],[12.2,47.7],[11.1,47.4],[10.2,47.3],[9.6,47.55],[8.6,47.65],[7.6,47.58],[7.55,48.1],[8.0,48.95],[8.2,48.98],[7.4,49.17],[6.4,49.47],[6.38,49.8],[6.12,50.13],[6.4,50.33],[6.05,50.65],[6.0,50.8],[5.87,51.05],[6.2,51.4],[5.95,51.8],[6.7,51.9],[7.05,52.25],[6.7,52.5],[7.05,52.65],[7.2,53.2],[7.3,53.7],[8.0,53.7],[8.3,53.5]];
-const STAEDTE = [["Berlin",13.4,52.52],["München",11.58,48.14],["Köln",6.96,50.94],["Frankfurt",8.68,50.11],["Stuttgart",9.18,48.78],["Düsseldorf",6.78,51.23],["Leipzig",12.37,51.34],["Dresden",13.74,51.05],["Hannover",9.73,52.37],["Bremen",8.8,53.08],["Nürnberg",11.08,49.45],["Kiel",10.13,54.32],["Rostock",12.1,54.09],["Freiburg",7.85,48.0],["Erfurt",11.03,50.98],["Magdeburg",11.63,52.13],["Saarbrücken",7.0,49.23],["Münster",7.63,51.96],["Regensburg",12.1,49.0],["Kassel",9.5,51.31],["Augsburg",10.9,48.37],["Dortmund",7.47,51.51]];
+const STAEDTE = [["Berlin",13.4,52.52],["München",11.58,48.14],["Köln",6.96,50.94],["Frankfurt",8.68,50.11],["Stuttgart",9.18,48.78],["Düsseldorf",6.78,51.23],["Leipzig",12.37,51.34],["Dresden",13.74,51.05],["Hannover",9.73,52.37],["Bremen",8.8,53.08],["Nürnberg",11.08,49.45],["Kiel",10.13,54.32],["Rostock",12.1,54.09],["Freiburg",7.85,48.0],["Erfurt",11.03,50.98],["Magdeburg",11.63,52.13],["Saarbrücken",7.0,49.23],["Münster",7.63,51.96],["Regensburg",12.1,49.0],["Kassel",9.5,51.31],["Augsburg",10.9,48.37]];
 const HH = [10.0, 53.55];
 const projDE = (k, cx = 800, cy = 455) => (lo, la) => [cx + (lo - 10.45) * k * 0.62, cy - (la - 51.2) * k];
 
@@ -1184,9 +1184,9 @@ ZEICHNER.sand = () => {
     `<text x="${r1(rechts[0] + 70)}" y="${r1(rechts[1] - a / 2)}" text-anchor="middle">1 km</text></g>`;
   // Kirchturm (132 m) und Herr P im Maßstab
   const m = a / 1000;
-  o += `<g class="ein" style="animation-delay:2.8s"><g transform="translate(${r1(rechts[0] + 150)} ${by - 30})"><rect x="-8" y="${r1(-132 * m * 0.8)}" width="16" height="${r1(132 * m * 0.8)}" fill="#8a5240"/><path d="M-6 ${r1(-132 * m * 0.8)} L0 ${r1(-132 * m)} L6 ${r1(-132 * m * 0.8)} Z" fill="#5f8d77"/>` +
-    `<text x="20" y="-20" font-size="24" font-weight="700" fill="#4a3410">Kirchturm, 132 m</text>` +
-    `<circle cx="70" cy="30" r="3" fill="#f06aa8"/><path d="M70 30 L120 70" stroke="#4a3410" stroke-width="2"/><text x="124" y="82" font-size="22" font-weight="700" fill="#4a3410">Herr P (kleiner als ein Punkt)</text></g></g>`;
+  o += `<g class="ein" style="animation-delay:2.8s"><g transform="translate(${r1(links[0] - 260)} ${by - 30})"><rect x="-8" y="${r1(-132 * m * 0.8)}" width="16" height="${r1(132 * m * 0.8)}" fill="#8a5240"/><path d="M-6 ${r1(-132 * m * 0.8)} L0 ${r1(-132 * m)} L6 ${r1(-132 * m * 0.8)} Z" fill="#5f8d77"/>` +
+    `<text x="-14" y="-70" font-size="22" font-weight="700" fill="#4a3410" text-anchor="end">Kirchturm, 132 m</text>` +
+    `<circle cx="60" cy="28" r="3" fill="#f06aa8"/><path d="M60 26 L60 -70" stroke="#4a3410" stroke-width="2"/><text x="66" y="-100" font-size="22" font-weight="700" fill="#4a3410">Herr P:</text><text x="66" y="-74" font-size="22" font-weight="700" fill="#4a3410">kleiner als ein Punkt</text></g></g>`;
   // Lupe: ein Sandkorn
   o += `<g class="pop" style="animation-delay:1.2s"><g transform="translate(400 260)"><circle r="95" fill="#fff7e2" stroke="#5a3a1a" stroke-width="10"/><path d="M66 66 L130 130" stroke="#5a3a1a" stroke-width="18" stroke-linecap="round"/><rect x="-26" y="-26" width="52" height="52" fill="#e3c27e" stroke="#8a6630" stroke-width="3" transform="rotate(12)"/><text y="78" text-anchor="middle" font-size="24" font-weight="800" fill="#5a3a1a">1 mm³</text></g></g>`;
   return { svg: o };
@@ -1267,7 +1267,7 @@ ZEICHNER.erden = () => {
 ZEICHNER.schluss = () => {
   const neu24 = neuAmTag(24), vor24 = gesamtNachTag(23);
   let o = grossflaeche("#14223a");
-  const H = 560, basis = 820;
+  const H = 520, basis = 770;
   const h2 = H * Number(vor24) / Number(neu24);
   o += `<path d="M380 ${basis} H1240" stroke="#6f86ad" stroke-width="4"/>`;
   o += `<rect x="520" y="${r1(basis - h2)}" width="220" height="${r1(h2)}" rx="8" fill="#6aa7ff" class="wachsen" style="animation-delay:.3s"/>`;
