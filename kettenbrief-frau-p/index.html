@@ -787,11 +787,27 @@ ZEICHNER.deutschland = () => {
   ziele.forEach((z, i) => {
     o += `<path d="M${r1(hx)} ${r1(hy)} L${r1(z.x)} ${r1(z.y)}" stroke="#e0344a" stroke-width="2" stroke-dasharray="4 7" opacity=".45"/>`;
   });
-  ziele.forEach((z, i) => {
+  // Stapel in jeder Stadt: wächst mit jedem ankommenden Brief (per JS eingeblendet)
+  ziele.forEach((z) => {
     const d = (Math.hypot(z.x - hx, z.y - hy) / 600) * 2.2 + 0.3;
     o += `<circle cx="${r1(z.x)}" cy="${r1(z.y)}" r="22" fill="#ffc940" opacity=".5" class="pop" style="animation-delay:${r1(d)}s"/>` +
-      `<circle cx="${r1(z.x)}" cy="${r1(z.y)}" r="8" fill="#2a3f6a"/>` +
-      `<text x="${r1(z.x + 14)}" y="${r1(z.y - 12)}" font-size="${z.n.length > 9 ? 22 : 25}" font-weight="700" fill="#1f2d4a" stroke="#f1f6e8" stroke-width="5" paint-order="stroke">${z.n}</text>`;
+      `<circle cx="${r1(z.x)}" cy="${r1(z.y)}" r="8" fill="#2a3f6a"/>`;
+  });
+  const STAPEL = [7, 6, 5, 4, 3, 2, 1];          // Briefe pro Lage, von unten nach oben
+  const MAXSTAPEL = STAPEL.reduce((a, b) => a + b, 0);
+  ziele.forEach((z, i) => {
+    const R = zufall(100 + i);
+    let st = "";
+    STAPEL.forEach((n, lage) => {
+      for (let j = 0; j < n; j++) {
+        const x = z.x + (j - (n - 1) / 2) * 16 + (R() - 0.5) * 5, y = z.y + 4 - lage * 9.5 + (R() - 0.5) * 3;
+        st += `<use href="#brief" x="-30" y="-20" width="60" height="40" opacity="0" transform="translate(${r1(x)} ${r1(y)}) rotate(${r1((R() - 0.5) * 40)}) scale(0.38)"/>`;
+      }
+    });
+    o += `<g class="stapel">${st}</g>`;
+  });
+  ziele.forEach((z) => {
+    o += `<text x="${r1(z.x + 14)}" y="${r1(z.y - 12)}" font-size="${z.n.length > 9 ? 22 : 25}" font-weight="700" fill="#1f2d4a" stroke="#f1f6e8" stroke-width="5" paint-order="stroke">${z.n}</text>`;
   });
   o += `<circle cx="${r1(hx)}" cy="${r1(hy)}" r="46" fill="#e0344a" opacity=".85"/>` + haufen(hx, hy + 18, 80, 50, 12, 10, 0.5) +
     `<text x="${r1(hx)}" y="${r1(hy - 62)}" text-anchor="middle" font-size="34" font-weight="900" fill="#7a1020" stroke="#fff" stroke-width="6" paint-order="stroke">Hamburg</text>`;
@@ -804,16 +820,28 @@ ZEICHNER.deutschland = () => {
   return {
     svg: o,
     tick(t, w) {
-      if (!this.el) this.el = [...w.querySelectorAll(".schwarm use")];
+      if (!this.el) {
+        this.el = [...w.querySelectorAll(".schwarm use")];
+        this.stapel = [...w.querySelectorAll(".stapel")].map((g) => [...g.children]);
+        this.gezeigt = ziele.map(() => 0);
+      }
+      const angekommen = ziele.map(() => 0);
       for (const e of this.el) {
-        const z = ziele[+e.dataset.z], k = +e.dataset.k;
+        const zi = +e.dataset.z, z = ziele[zi], k = +e.dataset.k;
         const dauer = 1.6 + Math.hypot(z.x - hx, z.y - hy) / 400;
-        let p = ((t / 1000 - 0.2) / dauer + k / N + (+e.dataset.z) * 0.037) % 1;
-        if (t < 200) { e.setAttribute("opacity", 0); continue; }
+        // jeder Brief startet in Hamburg, fliegt zur Stadt und landet dort auf dem Stapel
+        const roh = (t / 1000 - 0.3) / dauer - k / N - zi * 0.02;
+        if (roh < 0) { e.setAttribute("opacity", 0); continue; }
+        angekommen[zi] += Math.floor(roh);
+        const p = roh % 1;
         const x = hx + (z.x - hx) * p, y = hy + (z.y - hy) * p - Math.sin(p * Math.PI) * 50;
         e.setAttribute("transform", `translate(${r1(x)} ${r1(y)}) scale(0.42)`);
-        e.setAttribute("opacity", p < 0.08 ? p / 0.08 : p > 0.9 ? (1 - p) / 0.1 : 1);
+        e.setAttribute("opacity", p < 0.08 ? p / 0.08 : p > 0.95 ? (1 - p) / 0.05 : 1);
       }
+      angekommen.forEach((n, zi) => {
+        const soll = Math.min(n, MAXSTAPEL);
+        while (this.gezeigt[zi] < soll) this.stapel[zi][this.gezeigt[zi]++].setAttribute("opacity", 1);
+      });
     },
   };
 };
