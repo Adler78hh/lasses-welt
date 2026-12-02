@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<title>Der Kettenbrief im Advent</title>
+<style>
+:root{
+  --nacht:#0f1b2d; --nacht2:#16263f; --gold:#ffc940; --gold2:#ffe08a;
+  --rot:#e0344a; --text:#fff; --papier:#fffaf0; --tinte:#2b2118;
+  --leiste:clamp(26px,5.2vh,54px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--nacht);color:var(--text);overflow:hidden}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#defs{position:absolute;width:0;height:0;overflow:hidden}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:100%;grid-template-rows:auto minmax(0,1fr) auto;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+/* ---------- Datumsleiste ---------- */
+#leiste{grid-row:1;display:flex;align-items:center;gap:.5vw;padding:.5vh 1vw;background:#0b1422;border-bottom:1px solid #26395a}
+#monat{font-weight:800;color:var(--gold);font-size:calc(var(--leiste)*.36);letter-spacing:.04em;white-space:nowrap}
+#tage{flex:1;display:grid;grid-template-columns:repeat(24,1fr);gap:clamp(1px,.3vw,5px);height:var(--leiste)}
+.tag{position:relative;display:flex;align-items:center;justify-content:center;border-radius:clamp(3px,.6vh,8px);
+  background:#1b2b45;color:#6f86ad;font-weight:700;font-size:calc(var(--leiste)*.38);font-variant-numeric:tabular-nums;
+  transition:background .15s,color .15s,transform .15s}
+.tag.szene::after{content:"";position:absolute;bottom:10%;width:18%;max-width:7px;aspect-ratio:1;border-radius:50%;background:#e0344a}
+.tag.vorbei{background:#3c5a8a;color:#dfe9ff}
+.tag.aktuell{background:var(--gold);color:#2a1d00;transform:scale(1.12);z-index:1;box-shadow:0 0 12px rgba(255,201,64,.7)}
+.tag.rauschen{background:#6f8fc7;color:#fff}
+#bonusmarke{font-weight:800;font-size:calc(var(--leiste)*.34);color:#2a1d00;background:var(--gold);border-radius:6px;
+  padding:.2em .5em;white-space:nowrap;display:none}
+body.bonus #bonusmarke{display:block}
+
+/* ---------- Bühne ---------- */
+#buehne{grid-row:2;grid-column:1;position:relative;overflow:hidden;background:#0f1b2d;cursor:pointer}
+#szenen{position:absolute;inset:0}
+#szenen svg.szene{position:absolute;inset:0;width:100%;height:100%;display:block;
+  transition:transform 1.15s cubic-bezier(.45,.05,.25,1),opacity 1.15s ease;will-change:transform,opacity}
+
+#textbox{grid-row:2;grid-column:1;z-index:3;align-self:start;justify-self:start;
+  width:min(29vw,560px);margin:clamp(8px,2vh,28px) 0 0 clamp(8px,1.4vw,28px);
+  background:rgba(255,250,240,.94);color:var(--tinte);border-radius:clamp(10px,1.4vh,20px);
+  padding:clamp(10px,1.8vh,26px) clamp(12px,1.4vw,28px);box-shadow:0 8px 30px rgba(0,0,0,.35);
+  transition:opacity .45s ease, transform .45s ease;pointer-events:none}
+#textbox.weg{opacity:0;transform:translateY(-10px)}
+#datum{font-weight:800;color:var(--rot);font-size:clamp(14px,2.3vh,30px);letter-spacing:.03em;text-transform:uppercase}
+#titel{margin:.15em 0 .3em;font-size:clamp(20px,4.2vh,56px);line-height:1.08;font-weight:900}
+#beschreibung{margin:0;font-size:clamp(15px,2.45vh,32px);line-height:1.3}
+#vergleich{margin-top:.6em;font-size:clamp(13px,2.1vh,27px);line-height:1.25;background:#16263f;color:#fff;
+  border-radius:10px;padding:.45em .7em}
+#vergleich:empty{display:none}
+#vergleich b{color:var(--gold)}
+
+#hinweis{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:4;pointer-events:none;
+  background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:.5em 1.1em;font-size:clamp(13px,2.2vh,26px);
+  white-space:nowrap;transition:opacity .6s}
+#hinweis.weg{opacity:0}
+#nav{position:absolute;right:clamp(6px,1vw,20px);bottom:clamp(6px,1.4vh,20px);z-index:5;display:flex;gap:8px}
+#nav button{font:inherit;font-weight:700;font-size:clamp(13px,2vh,22px);border:0;border-radius:999px;cursor:pointer;
+  padding:.45em .9em;background:rgba(15,27,45,.72);color:#fff;border:1px solid rgba(255,255,255,.25)}
+#nav button:hover{background:rgba(40,60,95,.9)}
+#nav button:disabled{opacity:.35;cursor:default}
+
+/* ---------- Zähler unten ---------- */
+#unten{grid-row:3;background:linear-gradient(#0b1422,#060c16);border-top:1px solid #26395a;
+  padding:clamp(4px,1vh,14px) clamp(10px,2vw,40px) clamp(6px,1.2vh,16px);text-align:center}
+#zaehlerzeile{display:flex;align-items:baseline;justify-content:center;gap:.4em;flex-wrap:wrap}
+#zaehler{font-size:min(9.5vh,6.4vw,118px);font-weight:900;color:var(--gold);line-height:1.05;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;text-shadow:0 0 24px rgba(255,201,64,.35)}
+#einheit{font-size:min(3vh,3.4vw,36px);font-weight:700;color:#cfdcf3}
+#worte{font-size:min(3.6vh,4.4vw,44px);font-weight:800;color:#fff;line-height:1.15;min-height:1.15em}
+#wortevoll{font-size:min(1.75vh,2.7vw,21px);color:#9fb3d6;line-height:1.25;min-height:1.25em;margin:.15em auto 0;max-width:110ch;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#skala{position:relative;height:clamp(54px,8.4vh,100px);margin:clamp(2px,.6vh,8px) clamp(14px,3vw,60px) 0}
+#skalabalken{position:absolute;left:0;right:0;top:50%;height:clamp(8px,1.2vh,16px);transform:translateY(-50%);
+  border-radius:999px;background:#1b2b45;overflow:hidden}
+#skalafuell{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#6aa7ff,#ffc940,#ff6a3d);border-radius:999px}
+.dek{position:absolute;top:50%;width:1px;height:clamp(10px,1.6vh,20px);background:#3c5a8a;transform:translate(-50%,-50%)}
+.meilenstein{position:absolute;top:50%;transform:translateX(-50%);font-size:clamp(10px,1.55vh,19px);font-weight:700;
+  color:#9fb3d6;white-space:nowrap;line-height:1.1;transition:color .3s}
+.meilenstein::before{content:"";position:absolute;left:50%;width:2px;background:#6f86ad;transform:translateX(-50%)}
+.meilenstein.oben{bottom:calc(50% + clamp(7px,1.1vh,14px));top:auto}
+.meilenstein.oben::before{top:100%;height:clamp(7px,1.1vh,14px)}
+.meilenstein.unten{top:calc(50% + clamp(7px,1.1vh,14px))}
+.meilenstein.unten::before{bottom:100%;height:clamp(7px,1.1vh,14px)}
+.meilenstein.links{transform:translateX(-12%)}
+.meilenstein.links::before{left:12%}
+.meilenstein.rechts{transform:translateX(-88%)}
+.meilenstein.rechts::before{left:88%}
+.meilenstein.erreicht{color:var(--gold)}
+#skalamarke{position:absolute;top:50%;width:clamp(14px,2vh,24px);aspect-ratio:1;border-radius:50%;background:#fff;
+  border:3px solid var(--gold);transform:translate(-50%,-50%);box-shadow:0 0 12px var(--gold);left:0}
+
+/* ---------- Hochformat ---------- */
+@media (max-aspect-ratio: 13/10){
+  #app{grid-template-rows:auto auto minmax(0,1fr) auto}
+  #buehne{grid-row:3}
+  #textbox{grid-row:2;width:auto;margin:6px 8px 0;justify-self:stretch;padding:10px 14px}
+  #titel{font-size:clamp(20px,3.3vh,40px)}
+  #beschreibung{font-size:clamp(14px,2.05vh,26px)}
+  #vergleich{font-size:clamp(12px,1.8vh,22px)}
+  #monat{display:none}
+  #zaehler{font-size:min(7vh,6.6vw)}
+  #worte{font-size:min(3vh,5vw)}
+  #wortevoll{font-size:min(1.6vh,3vw)}
+  #hinweis{font-size:clamp(12px,1.8vh,20px)}
+  #nav button{font-size:clamp(12px,1.8vh,18px);padding:.35em .7em}
+}
+
+/* ---------- SVG-Animationen ---------- */
+.fb{transform-box:fill-box;transform-origin:center}
+.fbu{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wippen{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.wippen{animation:wippen 2.6s ease-in-out infinite}
+@keyframes schweben{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(12px,-14px) rotate(6deg)}}
+.schweben{animation:schweben 4s ease-in-out infinite}
+@keyframes flackern{0%,100%{transform:scale(1,1)}30%{transform:scale(.85,1.12)}60%{transform:scale(1.1,.9)}}
+.flamme{transform-box:fill-box;transform-origin:50% 100%;animation:flackern .5s ease-in-out infinite}
+@keyframes aufpoppen{0%{transform:scale(0);opacity:0}70%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
+.pop{transform-box:fill-box;transform-origin:center;animation:aufpoppen .5s ease-out both}
+@keyframes zeichnen{to{stroke-dashoffset:0}}
+.zeichnen{animation:zeichnen 1s ease-out both}
+@keyframes einblenden{from{opacity:0}to{opacity:1}}
+.ein{animation:einblenden .8s ease-out both}
+@keyframes fliegen{0%{transform:translate(0,0) scale(.5) rotate(0);opacity:0}10%{opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(360deg);opacity:1}}
+.flug{animation:fliegen 1s cubic-bezier(.3,.1,.3,1) both}
+@keyframes fallen{from{transform:translate(var(--x),-750px) rotate(0)}to{transform:translate(calc(var(--x) + var(--s)),1700px) rotate(var(--r))}}
+.fallen{animation:fallen linear infinite}
+@keyframes funkeln{0%,100%{opacity:1}50%{opacity:.2}}
+.funkeln{animation:funkeln 1.4s ease-in-out infinite}
+@keyframes hochwachsen{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.wachsen{transform-box:fill-box;transform-origin:50% 100%;animation:hochwachsen 2.2s cubic-bezier(.3,.1,.2,1) both}
+@keyframes breitwachsen{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.breit{transform-box:fill-box;transform-origin:0% 50%;animation:breitwachsen 2.4s cubic-bezier(.3,.1,.2,1) both}
+@keyframes schreiben{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(4px,-2px) rotate(-4deg)}50%{transform:translate(9px,1px) rotate(2deg)}75%{transform:translate(5px,-1px) rotate(-2deg)}}
+.schreibhand{animation:schreiben .6s ease-in-out infinite}
+@keyframes rauspurzeln{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.purzeln{animation:rauspurzeln 3.2s ease-in infinite}
+@keyframes schneien{from{transform:translateY(-20px)}to{transform:translateY(300px)}}
+.schnee{animation:schneien linear infinite}
+@keyframes drehen{to{transform:rotate(360deg)}}
+@keyframes zoomraus{from{transform:scale(6)}to{transform:scale(1)}}
+.zoomraus{transform-box:fill-box;transform-origin:center;animation:zoomraus 4s cubic-bezier(.2,.1,.2,1) both}
+@keyframes staunen{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hopsen{animation:staunen 1.2s ease-in-out infinite}
+@keyframes sekfall{from{transform:translate(0,-40px);opacity:1}to{transform:translate(0,150px);opacity:0}}
+@keyframes laufbeine{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@media (prefers-reduced-motion: reduce){
+  #szenen svg.szene{transition-duration:.01s}
+}
+</style>
+</head>
+<body>
+
+<!-- Gemeinsame Bausteine für alle Szenen -->
+<svg id="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="brief" viewBox="0 0 60 40">
+      <rect x="1.5" y="1.5" width="57" height="37" rx="3.5" fill="#fffdf4" stroke="#7d6250" stroke-width="2.4"/>
+      <path d="M2.5 4 L30 24 L57.5 4" fill="none" stroke="#7d6250" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M3 37 L23 20 M57 37 L37 20" stroke="#cdb9a6" stroke-width="1.6"/>
+      <path d="M30 35 c-6-4-9-8-5-11 c2-1.5 4-1 5 1 c1-2 3-2.5 5-1 c4 3 1 7-5 11z" fill="#e0344a"/>
+    </symbol>
+    <pattern id="blumen" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#7a4a2a"/>
+      <g fill="#f0b64a"><circle cx="7" cy="4.5" r="2.6"/><circle cx="9.6" cy="7" r="2.6"/><circle cx="7" cy="9.5" r="2.6"/><circle cx="4.4" cy="7" r="2.6"/></g>
+      <circle cx="7" cy="7" r="1.8" fill="#fff3c4"/>
+      <g fill="#f4e2c2"><circle cx="21" cy="17.5" r="2.4"/><circle cx="23.5" cy="20" r="2.4"/><circle cx="21" cy="22.5" r="2.4"/><circle cx="18.5" cy="20" r="2.4"/></g>
+      <circle cx="21" cy="20" r="1.6" fill="#c0392b"/>
+      <path d="M12 14 q3 -3 5 0 q-3 3 -5 0z" fill="#5f8a3a"/>
+      <path d="M1 22 q3 -3 5 0 q-3 3 -5 0z" fill="#5f8a3a"/>
+    </pattern>
+    <pattern id="briefmuster" width="44" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+      <rect x="4" y="4" width="34" height="23" rx="2" fill="#fffdf4" stroke="#8a7060" stroke-width="1.4"/>
+      <path d="M5 6 L21 18 L37 6" fill="none" stroke="#8a7060" stroke-width="1.4"/>
+      <circle cx="21" cy="22" r="2" fill="#e0344a"/>
+    </pattern>
+    <pattern id="briefmusterklein" width="22" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+      <rect x="2" y="2" width="17" height="11.5" rx="1" fill="#fffdf4" stroke="#8a7060" stroke-width=".9"/>
+      <path d="M2.5 3 L10.5 9 L18.5 3" fill="none" stroke="#8a7060" stroke-width=".9"/>
+    </pattern>
+    <pattern id="sand" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#e8c98a"/>
+      <circle cx="3" cy="4" r="1.2" fill="#c9a463"/><circle cx="11" cy="9" r="1" fill="#f6e0ae"/><circle cx="7" cy="13" r="1.1" fill="#b88f50"/><circle cx="14" cy="2" r=".9" fill="#c9a463"/>
+    </pattern>
+    <radialGradient id="kugel" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".5"/>
+    </radialGradient>
+    <radialGradient id="glanz" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffc940" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sonne" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff6c0"/><stop offset=".6" stop-color="#ffc940"/><stop offset="1" stop-color="#ff8a1e"/>
+    </radialGradient>
+    <linearGradient id="nachthimmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07101f"/><stop offset=".6" stop-color="#1b2f55"/><stop offset="1" stop-color="#36507e"/>
+    </linearGradient>
+    <linearGradient id="abendhimmel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4f86"/><stop offset=".55" stop-color="#9a8fb8"/><stop offset="1" stop-color="#f3b8a0"/>
+    </linearGradient>
+    <linearGradient id="wasser" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f79a8"/><stop offset="1" stop-color="#1f3d66"/>
+    </linearGradient>
+    <linearGradient id="meer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd0ea"/><stop offset="1" stop-color="#5f9fc9"/>
+    </linearGradient>
+    <linearGradient id="tropfen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8f2ff"/><stop offset="1" stop-color="#5fb3e6"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div id="app">
+  <header id="leiste">
+    <div id="monat">Dezember</div>
+    <div id="tage"></div>
+    <div id="bonusmarke">Bonus</div>
+  </header>
+
+  <main id="buehne" aria-live="polite">
+    <div id="szenen"></div>
+    <div id="hinweis">Weiter: Klick · Tippen · Leertaste · →</div>
+    <nav id="nav">
+      <button id="zurueck" type="button" aria-label="Vorherige Szene">◀ Zurück</button>
+      <button id="weiter" type="button" aria-label="Nächste Szene">Weiter ▶</button>
+      <button id="vollbild" type="button" aria-label="Vollbild">⛶</button>
+    </nav>
+  </main>
+
+  <section id="textbox">
+    <div id="datum"></div>
+    <h1 id="titel"></h1>
+    <p id="beschreibung"></p>
+    <div id="vergleich"></div>
+  </section>
+
+  <footer id="unten">
+    <div id="zaehlerzeile"><span id="zaehler">1</span><span id="einheit">Kettenbriefe</span></div>
+    <div id="worte"></div>
+    <div id="wortevoll"></div>
+    <div id="skala">
+      <div id="skalabalken"><div id="skalafuell"></div></div>
+      <div id="skalamarke"></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   SZENEN – hier lässt sich alles ändern, ergänzen oder löschen.
+   - tag:       Tag im Dezember (1–24). Reihenfolge im Array = Reihenfolge der Folien.
+                Tage ohne Eintrag werden beim Weiterklicken übersprungen.
+   - bonus:     true = Bonus-Folie nach dem 24. (Datumsleiste bleibt auf 24)
+   - titel, text: Platzhalter im Text: {gesamt} {neu} {tag} {gesamtWorte} {faktor}
+   - vergleich: { name, wert (Zahl), anzeige } – Vergleichsgröße (oder null)
+   - typ:       Name der Zeichenfunktion in ZEICHNER (unten). Unbekannt → "standard"
+   ===================================================================== */
+const SZENEN = [
+  { tag: 1, typ: "pult",
+    titel: "Es fängt ganz harmlos an.",
+    text: "Herr P sitzt am Pult und schreibt einen Kettenbrief: „Schicke diesen Brief morgen an 6 neue Personen!“ Bis jetzt gibt es genau {gesamt} Brief.",
+    vergleich: null },
+  { tag: 2, typ: "seminar",
+    titel: "Post fürs Fachseminar",
+    text: "Herr P verteilt den Brief im Fachseminar: 6 der 15 Teilnehmenden bekommen ihn. Macht {gesamt} Briefe.",
+    vergleich: { name: "Fachseminar mit Herrn P", wert: 16, anzeige: "16 Personen" } },
+  { tag: 3, typ: "netzwerk",
+    titel: "Der Brief macht die Runde",
+    text: "Jede der 6 schickt ihn an 6 Neue: an die übrigen 9 im Seminar – und hinaus zu Familie, Sportverein, Nachbarn … {neu} neue Briefe, zusammen {gesamt}.",
+    vergleich: { name: "Fachseminar mit Herrn P", wert: 16, anzeige: "16 Personen" } },
+  { tag: 9, typ: "hamburg",
+    titel: "Ganz Hamburg hat Post",
+    text: "Nach 9 Tagen sind es {gesamt} Kettenbriefe – mehr als Hamburg Einwohner hat. Briefe auf den Dächern, in der Alster, im Hafen, aus allen Fenstern.",
+    vergleich: { name: "Hamburg", wert: 1.97e6, anzeige: "≈ 1,97 Mio. Einwohner" } },
+  { tag: 10, typ: "deutschland",
+    titel: "Ausschwärmen!",
+    text: "Hamburg ist voll. Die Briefe schwärmen aus – nach Berlin, München, Köln und in jede Stadt der Republik. {gesamt} Briefe.",
+    vergleich: { name: "Hamburg", wert: 1.97e6, anzeige: "≈ 1,97 Mio. Einwohner" } },
+  { tag: 12, typ: "grenzen",
+    titel: "Deutschland reicht nicht mehr",
+    text: "{gesamtWorte} Briefe: Damit ließe sich ganz Deutschland fünfmal komplett versorgen. Die Briefe quellen über die Grenzen.",
+    vergleich: { name: "Deutschland", wert: 83.5e6, anzeige: "≈ 83,5 Mio. Einwohner" } },
+  { tag: 13, typ: "europa",
+    titel: "Europa ist voll",
+    text: "Rund 745 Millionen Menschen leben in Europa. Längst zu wenig: Es sind schon {gesamtWorte} Briefe.",
+    vergleich: { name: "Europa", wert: 745e6, anzeige: "≈ 745 Mio. Menschen" } },
+  { tag: 14, typ: "globus",
+    titel: "Die ganze Welt hat Post",
+    text: "Jeder Mensch auf der Erde hat einen Kettenbrief – und fast noch einmal so viele sind zusätzlich unterwegs.",
+    vergleich: { name: "Weltbevölkerung", wert: 8.3e9, anzeige: "≈ 8,3 Mrd. Menschen" } },
+  { tag: 16, typ: "saeugetiere",
+    titel: "Von der Maus bis zum Wal",
+    text: "Jetzt machen alle Säugetiere der Erde mit. Schätzung: etwa 140 Milliarden Tiere – Mäuse, Fledermäuse, Kühe, Elefanten, Wale …",
+    vergleich: { name: "Säugetiere (Schätzung)", wert: 140e9, anzeige: "etwa 140 Mrd. Tiere" } },
+  { tag: 22, typ: "ameisen",
+    titel: "Ameisenpost",
+    text: "Auf der Erde leben etwa 20 Billiarden Ameisen (wissenschaftliche Schätzung). Selbst jede Ameise hat jetzt einen Brief – Ameisenstraßen voller Post.",
+    vergleich: { name: "Ameisen (Schätzung)", wert: 2e16, anzeige: "etwa 20 Billiarden" } },
+  { tag: 24, typ: "heiligabend",
+    titel: "Heiligabend",
+    text: "Ein einziger Brief am 1. Dezember – und jetzt: knapp 1 Trillion Kettenbriefe. Frohe Weihnachten, Herr P!",
+    vergleich: { name: "1 Trillion", wert: 1e18, anzeige: "1.000.000.000.000.000.000" } },
+
+  /* ---------- Bonus: Wie groß ist 1 Trillion? ---------- */
+  { bonus: true, typ: "sand",
+    titel: "Wie groß ist 1 Trillion? – Sand",
+    text: "Ein Sandkorn ≈ 1 mm³. Alle Briefe als Sandkörner ergeben fast 1 km³ – ein Würfel, 1 km lang, 1 km breit, 1 km hoch. Oder: ganz Hamburg (755 km²) etwa 1,25 m hoch unter Sand.",
+    vergleich: null },
+  { bonus: true, typ: "zeit",
+    titel: "Wie groß ist 1 Trillion? – Zeit",
+    text: "Jede Sekunde ein Brief, ohne Pause: Das dauert rund 30 Milliarden Jahre – mehr als doppelt so lange, wie das Universum alt ist (13,8 Mrd. Jahre).",
+    vergleich: null },
+  { bonus: true, typ: "papier",
+    titel: "Wie groß ist 1 Trillion? – Papierstapel",
+    text: "Ein Blatt ist etwa 0,1 mm dick. Alle Briefe gestapelt: rund 95 Milliarden km hoch – über 600-mal die Entfernung von der Erde zur Sonne.",
+    vergleich: null },
+  { bonus: true, typ: "atome",
+    titel: "Wie groß ist 1 Trillion? – Atome",
+    text: "Atome sind winzig: 1 Trillion Atome ergeben nur ein Wassertröpfchen von etwa 0,25 mm Durchmesser.",
+    vergleich: null },
+  { bonus: true, typ: "erden",
+    titel: "Wie groß ist 1 Trillion? – Menschen",
+    text: "Man bräuchte etwa 114 Millionen Erden voller Menschen, damit jeder Mensch genau einen Brief bekommt.",
+    vergleich: null },
+  { bonus: true, typ: "schluss",
+    titel: "Exponentielles Wachstum",
+    text: "Jeder Tag ist größer als alle vorherigen zusammen: Allein am 24. kommen mehr Briefe dazu als am 1. bis 23. Dezember insgesamt. (Echte Kettenbriefe brechen übrigens viel früher ab – Überschneidungen, und nicht jeder macht mit.)",
+    vergleich: null },
+];
+
+/* Meilensteine auf der logarithmischen Skala */
+const MEILENSTEINE = [
+  { name: "Fachseminar", wert: 16 },
+  { name: "Hamburg", wert: 1.97e6 },
+  { name: "Deutschland", wert: 83.5e6 },
+  { name: "Welt", wert: 8.3e9 },
+  { name: "Säugetiere", wert: 140e9 },
+  { name: "Ameisen", wert: 2e16 },
+  { name: "1 Trillion", wert: 1e18 },
+];
+const ANZAHL_NEUE = 6;      // jeder schickt an 6 neue Personen
+const LETZTER_TAG = 24;
+
+/* =====================================================================
+   Mathematik (BigInt)
+   ===================================================================== */
+const B6 = BigInt(ANZAHL_NEUE);
+function neuAmTag(n) { return n < 1 ? 0n : B6 ** BigInt(n - 1); }                     // 6^(n-1)
+function gesamtNachTag(n) { return n < 1 ? 0n : (B6 ** BigInt(n) - 1n) / (B6 - 1n); }   // (6^n − 1)/5
+
+function punkte(b) { return b.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+function dezimal(x, stellen) { return x.toFixed(stellen).replace(".", ","); }
+
+/* ---------- Zahlwörter (deutsch, lange Skala) ---------- */
+const EINER = ["", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"];
+const ZEHNBIS19 = ["zehn", "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"];
+const ZEHNER = ["", "", "zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"];
+const GROSS = [ // 10^(6k)…  [Einzahl, Mehrzahl]
+  ["Million", "Millionen"], ["Milliarde", "Milliarden"], ["Billion", "Billionen"],
+  ["Billiarde", "Billiarden"], ["Trillion", "Trillionen"], ["Trilliarde", "Trilliarden"]];
+function unter100(n) {
+  if (n < 10) return EINER[n];
+  if (n < 20) return ZEHNBIS19[n - 10];
+  const e = n % 10;
+  return (e ? EINER[e] + "und" : "") + ZEHNER[Math.floor(n / 10)];
+}
+function unter1000(n) {
+  const h = Math.floor(n / 100), r = n % 100;
+  return (h ? EINER[h] + "hundert" : "") + (r ? unter100(r) : "");
+}
+function unterMillion(n) {
+  const t = Math.floor(n / 1000), r = n % 1000;
+  return (t ? unter1000(t) + "tausend" : "") + (r ? unter1000(r) : "");
+}
+function inWorten(b) {
+  b = BigInt(b);
+  if (b === 0n) return "null";
+  const teile = [];
+  let rest = b % 1000000n;
+  let hoch = b / 1000000n;
+  let k = 0;
+  const gruppen = [];
+  while (hoch > 0n) { gruppen.push(Number(hoch % 1000n)); hoch /= 1000n; }
+  for (let i = gruppen.length - 1; i >= 0; i--) {
+    const g = gruppen[i];
+    if (!g) continue;
+    const [ein, mehr] = GROSS[i];
+    if (g === 1) teile.push("eine " + ein);
+    else teile.push(unter1000(g) + (g % 100 === 1 ? "e" : "") + " " + mehr);
+  }
+  const r = Number(rest);
+  if (r) teile.push(unterMillion(r) + (r % 100 === 1 ? "s" : ""));
+  return teile.join(" ");
+}
+const KURZ = [[1e18, "Trillion", "Trillionen"], [1e15, "Billiarde", "Billiarden"], [1e12, "Billion", "Billionen"],
+              [1e9, "Milliarde", "Milliarden"], [1e6, "Million", "Millionen"]];
+function kurzWorte(b) {
+  const x = Number(b);
+  if (x < 1e6) return inWorten(b);
+  for (const [w, ein, mehr] of KURZ) {
+    if (x >= w * 0.9995) {
+      const v = x / w;
+      const s = v >= 100 ? dezimal(v, 0) : v >= 10 ? dezimal(v, 1) : dezimal(v, 2);
+      return "≈ " + s + " " + (s === "1,00" || s === "1" ? ein : mehr);
+    }
+  }
+  return inWorten(b);
+}
+function zusatz(b) {
+  const x = Number(b);
+  if (x >= 9e17 && x < 1e18) return " – knapp 1 Trillion";
+  return "";
+}
+
+/* =====================================================================
+   Hilfen fürs Zeichnen
+   ===================================================================== */
+function zufall(seed) {
+  let s = (seed * 2654435761) >>> 0 || 1;
+  return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+}
+const r1 = (n) => Math.round(n * 10) / 10;
+function brief(x, y, s = 1, rot = 0, attr = "") {
+  return `<use href="#brief" x="-30" y="-20" width="60" height="40" transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(rot)}) scale(${r1(s * 100) / 100})" ${attr}/>`;
+}
+/* Briefhaufen: viele Umschläge in einer flachen Ellipse */
+function haufen(cx, cy, breite, hoehe, anzahl, seed, s = 0.6) {
+  const R = zufall(seed); let o = "";
+  for (let i = 0; i < anzahl; i++) {
+    const t = i / anzahl;
+    const y = cy - t * hoehe * (0.6 + R() * 0.4);
+    const w = breite * (1 - t * 0.7);
+    o += brief(cx + (R() - 0.5) * w, y, s * (0.8 + R() * 0.4), (R() - 0.5) * 70);
+  }
+  return o;
+}
+function grossflaeche(farbe) { return `<rect x="-1800" y="-1500" width="5200" height="3900" fill="${farbe}"/>`; }
+function lonlat(punkte, proj) { return "M" + punkte.map(([lo, la]) => { const [x, y] = proj(lo, la); return r1(x) + " " + r1(y); }).join(" L") + " Z"; }
+
+/* ---------- Herr P ---------- */
+const HAUT = "#f2c6a0", HAUT_S = "#dca17c", HAAR = "#2a1d14", PINK = "#f06aa8", PINK_S = "#c94a88", SCHUH = "#ff3d9a";
+const P_HAARE = (() => {           // genau 50 einzelne Haare, einmal berechnet
+  const R = zufall(50); const h = [];
+  for (let i = 0; i < 50; i++) {
+    const u = (i / 49) * 2 - 1;
+    const a = (270 + 78 * Math.sign(u) * Math.pow(Math.abs(u), 0.55) + (R() - 0.5) * 6) * Math.PI / 180;
+    const x0 = 33 * 0.96 * Math.cos(a), y0 = -392 + 41 * 0.96 * Math.sin(a);
+    const nx = Math.cos(a), ny = Math.sin(a);
+    const len = 9 + R() * 10, kipp = (R() - 0.5) * 0.9;
+    const dx = nx * Math.cos(kipp) - ny * Math.sin(kipp), dy = nx * Math.sin(kipp) + ny * Math.cos(kipp);
+    const x1 = x0 + dx * len, y1 = y0 + dy * len;
+    const cx = (x0 + x1) / 2 + (R() - 0.5) * 7, cy = (y0 + y1) / 2 + (R() - 0.5) * 7;
+    h.push(`M${r1(x0)} ${r1(y0)} Q${r1(cx)} ${r1(cy)} ${r1(x1)} ${r1(y1)}`);
+  }
+  return h.join(" ");
+})();
+const P_STOPPELN = (() => {
+  const R = zufall(7); let o = "";
+  let n = 0;
+  while (n < 90) {
+    const x = (R() - 0.5) * 62, y = -384 + R() * 33;
+    if ((x * x) / (31 * 31) + ((y + 392) * (y + 392)) / (40 * 40) > 1) continue;
+    if (y < -372 && Math.abs(x) < 9) continue;
+    o += `<circle cx="${r1(x)}" cy="${r1(y)}" r="1"/>`; n++;
+  }
+  return o;
+})();
+function arm(pts, hand = true, extra = "") {
+  const [a, b, c] = pts;
+  const d = `M${a[0]} ${a[1]} Q${b[0]} ${b[1]} ${c[0]} ${c[1]}`;
+  return `<path d="${d}" fill="none" stroke="#3e2414" stroke-width="27" stroke-linecap="round"/>` +
+    `<path d="${d}" fill="none" stroke="url(#blumen)" stroke-width="21" stroke-linecap="round"/>` +
+    (hand ? `<circle cx="${c[0]}" cy="${c[1]}" r="11.5" fill="${HAUT}" stroke="${HAUT_S}" stroke-width="2"/>` : "") + extra;
+}
+/* pose: stehen | staunen | verteilen | sitzen (schreibend) | lupe ; opt.muetze */
+function herrP(x, y, s = 1, pose = "stehen", opt = {}) {
+  const sitzt = pose === "sitzen";
+  const hoch = sitzt ? 105 : 0;
+  let o = `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})">`;
+  // Beine + Schuhe
+  if (sitzt) {
+    o += `<path d="M-38 -60 L-36 -12 L-12 -12 L-14 -60 Z M14 -60 L12 -12 L36 -12 L38 -60 Z" fill="${PINK}" stroke="${PINK_S}" stroke-width="3"/>`;
+  } else {
+    o += `<path d="M-38 -206 L-36 -12 L-12 -12 L-3 -168 L3 -168 L12 -12 L36 -12 L38 -206 Z" fill="${PINK}" stroke="${PINK_S}" stroke-width="3" stroke-linejoin="round"/>` +
+      `<path d="M-24 -150 L-24 -20 M24 -150 L24 -20" stroke="${PINK_S}" stroke-width="2" opacity=".6"/>`;
+  }
+  o += `<ellipse cx="-27" cy="-6" rx="25" ry="10" fill="${SCHUH}" stroke="#b0206a" stroke-width="2.5"/>` +
+       `<ellipse cx="27" cy="-6" rx="25" ry="10" fill="${SCHUH}" stroke="#b0206a" stroke-width="2.5"/>` +
+       `<ellipse cx="-33" cy="-10" rx="8" ry="3" fill="#fff" opacity=".45"/><ellipse cx="21" cy="-10" rx="8" ry="3" fill="#fff" opacity=".45"/>`;
+  // Oberkörper (beim Sitzen nach unten versetzt)
+  o += `<g transform="translate(0 ${hoch})">`;
+  // Arme hinten
+  let armeHinten = "", armeVorne = "";
+  if (pose === "staunen") {
+    armeHinten = arm([[-46, -326], [-98, -350], [-104, -420]]) + arm([[46, -326], [98, -350], [104, -420]]);
+  } else if (pose === "verteilen") {
+    armeHinten = arm([[-46, -326], [-62, -262], [-56, -200]]);
+    armeVorne = arm([[46, -326], [110, -318], [160, -350]], true, brief(176, -368, 0.75, -15));
+  } else if (pose === "sitzen") {
+    armeVorne = arm([[-46, -326], [-74, -280], [-22, -262]]) +
+      `<g class="schreibhand">` + arm([[46, -326], [86, -284], [34, -266]]) +
+      `<path d="M34 -266 L60 -300" stroke="#222" stroke-width="5" stroke-linecap="round"/><path d="M33 -264 L36 -270" stroke="#0a2a6a" stroke-width="3"/></g>`;
+  } else if (pose === "lupe") {
+    armeHinten = arm([[-46, -326], [-62, -262], [-56, -200]]);
+    armeVorne = arm([[46, -326], [100, -300], [140, -330]], true,
+      `<path d="M146 -336 L160 -356" stroke="#5a3a1a" stroke-width="9" stroke-linecap="round"/>` +
+      `<circle cx="178" cy="-382" r="30" fill="rgba(200,235,255,.35)" stroke="#333" stroke-width="7"/>`);
+  } else {
+    armeHinten = arm([[-46, -326], [-64, -262], [-58, -198]]) + arm([[46, -326], [64, -262], [58, -198]]);
+  }
+  o += armeHinten;
+  // Hemd mit Blumenmuster
+  o += `<path d="M-50 -336 Q-58 -262 -42 -200 L42 -200 Q58 -262 50 -336 Q0 -352 -50 -336 Z" fill="url(#blumen)" stroke="#3e2414" stroke-width="3.5" stroke-linejoin="round"/>`;
+  o += `<path d="M-11 -345 L0 -322 L11 -345 Z" fill="${HAUT}"/>` +
+       `<path d="M-13 -347 L-3 -318 L-24 -330 Z M13 -347 L3 -318 L24 -330 Z" fill="#8c5a36" stroke="#3e2414" stroke-width="2.5" stroke-linejoin="round"/>` +
+       `<path d="M0 -318 L0 -210" stroke="#3e2414" stroke-width="2" opacity=".5"/>` +
+       `<circle cx="0" cy="-296" r="2.6" fill="#e8d6b8"/><circle cx="0" cy="-266" r="2.6" fill="#e8d6b8"/><circle cx="0" cy="-236" r="2.6" fill="#e8d6b8"/>`;
+  if (!sitzt) o += `<rect x="-41" y="-214" width="82" height="13" rx="3" fill="#4a2c1a"/><rect x="-7" y="-215" width="14" height="15" rx="2" fill="none" stroke="#d9b45a" stroke-width="3"/>`;
+  // Hals + Kopf
+  o += `<rect x="-11" y="-362" width="22" height="22" fill="${HAUT}"/>`;
+  o += `<ellipse cx="-33" cy="-390" rx="7" ry="11" fill="${HAUT}" stroke="${HAUT_S}" stroke-width="2"/><ellipse cx="33" cy="-390" rx="7" ry="11" fill="${HAUT}" stroke="${HAUT_S}" stroke-width="2"/>`;
+  o += `<ellipse cx="0" cy="-392" rx="33" ry="41" fill="${HAUT}" stroke="${HAUT_S}" stroke-width="2.5"/>`;
+  o += `<ellipse cx="-10" cy="-423" rx="13" ry="6" fill="#fff" opacity=".4" transform="rotate(-18 -10 -423)"/>`;
+  // Sieben-Tage-Bart
+  o += `<path d="M-31 -386 Q-30 -354 0 -350 Q30 -354 31 -386 Q20 -372 0 -372 Q-20 -372 -31 -386 Z" fill="#5b4636" opacity=".22"/>`;
+  o += `<g fill="#3a2a20" opacity=".8">${P_STOPPELN}</g>`;
+  // Haare: 50 einzelne Striche
+  o += `<path d="${P_HAARE}" fill="none" stroke="${HAAR}" stroke-width="1.7" stroke-linecap="round"/>`;
+  // Gesicht
+  const staunt = pose === "staunen";
+  if (staunt) {
+    o += `<circle cx="-17" cy="-396" r="6" fill="#fff"/><circle cx="17" cy="-396" r="6" fill="#fff"/><circle cx="-17" cy="-396" r="3" fill="#222"/><circle cx="17" cy="-396" r="3" fill="#222"/>` +
+         `<path d="M-28 -419 Q-17 -426 -6 -420 M6 -420 Q17 -426 28 -419" stroke="${HAAR}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  } else {
+    o += `<circle cx="-17" cy="-395" r="3.2" fill="#222"/><circle cx="17" cy="-395" r="3.2" fill="#222"/>` +
+         `<path d="M-27 -412 Q-17 -416 -7 -412 M7 -412 Q17 -416 27 -412" stroke="${HAAR}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  }
+  o += `<path d="M-1 -394 Q-8 -380 1 -377" stroke="${HAUT_S}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  // Mund
+  o += staunt ? `<ellipse cx="0" cy="-359" rx="5" ry="6" fill="#7a2a2a"/>` : `<path d="M-8 -361 Q0 -355 8 -361" stroke="#7a2a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  // Schnurrbart (länger)
+  o += `<path d="M0 -375 C-9 -379 -24 -376 -30 -361 C-26 -364 -22 -366 -19 -366 C-12 -366 -6 -367 0 -369 C6 -367 12 -366 19 -366 C22 -366 26 -364 30 -361 C24 -376 9 -379 0 -375 Z" fill="${HAAR}"/>`;
+  // Große eckige Brille
+  o += `<g fill="rgba(210,235,255,.28)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round">` +
+       `<rect x="-33" y="-409" width="28" height="25" rx="3.5"/><rect x="5" y="-409" width="28" height="25" rx="3.5"/></g>` +
+       `<path d="M-5 -399 Q0 -403 5 -399 M-33 -402 L-39 -398 M33 -402 L39 -398" stroke="#1d1d1d" stroke-width="3.2" fill="none"/>` +
+       `<path d="M-29 -405 L-23 -405 M9 -405 L15 -405" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+  if (opt.muetze) {
+    o += `<path d="M-36 -418 Q-10 -470 40 -468 Q30 -452 34 -418 Z" fill="#d42a2a"/><path d="M-40 -422 Q0 -432 40 -422 L40 -410 Q0 -420 -40 -410 Z" fill="#fff"/><circle cx="44" cy="-468" r="9" fill="#fff"/>`;
+  }
+  o += armeVorne;
+  o += `</g></g>`;
+  return o;
+}
+
+/* ---------- Teilnehmende des Fachseminars ---------- */
+const SEMINAR = [
+  { haar: "lang",   hf: "#e8c46a", top: "#3f7fbf" },
+  { haar: "bob",    hf: "#2b1b12", top: "#c0392b", brille: 1 },
+  { haar: "dutt",   hf: "#8b4a2b", top: "#27ae60" },
+  { haar: "locken", hf: "#1a1a1a", top: "#f39c12", haut: "#8d5a3b" },
+  { haar: "zopf",   hf: "#c0562a", top: "#8e44ad" },
+  { haar: "kurz",   hf: "#a8a8a8", top: "#16a085", brille: 1 },
+  { haar: "pony",   hf: "#5a3a22", top: "#e67e22" },
+  { mann: 1,        hf: "#f2d16b", top: "#1f6fd1" },
+  { haar: "wellen", hf: "#d9a441", top: "#d35480" },
+  { haar: "bob",    hf: "#a0522d", top: "#2c3e50", schal: "#f1c40f" },
+  { haar: "lang",   hf: "#1c1c1c", top: "#e74c3c", haut: "#c68e5f" },
+  { haar: "locken", hf: "#b5651d", top: "#7f8c8d" },
+  { haar: "dutt",   hf: "#f3e3b0", top: "#9b59b6" },
+  { haar: "kurz",   hf: "#7a2f6e", top: "#f1c40f" },
+  { haar: "zopf",   hf: "#3b2416", top: "#1abc9c", brille: 1 },
+];
+const EMPFAENGER = [1, 3, 5, 8, 11, 13];   // die 6, die am 2. Dezember Post bekommen
+
+function person(x, y, s, c, extra = "") {
+  const haut = c.haut || "#f5cfae", hf = c.hf;
+  let hinten = "", vorne = "";
+  const kappe = `<path d="M-30 -40 Q-32 -74 0 -72 Q32 -74 30 -40 Q22 -60 0 -58 Q-22 -60 -30 -40 Z" fill="${hf}"/>`;
+  if (c.mann) {
+    vorne = `<path d="M-29 -44 Q-30 -72 0 -71 Q30 -72 29 -44 Q20 -58 0 -56 Q-20 -58 -29 -44 Z" fill="${hf}"/>` +
+      `<path d="M-22 -66 l-4 -10 M-12 -70 l-2 -11 M-2 -71 l1 -11 M8 -70 l3 -10 M18 -67 l5 -9" stroke="${hf}" stroke-width="5" stroke-linecap="round"/>`;
+  } else switch (c.haar) {
+    case "lang":   hinten = `<path d="M-33 -42 Q-38 -82 0 -74 Q38 -82 33 -42 L38 22 L-38 22 Z" fill="${hf}"/>`; vorne = kappe; break;
+    case "wellen": hinten = `<path d="M-33 -42 Q-40 -84 0 -75 Q40 -84 33 -42 Q44 -20 34 0 Q44 14 36 24 L-36 24 Q-44 14 -34 0 Q-44 -20 -33 -42 Z" fill="${hf}"/>`; vorne = kappe; break;
+    case "bob":    hinten = `<path d="M-34 -40 Q-36 -80 0 -75 Q36 -80 34 -40 L35 -12 L-35 -12 Z" fill="${hf}"/>`;
+                   vorne = `<path d="M-31 -38 Q-32 -76 0 -73 Q32 -76 31 -38 Q16 -56 -4 -54 Q-22 -52 -31 -38 Z" fill="${hf}"/>`; break;
+    case "dutt":   hinten = `<circle cx="0" cy="-80" r="15" fill="${hf}"/>`; vorne = kappe; break;
+    case "zopf":   hinten = `<path d="M24 -62 Q52 -50 44 -10 Q40 10 48 22 Q30 14 32 -14 Q34 -40 18 -54 Z" fill="${hf}"/>`; vorne = kappe; break;
+    case "locken": {
+      let k = ""; for (let i = 0; i < 13; i++) { const a = Math.PI * (0.95 + i * 1.1 / 12); k += `<circle cx="${r1(Math.cos(a) * 33)}" cy="${r1(-40 + Math.sin(a) * 36)}" r="11" fill="${hf}"/>`; }
+      hinten = k + `<circle cx="-34" cy="-22" r="10" fill="${hf}"/><circle cx="34" cy="-22" r="10" fill="${hf}"/>`;
+      vorne = `<path d="M-28 -46 Q-20 -70 0 -68 Q20 -70 28 -46 Q14 -58 0 -56 Q-14 -58 -28 -46 Z" fill="${hf}"/>`; break; }
+    case "kurz":   vorne = `<path d="M-30 -38 Q-34 -76 2 -73 Q34 -74 30 -42 Q22 -62 -4 -56 Q-22 -52 -30 -38 Z" fill="${hf}"/>`; break;
+    case "pony":   hinten = `<path d="M-33 -42 Q-38 -82 0 -74 Q38 -82 33 -42 L36 18 L-36 18 Z" fill="${hf}"/>`;
+                   vorne = `<path d="M-30 -40 Q-32 -76 0 -73 Q32 -76 30 -40 L28 -48 L-28 -48 Z" fill="${hf}"/>`; break;
+  }
+  const breit = c.mann ? 1.18 : 1;
+  let o = `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})">` + extra + hinten +
+    `<path d="M${-52 * breit} 70 Q${-50 * breit} 8 -18 0 L18 0 Q${50 * breit} 8 ${52 * breit} 70 Z" fill="${c.top}"/>` +
+    `<rect x="-9" y="-16" width="18" height="18" fill="${haut}"/>`;
+  if (c.mann) o += `<path d="M${-44 * breit} 18 L-16 2 M${44 * breit} 18 L16 2" stroke="#fff" stroke-width="5" opacity=".85"/><path d="M-14 0 L0 12 L14 0" fill="none" stroke="#fff" stroke-width="3"/>`;
+  if (c.schal) o += `<path d="M-22 0 Q0 14 22 0 L20 10 Q0 22 -20 10 Z" fill="${c.schal}"/><rect x="8" y="8" width="9" height="26" rx="3" fill="${c.schal}"/>`;
+  o += `<circle cx="0" cy="-40" r="29" fill="${haut}"/>` +
+    `<circle cx="-10" cy="-38" r="3" fill="#2a2a2a"/><circle cx="10" cy="-38" r="3" fill="#2a2a2a"/>` +
+    `<circle cx="-17" cy="-28" r="5" fill="#ff8a8a" opacity=".35"/><circle cx="17" cy="-28" r="5" fill="#ff8a8a" opacity=".35"/>` +
+    `<path d="M-8 -26 Q0 -19 8 -26" stroke="#7a3030" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if (c.brille) o += `<g fill="none" stroke="#333" stroke-width="2.4"><circle cx="-10" cy="-38" r="8"/><circle cx="10" cy="-38" r="8"/><path d="M-2 -38 L2 -38"/></g>`;
+  o += vorne + `</g>`;
+  return o;
+}
+
+/* =====================================================================
+   ZEICHNER – jede Funktion liefert { svg, tick?(t, wurzel) }
+   Weltkoordinaten: Kernbereich x 300…1300, y 50…850 ist immer sichtbar.
+   ===================================================================== */
+const ZEICHNER = {};
+
+/* ----- 1. Dezember: Herr P am Pult ----- */
+ZEICHNER.pult = () => {
+  let o = grossflaeche("#efdcb8");
+  o += `<rect x="-1800" y="690" width="5200" height="2000" fill="#b07c4f"/>`;
+  for (let i = -20; i < 40; i++) o += `<path d="M${i * 120} 690 L${i * 120 - 60} 2000" stroke="#966540" stroke-width="3"/>`;
+  o += `<rect x="-1800" y="670" width="5200" height="22" fill="#8d6040"/>`;
+  // Fenster mit Schneefall
+  o += `<g><rect x="300" y="150" width="250" height="300" rx="6" fill="#203a66"/>`;
+  o += `<clipPath id="fensterclip"><rect x="300" y="150" width="250" height="300"/></clipPath><g clip-path="url(#fensterclip)">`;
+  o += `<path d="M300 400 Q380 370 460 395 T560 385 L560 460 L300 460 Z" fill="#e8f0ff"/>`;
+  const R = zufall(3);
+  for (let i = 0; i < 26; i++) o += `<circle class="schnee" cx="${r1(300 + R() * 250)}" cy="${r1(130 + R() * 60)}" r="${r1(2 + R() * 3)}" fill="#fff" style="animation-duration:${r1(3 + R() * 4)}s;animation-delay:-${r1(R() * 6)}s"/>`;
+  o += `</g><path d="M425 150 V450 M300 300 H550" stroke="#f6ead2" stroke-width="10"/><rect x="300" y="150" width="250" height="300" rx="6" fill="none" stroke="#f6ead2" stroke-width="14"/></g>`;
+  // Tafel
+  o += `<rect x="640" y="110" width="640" height="300" rx="8" fill="#2f5d4a" stroke="#7a5230" stroke-width="16"/>` +
+    `<text x="960" y="190" text-anchor="middle" font-size="46" fill="#f4f4ea" font-family="Comic Sans MS,Chalkboard,cursive" font-weight="700">Kettenbrief</text>` +
+    `<text x="960" y="250" text-anchor="middle" font-size="30" fill="#e7efe0" font-family="Comic Sans MS,Chalkboard,cursive">Bitte morgen an</text>` +
+    `<text x="960" y="292" text-anchor="middle" font-size="30" fill="#e7efe0" font-family="Comic Sans MS,Chalkboard,cursive">6 neue Personen schicken!</text>` +
+    `<text x="960" y="365" text-anchor="middle" font-size="40" fill="#ffd75a" font-family="Comic Sans MS,Chalkboard,cursive">1 → 6 → 36 → …</text>`;
+  // Kalenderblatt
+  o += `<g transform="translate(1180 470) rotate(4)"><rect x="-50" y="-10" width="100" height="110" rx="6" fill="#fff" stroke="#bbb" stroke-width="2"/><rect x="-50" y="-10" width="100" height="30" rx="6" fill="#e0344a"/><text x="0" y="12" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">DEZ</text><text x="0" y="82" text-anchor="middle" font-size="58" font-weight="900" fill="#333">1</text></g>`;
+  // Herr P sitzend
+  o += herrP(880, 830, 1, "sitzen");
+  // Pult
+  o += `<path d="M560 690 L1200 690 L1230 720 L530 720 Z" fill="#a0683c"/><rect x="530" y="718" width="700" height="18" fill="#7e4f2b"/>` +
+    `<rect x="560" y="736" width="640" height="60" fill="#8d5a33"/><rect x="580" y="748" width="600" height="36" rx="4" fill="none" stroke="#6e4325" stroke-width="3"/>`;
+  // Papier mit wachsender Schrift
+  o += `<g transform="translate(890 696) rotate(-4)"><path d="M-70 -14 L70 -14 L80 16 L-80 16 Z" fill="#fffdf4" stroke="#c8b8a0" stroke-width="2"/>`;
+  for (let i = 0; i < 3; i++) o += `<path d="M${-58 + i * 2} ${-6 + i * 8} L${48 - i * 14} ${-6 + i * 8}" stroke="#2a3f8a" stroke-width="2" stroke-dasharray="120" stroke-dashoffset="120" class="zeichnen" style="animation-duration:2.5s;animation-delay:${0.6 + i * 2.4}s"/>`;
+  o += `</g>`;
+  // Adventskranz mit 1 Kerze
+  o += `<g transform="translate(680 690)"><ellipse cx="0" cy="-4" rx="78" ry="18" fill="#2f6b34"/><ellipse cx="0" cy="-8" rx="66" ry="12" fill="#3c8a42"/>`;
+  [[-46, -12], [-14, -20], [20, -20], [50, -12]].forEach(([cx, cy], i) => {
+    o += `<rect x="${cx - 8}" y="${cy - 52}" width="16" height="52" rx="3" fill="#c0392b"/>`;
+    if (i === 0) o += `<ellipse class="flamme" cx="${cx}" cy="${cy - 62}" rx="6" ry="11" fill="#ffcc33"/><circle cx="${cx}" cy="${cy - 60}" r="26" fill="url(#glanz)"/>`;
+  });
+  o += `<circle cx="-30" cy="-2" r="5" fill="#e74c3c"/><circle cx="34" cy="0" r="5" fill="#f1c40f"/><circle cx="2" cy="4" r="5" fill="#e74c3c"/></g>`;
+  // Tasse
+  o += `<g transform="translate(1110 690)"><rect x="-22" y="-44" width="44" height="44" rx="6" fill="#f06aa8"/><path d="M22 -34 Q40 -30 22 -12" stroke="#f06aa8" stroke-width="7" fill="none"/><path d="M-8 -54 q6 -10 0 -18 M6 -54 q6 -10 0 -18" stroke="#ccc" stroke-width="3" fill="none" class="funkeln"/></g>`;
+  // ein fertiger Brief
+  o += `<g transform="translate(1010 672)" class="pop" style="animation-delay:7s">${brief(0, 0, 1, -8)}</g>`;
+  return { svg: o };
+};
+
+/* ----- 2. Dezember: Fachseminar ----- */
+function seminarRaum() {
+  let o = grossflaeche("#f1e3c6");
+  o += `<rect x="-1800" y="430" width="5200" height="2000" fill="#c49a6c"/><rect x="-1800" y="420" width="5200" height="14" fill="#9c7048"/>`;
+  o += `<rect x="560" y="70" width="720" height="210" rx="8" fill="#fbfbf7" stroke="#9aa3ad" stroke-width="10"/>` +
+    `<text x="920" y="160" text-anchor="middle" font-size="54" font-weight="900" fill="#2a5aa8">Fachseminar</text>` +
+    `<text x="920" y="225" text-anchor="middle" font-size="34" fill="#c0392b" font-family="Comic Sans MS,Chalkboard,cursive">Heute: Post von Herrn P ✉</text>`;
+  o += `<g><rect x="1320" y="90" width="170" height="230" fill="#9fc6ea" stroke="#f6ead2" stroke-width="12"/><path d="M1405 90 V320" stroke="#f6ead2" stroke-width="8"/></g>`;
+  o += `<g><rect x="200" y="90" width="170" height="230" fill="#9fc6ea" stroke="#f6ead2" stroke-width="12"/><path d="M285 90 V320" stroke="#f6ead2" stroke-width="8"/></g>`;
+  return o;
+}
+function seminarPlaetze() {
+  const reihen = [{ y: 440, s: 0.72, x0: 650, dx: 145 }, { y: 575, s: 0.86, x0: 620, dx: 162 }, { y: 725, s: 1.0, x0: 590, dx: 178 }];
+  const p = [];
+  reihen.forEach((r, ri) => { for (let j = 0; j < 5; j++) p.push({ x: r.x0 + j * r.dx, y: r.y, s: r.s, reihe: ri }); });
+  return { reihen, p };
+}
+ZEICHNER.seminar = () => {
+  let o = seminarRaum();
+  const { reihen, p } = seminarPlaetze();
+  const hand = { x: 360 + 176 * 0.85, y: 860 - 368 * 0.85 };
+  const flug = [];
+  reihen.forEach((r, ri) => {
+    for (let j = 0; j < 5; j++) {
+      const i = ri * 5 + j, q = p[i];
+      const hy = q.y - 62 * q.s;
+      const empf = EMPFAENGER.indexOf(i);
+      let extra = "";
+      if (empf >= 0) {
+        const d = 1.0 + empf * 0.4;
+        extra = `<circle cx="0" cy="-40" r="50" fill="#ffc940" opacity=".45" stroke="#ffb000" stroke-width="5" class="pop" style="animation-delay:${d + 0.9}s"/>`;
+        flug.push({ dx: q.x - hand.x, dy: hy + 52 * q.s - hand.y, d, s: q.s });
+      }
+      o += person(q.x, hy, q.s, SEMINAR[i], extra);
+    }
+    const breite = 5 * r.dx + 40;
+    o += `<rect x="${r.x0 - r.dx / 2 - 20}" y="${r.y}" width="${breite}" height="${26 * r.s}" fill="#d9a56b"/><rect x="${r.x0 - r.dx / 2 - 20}" y="${r.y + 26 * r.s}" width="${breite}" height="${70 * r.s}" fill="#b47c45"/>`;
+    EMPFAENGER.forEach((e, k) => { if (Math.floor(e / 5) === ri) { const q = p[e]; o += `<g transform="translate(${q.x} ${q.y + 4})"><g class="pop" style="animation-delay:${1.9 + k * 0.4}s">${brief(0, 0, q.s * 0.9, -6)}</g></g>`; } });
+  });
+  o += herrP(360, 860, 0.85, "verteilen");
+  flug.forEach((f) => {
+    o += `<g transform="translate(${r1(hand.x)} ${r1(hand.y)})"><g class="flug" style="--dx:${r1(f.dx)}px;--dy:${r1(f.dy)}px;animation-delay:${f.d}s;animation-duration:.9s;animation-fill-mode:both">` +
+      `<g style="animation:einblenden .1s ${f.d + 0.9}s reverse both">${brief(0, 0, 0.9)}</g></g></g>`;
+  });
+  return { svg: o };
+};
+
+/* ----- 3. Dezember: Netzwerk ----- */
+ZEICHNER.netzwerk = () => {
+  let o = grossflaeche("#14223a");
+  for (let i = -20; i < 40; i++) o += `<path d="M${i * 80} -1500 V2400" stroke="#1b2d4b" stroke-width="2"/><path d="M-1800 ${i * 80} H3400" stroke="#1b2d4b" stroke-width="2"/>`;
+  const box = { x: 640, y: 330, w: 320, h: 240 };
+  const knoten = [];
+  for (let i = 0; i < 15; i++) knoten.push({ x: 690 + (i % 5) * 55, y: 410 + Math.floor(i / 5) * 55 });
+  const cl = [
+    { name: "Familie", a: -120 }, { name: "Sportverein", a: -60 }, { name: "Nachbarn", a: 0 },
+    { name: "Chor", a: 60 }, { name: "Kita-Eltern", a: 120 }, { name: "Kollegium", a: 180 }];
+  const zuordnung = { 1: 0, 3: 1, 8: 2, 13: 3, 11: 4, 5: 5 };
+  // Innen: die 9 übrigen werden von den nächsten Absendern erreicht (3×2 + 3×1)
+  const rest = [...Array(15).keys()].filter((i) => !EMPFAENGER.includes(i));
+  const innenAnz = { 1: 2, 3: 2, 5: 2, 8: 1, 11: 1, 13: 1 };
+  const innen = [];
+  const frei = new Set(rest);
+  EMPFAENGER.forEach((e) => {
+    for (let k = 0; k < innenAnz[e]; k++) {
+      let best = -1, bd = 1e9;
+      frei.forEach((r) => { const d = Math.hypot(knoten[r].x - knoten[e].x, knoten[r].y - knoten[e].y); if (d < bd) { bd = d; best = r; } });
+      frei.delete(best); innen.push([e, best]);
+    }
+  });
+  let kanten = "", punkte_ = "", aussen = "";
+  let n = 0;
+  innen.forEach(([a, b], k) => {
+    const A = knoten[a], Bk = knoten[b];
+    const d = 0.5 + k * 0.12;
+    const len = Math.hypot(Bk.x - A.x, Bk.y - A.y) + 30;
+    kanten += `<path d="M${A.x} ${A.y} Q${(A.x + Bk.x) / 2} ${(A.y + Bk.y) / 2 - 25} ${Bk.x} ${Bk.y}" fill="none" stroke="#ffc940" stroke-width="4" stroke-dasharray="${r1(len)}" stroke-dashoffset="${r1(len)}" class="zeichnen" style="animation-duration:.6s;animation-delay:${d}s"/>`;
+    punkte_ += `<circle cx="${Bk.x}" cy="${Bk.y}" r="20" fill="#6fd08c" stroke="#fff" stroke-width="3" class="pop" style="animation-delay:${d + 0.55}s"/>`;
+    n++;
+  });
+  EMPFAENGER.forEach((e) => {
+    const c = cl[zuordnung[e]];
+    const a = c.a * Math.PI / 180;
+    const cx = 800 + 410 * Math.cos(a), cy = 450 + 300 * Math.sin(a);
+    const anz = 6 - innenAnz[e];
+    aussen += `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="88" fill="rgba(120,170,255,.12)" stroke="rgba(160,200,255,.5)" stroke-width="3" stroke-dasharray="8 8" class="ein" style="animation-delay:1.4s"/>`;
+    const ly = cy + (Math.sin(a) < -0.1 ? -100 : 120);
+    aussen += `<text x="${r1(cx)}" y="${r1(ly)}" text-anchor="middle" font-size="34" font-weight="800" fill="#cfe0ff" class="ein" style="animation-delay:1.6s">${c.name}</text>`;
+    const A = knoten[e];
+    for (let k = 0; k < anz; k++) {
+      const w = (k / anz) * Math.PI * 2 + a;
+      const x = cx + 50 * Math.cos(w), y = cy + 50 * Math.sin(w);
+      const len = Math.hypot(x - A.x, y - A.y) * 1.15;
+      const d = 1.3 + n * 0.05;
+      kanten += `<path d="M${A.x} ${A.y} Q${r1((A.x + x) / 2 + (y - A.y) * 0.12)} ${r1((A.y + y) / 2 - (x - A.x) * 0.12)} ${r1(x)} ${r1(y)}" fill="none" stroke="#ffc940" stroke-width="3.5" opacity=".9" stroke-dasharray="${r1(len)}" stroke-dashoffset="${r1(len)}" class="zeichnen" style="animation-duration:.9s;animation-delay:${r1(d)}s"/>`;
+      punkte_ += `<g class="pop" style="animation-delay:${r1(d + 0.85)}s"><circle cx="${r1(x)}" cy="${r1(y)}" r="20" fill="#6fd08c" stroke="#fff" stroke-width="3"/><circle cx="${r1(x - 6)}" cy="${r1(y - 3)}" r="2.5" fill="#123"/><circle cx="${r1(x + 6)}" cy="${r1(y - 3)}" r="2.5" fill="#123"/><path d="M${r1(x - 6)} ${r1(y + 5)} Q${r1(x)} ${r1(y + 10)} ${r1(x + 6)} ${r1(y + 5)}" stroke="#123" stroke-width="2" fill="none"/></g>`;
+      // Andeutung: es geht weiter …
+      const ax = cx + 160 * Math.cos(w), ay = cy + 140 * Math.sin(w);
+      kanten += `<path d="M${r1(x)} ${r1(y)} L${r1(ax)} ${r1(ay)}" stroke="#ffc940" stroke-width="2" stroke-dasharray="4 8" opacity=".35" class="ein" style="animation-delay:${r1(d + 1.6)}s"/>`;
+      n++;
+    }
+  });
+  o += aussen;
+  o += `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" rx="22" fill="#f1e3c6" stroke="#ffc940" stroke-width="5"/>` +
+    `<text x="800" y="376" text-anchor="middle" font-size="30" font-weight="900" fill="#5a3a1a">Fachseminar</text>`;
+  o += kanten;
+  knoten.forEach((k, i) => {
+    const e = EMPFAENGER.includes(i);
+    o += `<circle cx="${k.x}" cy="${k.y}" r="20" fill="${e ? "#ffc940" : "#b9b0a2"}" stroke="#5a3a1a" stroke-width="3"/>`;
+  });
+  o += punkte_;
+  o += `<g transform="translate(330 300)"><circle r="30" fill="#f06aa8" stroke="#fff" stroke-width="4"/><text y="12" text-anchor="middle" font-size="34" font-weight="900" fill="#fff">P</text></g>`;
+  o += herrP(1250, 860, 0.36, "staunen");
+  return { svg: o };
+};
+
+/* ----- 9. Dezember: Hamburg quillt über ----- */
+ZEICHNER.hamburg = () => {
+  const R = zufall(9);
+  let o = `<rect x="-1800" y="-1500" width="5200" height="2100" fill="url(#abendhimmel)"/>`;
+  o += `<rect x="-1800" y="560" width="5200" height="2000" fill="url(#wasser)"/>`;
+  // Häuserzeile
+  let x = -600; let haeuser = "", fenster = "", daecher = "";
+  while (x < 2200) {
+    const w = 60 + R() * 70, h = 110 + R() * 170;
+    const farbe = ["#7b4b3a", "#8c5a44", "#5f6b7a", "#a0674c", "#6d4c41", "#4e5d6c"][Math.floor(R() * 6)];
+    haeuser += `<rect x="${r1(x)}" y="${r1(560 - h)}" width="${r1(w)}" height="${r1(h)}" fill="${farbe}" stroke="#2c2018" stroke-width="2"/>`;
+    if (R() < 0.5) haeuser += `<path d="M${r1(x)} ${r1(560 - h)} L${r1(x + w / 2)} ${r1(560 - h - 34)} L${r1(x + w)} ${r1(560 - h)} Z" fill="#3e2c24"/>`;
+    for (let fy = 560 - h + 18; fy < 540; fy += 30) for (let fx = x + 10; fx < x + w - 16; fx += 22) {
+      const an = R() < 0.6;
+      fenster += `<rect x="${r1(fx)}" y="${r1(fy)}" width="12" height="16" fill="${an ? "#ffd86b" : "#2d3a4f"}"/>`;
+      if (an && R() < 0.07 && fx > 280 && fx < 1320) fenster += `<g transform="translate(${r1(fx + 6)} ${r1(fy + 8)})"><g class="purzeln" style="--dx:${r1((R() - 0.5) * 90)}px;--dy:${r1(80 + R() * 160)}px;--r:${r1((R() - 0.5) * 300)}deg;animation-delay:-${r1(R() * 3)}s">${brief(0, 0, 0.42)}</g></g>`;
+    }
+    if (x > 200 && x < 1350) daecher += haufen(x + w / 2, 560 - h - 4, w * 0.9, 34, 7, Math.floor(x), 0.42);
+    x += w + 4;
+  }
+  o += haeuser + fenster + daecher;
+  // Michel-artiger Kirchturm
+  o += `<g transform="translate(520 560)"><rect x="-28" y="-300" width="56" height="300" fill="#8a5240" stroke="#2c2018" stroke-width="2"/><rect x="-22" y="-360" width="44" height="60" fill="#6a8f7a"/><path d="M-20 -360 L0 -470 L20 -360 Z" fill="#5f8d77" stroke="#2c2018" stroke-width="2"/><circle cx="0" cy="-250" r="14" fill="#f1e3c6" stroke="#2c2018" stroke-width="2"/>${haufen(0, -364, 36, 30, 5, 41, 0.38)}</g>`;
+  // Fernsehturm
+  o += `<g transform="translate(800 560)"><path d="M-12 0 L-6 -420 L6 -420 L12 0 Z" fill="#b9c0c8" stroke="#2c2018" stroke-width="2"/><ellipse cx="0" cy="-330" rx="34" ry="16" fill="#cfd5dc" stroke="#2c2018" stroke-width="2"/><rect x="-2" y="-470" width="4" height="50" fill="#888"/>${haufen(0, -346, 50, 26, 6, 42, 0.38)}</g>`;
+  // Konzerthaus mit Wellendach
+  o += `<g transform="translate(1080 560)"><rect x="-110" y="-90" width="220" height="90" fill="#8a4c38" stroke="#2c2018" stroke-width="2"/><path d="M-110 -90 L-110 -170 Q-80 -210 -50 -175 Q-20 -215 10 -180 Q40 -225 75 -185 Q95 -205 110 -175 L110 -90 Z" fill="#a8c8e0" stroke="#2c2018" stroke-width="2"/>`;
+  for (let i = -100; i < 110; i += 18) o += `<path d="M${i} -165 L${i} -95" stroke="#e8f2fa" stroke-width="2" opacity=".7"/>`;
+  o += haufen(0, -190, 200, 34, 14, 43, 0.42) + `</g>`;
+  // Kräne
+  [1230, 1330].forEach((kx, i) => {
+    o += `<g transform="translate(${kx} 560)"><path d="M-8 0 L-8 -260 L8 -260 L8 0" fill="none" stroke="#d9731e" stroke-width="7"/><path d="M-60 -250 L90 -250" stroke="#d9731e" stroke-width="8"/><path d="M${60 - i * 20} -250 L${60 - i * 20} ${-150 + i * 20}" stroke="#333" stroke-width="2"/><g transform="translate(${60 - i * 20} ${-140 + i * 20})" class="wippen">${brief(0, 0, 0.8)}</g></g>`;
+  });
+  // Containerschiff voller Briefe
+  o += `<g transform="translate(1190 690)"><g class="wippen" style="animation-duration:5s"><path d="M-170 0 L170 0 L140 50 L-150 50 Z" fill="#b5332e" stroke="#2c2018" stroke-width="2"/><rect x="110" y="-60" width="40" height="60" fill="#eee" stroke="#2c2018" stroke-width="2"/>`;
+  const farben = ["#2e86c1", "#28b463", "#f39c12", "#cb4335"];
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) o += `<rect x="${-155 + c * 52}" y="${-30 - r * 30}" width="50" height="28" fill="${farben[(r + c) % 4]}" stroke="#222" stroke-width="1.5"/>`;
+  o += haufen(-30, -64, 240, 40, 14, 44, 0.45) + `</g></g>`;
+  // Alster: schwimmende Briefe, Wellen, Schwan
+  for (let i = 0; i < 22; i++) {
+    const bx = 300 + R() * 760, by = 640 + R() * 220;
+    o += `<g transform="translate(${r1(bx)} ${r1(by)})"><g class="wippen" style="animation-delay:-${r1(R() * 3)}s">${brief(0, 0, 0.55 + (by - 600) / 500, (R() - 0.5) * 30)}</g></g>`;
+  }
+  for (let i = 0; i < 14; i++) o += `<path d="M${r1(250 + R() * 1100)} ${r1(600 + R() * 280)} q15 -8 30 0 q15 8 30 0" stroke="#9ec0e2" stroke-width="3" fill="none" opacity=".6"/>`;
+  o += `<g transform="translate(980 790)"><g class="wippen" style="animation-duration:3.4s"><ellipse cx="0" cy="0" rx="42" ry="20" fill="#fff"/><path d="M28 -6 Q48 -40 30 -60 Q24 -66 18 -58" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M18 -58 L6 -56" stroke="#f39c12" stroke-width="6" stroke-linecap="round"/>${brief(-4, -58, 0.5, -10)}</g></g>`;
+  // Briefe am Himmel
+  for (let i = 0; i < 18; i++) o += `<g transform="translate(${r1(250 + R() * 1100)} ${r1(30 + R() * 200)})"><g class="schweben" style="animation-delay:-${r1(R() * 4)}s;animation-duration:${r1(3 + R() * 3)}s">${brief(0, 0, 0.5)}</g></g>`;
+  o += herrP(390, 875, 0.42, "staunen");
+  return { svg: o };
+};
+
+/* ----- Karten: Deutschland & Europa ----- */
+const DE = [[8.6,53.9],[8.9,54.05],[8.6,54.9],[9.4,54.83],[9.95,54.78],[10.0,54.5],[10.85,54.42],[11.2,54.48],[10.9,53.95],[11.5,54.05],[12.1,54.18],[12.9,54.45],[13.4,54.68],[13.75,54.2],[14.25,53.9],[14.4,53.3],[14.15,52.85],[14.65,52.6],[14.75,52.1],[14.6,51.75],[15.03,51.27],[14.82,50.87],[14.3,51.05],[13.6,50.72],[12.95,50.42],[12.2,50.32],[12.1,50.05],[12.55,49.65],[13.05,49.3],[13.83,48.77],[13.45,48.55],[12.9,48.2],[12.98,47.47],[12.2,47.7],[11.1,47.4],[10.2,47.3],[9.6,47.55],[8.6,47.65],[7.6,47.58],[7.55,48.1],[8.0,48.95],[8.2,48.98],[7.4,49.17],[6.4,49.47],[6.38,49.8],[6.12,50.13],[6.4,50.33],[6.05,50.65],[6.0,50.8],[5.87,51.05],[6.2,51.4],[5.95,51.8],[6.7,51.9],[7.05,52.25],[6.7,52.5],[7.05,52.65],[7.2,53.2],[7.3,53.7],[8.0,53.7],[8.3,53.5]];
+const STAEDTE = [["Berlin",13.4,52.52],["München",11.58,48.14],["Köln",6.96,50.94],["Frankfurt",8.68,50.11],["Stuttgart",9.18,48.78],["Düsseldorf",6.78,51.23],["Leipzig",12.37,51.34],["Dresden",13.74,51.05],["Hannover",9.73,52.37],["Bremen",8.8,53.08],["Nürnberg",11.08,49.45],["Kiel",10.13,54.32],["Rostock",12.1,54.09],["Freiburg",7.85,48.0],["Erfurt",11.03,50.98],["Magdeburg",11.63,52.13],["Saarbrücken",7.0,49.23],["Münster",7.63,51.96],["Regensburg",12.1,49.0],["Kassel",9.5,51.31],["Augsburg",10.9,48.37],["Dortmund",7.47,51.51]];
+const HH = [10.0, 53.55];
+const projDE = (k, cx = 800, cy = 455) => (lo, la) => [cx + (lo - 10.45) * k * 0.62, cy - (la - 51.2) * k];
+
+ZEICHNER.deutschland = () => {
+  const P = projDE(95);
+  let o = `<rect x="-1800" y="-1500" width="5200" height="3900" fill="url(#meer)"/>`;
+  o += `<path d="${lonlat(DE, P)}" fill="#cfe3b3" stroke="#5c7d45" stroke-width="5" stroke-linejoin="round"/>`;
+  const [hx, hy] = P(...HH);
+  const ziele = STAEDTE.map(([n, lo, la]) => { const [x, y] = P(lo, la); return { n, x, y }; });
+  ziele.forEach((z, i) => {
+    o += `<path d="M${r1(hx)} ${r1(hy)} L${r1(z.x)} ${r1(z.y)}" stroke="#e0344a" stroke-width="2" stroke-dasharray="4 7" opacity=".45"/>`;
+  });
+  ziele.forEach((z, i) => {
+    const d = (Math.hypot(z.x - hx, z.y - hy) / 600) * 2.2 + 0.3;
+    o += `<circle cx="${r1(z.x)}" cy="${r1(z.y)}" r="22" fill="#ffc940" opacity=".5" class="pop" style="animation-delay:${r1(d)}s"/>` +
+      `<circle cx="${r1(z.x)}" cy="${r1(z.y)}" r="8" fill="#2a3f6a"/>` +
+      `<text x="${r1(z.x + 14)}" y="${r1(z.y - 12)}" font-size="${z.n.length > 9 ? 22 : 25}" font-weight="700" fill="#1f2d4a" stroke="#f1f6e8" stroke-width="5" paint-order="stroke">${z.n}</text>`;
+  });
+  o += `<circle cx="${r1(hx)}" cy="${r1(hy)}" r="46" fill="#e0344a" opacity=".85"/>` + haufen(hx, hy + 18, 80, 50, 12, 10, 0.5) +
+    `<text x="${r1(hx)}" y="${r1(hy - 62)}" text-anchor="middle" font-size="34" font-weight="900" fill="#7a1020" stroke="#fff" stroke-width="6" paint-order="stroke">Hamburg</text>`;
+  // Schwarm (per JS bewegt)
+  let schwarm = "";
+  const N = 4;
+  ziele.forEach((z, i) => { for (let k = 0; k < N; k++) schwarm += `<use href="#brief" x="-30" y="-20" width="60" height="40" data-z="${i}" data-k="${k}" opacity="0"/>`; });
+  o += `<g class="schwarm">${schwarm}</g>`;
+  o += herrP(380, 860, 0.36, "staunen");
+  return {
+    svg: o,
+    tick(t, w) {
+      if (!this.el) this.el = [...w.querySelectorAll(".schwarm use")];
+      for (const e of this.el) {
+        const z = ziele[+e.dataset.z], k = +e.dataset.k;
+        const dauer = 1.6 + Math.hypot(z.x - hx, z.y - hy) / 400;
+        let p = ((t / 1000 - 0.2) / dauer + k / N + (+e.dataset.z) * 0.037) % 1;
+        if (t < 200) { e.setAttribute("opacity", 0); continue; }
+        const x = hx + (z.x - hx) * p, y = hy + (z.y - hy) * p - Math.sin(p * Math.PI) * 50;
+        e.setAttribute("transform", `translate(${r1(x)} ${r1(y)}) scale(0.42)`);
+        e.setAttribute("opacity", p < 0.08 ? p / 0.08 : p > 0.9 ? (1 - p) / 0.1 : 1);
+      }
+    },
+  };
+};
+
+ZEICHNER.grenzen = () => {
+  const P = projDE(78, 800, 470);
+  const d = lonlat(DE, P);
+  let o = `<rect x="-1800" y="-1500" width="5200" height="3900" fill="#d9e6cf"/>`;
+  o += `<path d="M-1800 -1500 H3400 V${r1(P(0, 54.4)[1])} H-1800 Z" fill="#a9d3ea"/>`;
+  o += `<text x="1290" y="80" text-anchor="end" font-size="40" font-weight="900" fill="#3b6a8a" opacity=".6">Nord- &amp; Ostsee</text>`;
+  for (let i = 0; i < 5; i++) {
+    const off = (4 - i) * 12;
+    o += `<g class="ein" style="animation-delay:${0.3 + i * 0.55}s"><path d="${d}" transform="translate(${off} ${-off})" fill="${i === 4 ? "url(#briefmuster)" : "#f6efe0"}" stroke="#7a5a2a" stroke-width="4" stroke-linejoin="round"/></g>`;
+  }
+  o += `<path d="${d}" fill="none" stroke="#a03020" stroke-width="5" stroke-linejoin="round"/>`;
+  // 1× … 5× Zähler
+  for (let i = 1; i <= 5; i++) {
+    o += `<g class="ein" style="animation-delay:${0.3 + (i - 1) * 0.55}s"><g style="animation:einblenden .3s ${0.85 + (i - 1) * 0.55}s reverse both">` +
+      `<text x="1180" y="480" text-anchor="middle" font-size="150" font-weight="900" fill="#e0344a" stroke="#fff" stroke-width="10" paint-order="stroke">${i}×</text></g></g>`;
+  }
+  o += `<g class="ein" style="animation-delay:2.9s"><text x="1180" y="480" text-anchor="middle" font-size="150" font-weight="900" fill="#e0344a" stroke="#fff" stroke-width="10" paint-order="stroke">5×</text><text x="1180" y="540" text-anchor="middle" font-size="34" font-weight="800" fill="#7a1020">ganz Deutschland</text></g>`;
+  // überquellende Briefe (per JS)
+  let q = "";
+  for (let i = 0; i < 70; i++) q += `<use href="#brief" x="-30" y="-20" width="60" height="40" opacity="0"/>`;
+  o += `<g class="quellen">${q}</g>`;
+  o += herrP(390, 880, 0.34, "staunen");
+  const R = zufall(12);
+  const teile = DE.map(([lo, la]) => P(lo, la));
+  const start = [...Array(70)].map(() => {
+    const p = teile[Math.floor(R() * teile.length)];
+    const a = Math.atan2(p[1] - 470, p[0] - 800) + (R() - 0.5) * 0.7;
+    return { x: p[0], y: p[1], a, v: 120 + R() * 160, off: R(), rot: (R() - 0.5) * 2 };
+  });
+  return {
+    svg: o,
+    tick(t, w) {
+      if (!this.el) this.el = [...w.querySelectorAll(".quellen use")];
+      const s = t / 1000 - 2.5;
+      this.el.forEach((e, i) => {
+        const q = start[i];
+        if (s < 0) { e.setAttribute("opacity", 0); return; }
+        const p = (s / 2.6 + q.off) % 1;
+        const x = q.x + Math.cos(q.a) * q.v * p * 1.6, y = q.y + Math.sin(q.a) * q.v * p * 1.6;
+        e.setAttribute("transform", `translate(${r1(x)} ${r1(y)}) rotate(${r1(q.rot * p * 180)}) scale(0.42)`);
+        e.setAttribute("opacity", r1(Math.min(1, p * 6) * (1 - p) * 1.3 * 10) / 10);
+      });
+    },
+  };
+};
+
+const EU_FESTLAND = [[-9.0,37.0],[-8.9,38.5],[-9.5,39.0],[-8.8,42.0],[-9.2,43.2],[-8.0,43.7],[-5.5,43.5],[-1.8,43.4],[-1.2,46.0],[-2.2,47.2],[-4.5,47.9],[-4.6,48.6],[-1.6,48.7],[-1.3,49.6],[0.2,49.5],[1.5,50.1],[2.5,51.1],[4.0,51.4],[4.7,52.9],[5.6,53.3],[7.0,53.5],[8.6,53.9],[8.6,55.5],[8.1,56.8],[10.5,57.7],[10.5,56.3],[11.0,54.0],[14.0,54.0],[18.5,54.8],[21.1,55.3],[21.0,57.0],[22.5,57.7],[24.3,57.2],[24.0,58.3],[23.5,59.2],[28.0,59.5],[30.0,60.0],[34,61],[40.0,62.0],[40.0,46.5],[38.0,47.0],[36.0,45.4],[33.5,44.5],[32.5,45.4],[33.5,46.0],[31.0,46.6],[29.7,45.2],[28.6,43.5],[28.0,41.6],[26.3,40.9],[24.0,40.7],[23.0,40.2],[23.5,38.0],[22.0,36.5],[21.5,37.5],[21.0,39.5],[19.5,40.5],[19.4,42.0],[16.0,43.5],[13.7,45.6],[12.3,45.3],[12.5,44.0],[14.0,42.4],[16.0,41.5],[18.5,40.2],[16.5,39.6],[16.0,38.0],[15.6,38.3],[15.6,40.0],[14.0,40.8],[11.0,42.4],[10.0,44.0],[8.8,44.4],[7.5,43.8],[4.5,43.5],[3.1,43.0],[3.2,42.0],[0.8,40.8],[-0.3,39.5],[0.0,38.6],[-0.7,37.6],[-2.1,36.7],[-5.6,36.0],[-6.4,36.8],[-7.4,37.2]];
+const EU_SKANDINAVIEN = [[5.5,58.1],[5.0,60.0],[5.0,62.0],[8.0,63.5],[12.0,66.0],[15.0,68.5],[18.0,69.8],[25.0,71.0],[30.0,70.0],[31.0,69.5],[30.0,67.0],[30.5,65],[29.5,63],[31.5,62.0],[30.0,60.4],[28.0,60.5],[25.0,60.2],[22.5,60.2],[21.5,61.5],[21.5,63.0],[25.0,65.0],[24.5,65.8],[22.0,65.6],[21.0,64.5],[18.0,62.5],[17.5,61.0],[18.8,59.8],[16.5,57.5],[16.0,56.2],[14.0,55.4],[12.8,55.6],[11.5,58.0],[11.0,59.0],[10.5,59.6],[9.5,59.0],[7.0,58.0]];
+const EU_GB = [[-5.7,50.0],[1.4,51.2],[1.7,52.7],[0.2,53.5],[-1.6,55.5],[-2.0,57.0],[-3.3,58.6],[-5.0,58.6],[-6.2,57.5],[-5.6,56.0],[-4.9,55.0],[-3.0,54.9],[-3.2,53.4],[-4.6,53.3],[-4.2,52.2],[-5.2,51.7],[-3.0,51.4]];
+const EU_IRL = [[-6.0,52.2],[-6.0,53.9],[-5.6,54.6],[-7.3,55.3],[-8.5,54.4],[-10.0,54.1],[-9.8,52.0],[-10.3,51.6],[-8.0,51.6]];
+const EU_INSELN = [[[12.4,38.0],[15.6,38.3],[15.1,36.7]], [[8.4,41.1],[9.8,40.9],[9.6,39.1],[8.4,39.0]], [[9.4,43.0],[9.6,42.0],[9.0,41.4],[8.6,42.0]], [[-22,64],[-14,64.5],[-13.5,65.5],[-16,66.5],[-22.5,66],[-24,65]]];
+const projEU = (lo, la) => [800 + (lo - 15) * 0.62 * 21.5, 450 - (la - 54) * 21.5];
+
+ZEICHNER.europa = () => {
+  const land = [EU_FESTLAND, EU_SKANDINAVIEN, EU_GB, EU_IRL, ...EU_INSELN].map((p) => lonlat(p, projEU)).join(" ");
+  let o = `<rect x="-1800" y="-1500" width="5200" height="3900" fill="#7fb6d9"/>`;
+  o += `<clipPath id="euclip"><path d="${land}"/></clipPath>`;
+  o += `<path d="${land}" fill="#e3dcc4" stroke="#6b6a4a" stroke-width="3" stroke-linejoin="round"/>`;
+  o += `<g clip-path="url(#euclip)"><g class="wachsen" style="animation-duration:3.2s;animation-delay:.4s"><rect x="300" y="60" width="1000" height="800" fill="url(#briefmuster)"/><rect x="300" y="60" width="1000" height="800" fill="#ffc940" opacity=".18"/></g></g>`;
+  o += `<path d="${lonlat(DE, projEU)}" fill="none" stroke="#e0344a" stroke-width="4"/>`;
+  o += `<path d="${land}" fill="none" stroke="#5a5a3a" stroke-width="3"/>`;
+  // Osten blendet aus (Europa endet nicht an einer Linie)
+  o += `<defs><linearGradient id="ostblende" x1="0" x2="1"><stop offset="0" stop-color="#7fb6d9" stop-opacity="0"/><stop offset="1" stop-color="#7fb6d9"/></linearGradient></defs><rect x="1040" y="-1500" width="100" height="3900" fill="url(#ostblende)"/><rect x="1139" y="-1500" width="2300" height="3900" fill="#7fb6d9"/>`;
+  // Briefe treiben im Meer
+  const R = zufall(13);
+  const meer = [[560, 400], [500, 560], [640, 760], [820, 790], [900, 700], [1010, 720], [700, 330], [470, 250], [610, 170], [430, 470], [560, 650], [760, 640], [980, 230], [860, 160]];
+  meer.forEach(([x, y], i) => { o += `<g transform="translate(${x + (R() - 0.5) * 30} ${y + (R() - 0.5) * 30})"><g class="wippen" style="animation-delay:-${r1(R() * 3)}s"><g class="pop" style="animation-delay:${r1(2.2 + i * 0.15)}s">${brief(0, 0, 0.6, (R() - 0.5) * 40)}</g></g></g>`; });
+  o += `<text x="1060" y="820" text-anchor="middle" font-size="44" font-weight="900" fill="#173a5a" opacity=".8">EUROPA</text>`;
+  o += herrP(1230, 610, 0.32, "staunen");
+  return { svg: o };
+};
+
+/* ----- 14. Dezember: Globus ----- */
+function klecks(cx, cy, rx, ry, seed) {
+  const R = zufall(seed); const n = 10; const p = [];
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; const f = 0.7 + R() * 0.45; p.push([cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]); }
+  let d = `M${r1((p[0][0] + p[n - 1][0]) / 2)} ${r1((p[0][1] + p[n - 1][1]) / 2)}`;
+  for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % n]; d += ` Q${r1(a[0])} ${r1(a[1])} ${r1((a[0] + b[0]) / 2)} ${r1((a[1] + b[1]) / 2)}`; }
+  return d + "Z";
+}
+ZEICHNER.globus = () => {
+  const R = zufall(14);
+  let o = grossflaeche("#060b18");
+  for (let i = 0; i < 160; i++) o += `<circle cx="${r1(-600 + R() * 2800)}" cy="${r1(-700 + R() * 2300)}" r="${r1(0.8 + R() * 2)}" fill="#fff" class="${R() < 0.3 ? "funkeln" : ""}" style="animation-delay:-${r1(R() * 2)}s"/>`;
+  const cx = 800, cy = 480, r = 290;
+  // Kontinente auf einem Streifen (1200 breit), der sich dreht
+  const k = [klecks(150, -100, 70, 120, 1), klecks(230, 120, 55, 110, 2), klecks(560, -150, 60, 50, 3), klecks(580, 40, 70, 120, 4),
+    klecks(800, -130, 170, 90, 5), klecks(780, 20, 60, 50, 6), klecks(1000, 140, 70, 45, 7), klecks(380, -250, 50, 30, 8), klecks(950, -260, 90, 30, 9)].join(" ");
+  o += `<clipPath id="globusclip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>`;
+  o += `<circle cx="${cx}" cy="${cy}" r="${r + 30}" fill="#4f8fff" opacity=".18"/>`;
+  o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#2f6fc0"/>`;
+  o += `<g clip-path="url(#globusclip)"><g class="erdstreifen"><g transform="translate(${cx - 600} ${cy})"><path d="${k}" fill="#5fae5a" stroke="#3d7d3a" stroke-width="3"/><path d="${k}" transform="translate(1200 0)" fill="#5fae5a" stroke="#3d7d3a" stroke-width="3"/></g></g>` +
+    `<rect class="huelle" x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}" fill="url(#briefmuster)" opacity="0"/></g>`;
+  o += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#kugel)"/>`;
+  // Orbit-Briefe (per JS)
+  let orb = "";
+  for (let i = 0; i < 54; i++) orb += `<use href="#brief" x="-30" y="-20" width="60" height="40"/>`;
+  o += `<g class="orbits">${orb}</g>`;
+  o += herrP(cx, cy - r + 6, 0.27, "staunen");
+  const bahnen = [...Array(54)].map((_, i) => ({ ring: i % 3, ph: (i / 54) * Math.PI * 2 * 3 + R(), v: 0.5 + (i % 3) * 0.15 }));
+  const ringe = [{ rx: 400, ry: 110, kipp: -0.35 }, { rx: 370, ry: 150, kipp: 0.4 }, { rx: 430, ry: 70, kipp: 0.05 }];
+  return {
+    svg: o,
+    tick(t, w) {
+      if (!this.el) { this.el = [...w.querySelectorAll(".orbits use")]; this.streifen = w.querySelector(".erdstreifen"); this.huelle = w.querySelector(".huelle"); }
+      const s = t / 1000;
+      this.streifen.setAttribute("transform", `translate(${r1(-((s * 60) % 1200))} 0)`);
+      this.huelle.setAttribute("opacity", r1(Math.min(0.7, Math.max(0, (s - 1) / 5)) * 100) / 100);
+      this.el.forEach((e, i) => {
+        const b = bahnen[i], g = ringe[b.ring];
+        const a = b.ph + s * b.v;
+        const ex = Math.cos(a) * g.rx, ey = Math.sin(a) * g.ry;
+        const x = cx + ex * Math.cos(g.kipp) - ey * Math.sin(g.kipp), y = cy + ex * Math.sin(g.kipp) + ey * Math.cos(g.kipp);
+        const vorne = Math.sin(a) > 0;
+        const innen = Math.hypot(x - cx, y - cy) < r;
+        e.setAttribute("transform", `translate(${r1(x)} ${r1(y)}) rotate(${r1(a * 30)}) scale(${vorne ? 0.62 : 0.42})`);
+        e.setAttribute("opacity", !vorne && innen ? 0 : vorne ? 1 : 0.7);
+      });
+    },
+  };
+};
+
+/* ----- 16. Dezember: Säugetiere ----- */
+function vierbeiner(x, y, s, c) {
+  // c: koerper[rx,ry], bein, farbe, kopf r, ohren, schwanz, extras
+  const [rx, ry] = c.koerper; const b = c.bein;
+  let o = `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})">`;
+  if (c.schwanz) o += `<path d="M${-rx + 4} ${-b - ry} q-30 -10 -34 -40" stroke="${c.farbe}" stroke-width="${c.schwanz}" fill="none" stroke-linecap="round"/>`;
+  [-rx * 0.6, -rx * 0.3, rx * 0.35, rx * 0.65].forEach((lx, i) => o += `<rect x="${r1(lx - c.beinb / 2)}" y="${-b - 4}" width="${c.beinb}" height="${b + 4}" rx="${c.beinb / 3}" fill="${i % 2 ? c.farbe2 || c.farbe : c.farbe}"/>`);
+  o += `<ellipse cx="0" cy="${-b - ry}" rx="${rx}" ry="${ry}" fill="${c.farbe}"/>`;
+  if (c.flecken) o += c.flecken;
+  const hx = rx * 0.9 + (c.hals || 0) * 0.45, hy = -b - ry - (c.hals || 0);
+  if (c.hals) o += `<path d="M${rx * 0.5} ${-b - ry * 1.4} L${r1(hx - 8)} ${r1(hy)} L${r1(hx + 14)} ${r1(hy + 10)} L${rx * 0.95} ${-b - ry * 0.8} Z" fill="${c.farbe}"/>`;
+  o += `<circle cx="${r1(hx)}" cy="${r1(hy)}" r="${c.kopf}" fill="${c.farbe}"/>`;
+  o += c.ohren ? c.ohren(hx, hy) : "";
+  o += `<circle cx="${r1(hx + c.kopf * 0.35)}" cy="${r1(hy - c.kopf * 0.2)}" r="${Math.max(2.5, c.kopf * 0.12)}" fill="#111"/>`;
+  if (c.nase) o += c.nase(hx, hy);
+  o += brief(hx + c.kopf * 1.1, hy + c.kopf * 0.5, c.briefs || 0.6, -12);
+  o += `</g>`;
+  return o;
+}
+ZEICHNER.saeugetiere = () => {
+  const R = zufall(16);
+  let o = `<rect x="-1800" y="-1500" width="5200" height="2300" fill="#bfe3f5"/>`;
+  o += `<rect x="-1800" y="640" width="5200" height="2000" fill="#86bf5a"/><path d="M-1800 640 Q300 600 900 640 T3400 630 V700 H-1800Z" fill="#9bcf6c"/>`;
+  // Meer rechts mit Wal
+  o += `<path d="M1060 640 Q1120 600 1200 600 L3400 600 L3400 2600 L1180 2600 Q1100 700 1060 640 Z" fill="#3f86c4"/>`;
+  o += `<g transform="translate(1250 660)"><g class="wippen" style="animation-duration:4.5s"><path d="M-150 20 Q-150 -70 0 -70 Q150 -70 170 0 Q190 -30 230 -50 Q210 0 230 50 Q190 30 160 30 Q110 70 -60 60 Q-150 60 -150 20 Z" fill="#4a5f7e"/><path d="M-140 30 Q-60 70 120 40" stroke="#c9d6e6" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="-90" cy="-12" r="7" fill="#111"/><path d="M-60 -70 q-10 -40 -30 -60 M-60 -70 q10 -40 30 -60 M-60 -70 l0 -60" stroke="#bfe3f5" stroke-width="7" fill="none" stroke-linecap="round"/>${brief(-90, -150, 0.7, -20)}${brief(-40, -165, 0.6, 15)}${brief(-140, -140, 0.55, -35)}</g></g>`;
+  // Herde im Hintergrund (viele kleine Tiere mit Briefen)
+  for (let i = 0; i < 70; i++) {
+    const x = -200 + R() * 1250, y = 560 + R() * 70;
+    o += `<g transform="translate(${r1(x)} ${r1(y)})"><ellipse cx="0" cy="0" rx="14" ry="7" fill="${["#8d6e63", "#a1887f", "#6d4c41", "#bcaaa4"][i % 4]}" opacity=".7"/><rect x="-3" y="-16" width="10" height="7" fill="#fffdf4" stroke="#8a7060" stroke-width="1"/></g>`;
+  }
+  // Giraffe
+  const flecken = [[-30, -230, 14], [10, -240, 12], [40, -220, 10], [-10, -205, 9]].map(([x, y, rr]) => `<circle cx="${x}" cy="${y}" r="${rr}" fill="#b5651d"/>`).join("");
+  o += vierbeiner(820, 660, 1, { koerper: [70, 42], bein: 150, beinb: 14, farbe: "#f4c55c", kopf: 22, hals: 170, flecken, schwanz: 5, briefs: 0.55,
+    ohren: (x, y) => `<path d="M${x - 10} ${y - 18} l-4 -18 M${x + 4} ${y - 20} l2 -18" stroke="#b5651d" stroke-width="6" stroke-linecap="round"/>` });
+  // Elefant
+  o += vierbeiner(560, 690, 1, { koerper: [120, 80], bein: 70, beinb: 42, farbe: "#9aa3ad", farbe2: "#8a929c", kopf: 55, schwanz: 6, briefs: 0.8,
+    ohren: (x, y) => `<ellipse cx="${x - 30}" cy="${y + 4}" rx="34" ry="48" fill="#8a929c"/>`,
+    nase: (x, y) => `<path d="M${x + 40} ${y + 10} Q${x + 80} ${y + 40} ${x + 66} ${y + 90}" stroke="#9aa3ad" stroke-width="22" fill="none" stroke-linecap="round"/>` });
+  // Kuh
+  o += vierbeiner(1010, 760, 0.95, { koerper: [80, 46], bein: 60, beinb: 18, farbe: "#fdfdfd", kopf: 30, schwanz: 4, briefs: 0.6,
+    flecken: `<circle cx="-30" cy="-110" r="18" fill="#222"/><circle cx="25" cy="-95" r="14" fill="#222"/>`,
+    ohren: (x, y) => `<path d="M${x - 24} ${y - 22} l-14 -12 M${x + 20} ${y - 24} l12 -14" stroke="#e0c38f" stroke-width="7" stroke-linecap="round"/>`,
+    nase: (x, y) => `<ellipse cx="${x + 18}" cy="${y + 14}" rx="15" ry="10" fill="#f4a6a6"/>` });
+  // Schwein
+  o += vierbeiner(760, 815, 0.8, { koerper: [60, 38], bein: 26, beinb: 14, farbe: "#f7b2c2", kopf: 28, schwanz: 3, briefs: 0.55,
+    ohren: (x, y) => `<path d="M${x - 14} ${y - 22} l-6 -16 l16 8 Z" fill="#e88ea6"/>`,
+    nase: (x, y) => `<ellipse cx="${x + 24}" cy="${y + 6}" rx="10" ry="8" fill="#e88ea6"/>` });
+  // Hund, Katze, Hase, Maus
+  o += vierbeiner(600, 830, 0.7, { koerper: [52, 26], bein: 38, beinb: 12, farbe: "#c58a4a", kopf: 24, schwanz: 6, briefs: 0.5,
+    ohren: (x, y) => `<ellipse cx="${x - 14}" cy="${y - 4}" rx="8" ry="18" fill="#7a5030"/>`, nase: (x, y) => `<circle cx="${x + 22}" cy="${y + 4}" r="5" fill="#111"/>` });
+  o += vierbeiner(480, 840, 0.55, { koerper: [44, 22], bein: 30, beinb: 9, farbe: "#7f7f86", kopf: 22, schwanz: 6, briefs: 0.45,
+    ohren: (x, y) => `<path d="M${x - 16} ${y - 12} l2 -22 l12 14 Z M${x + 4} ${y - 20} l8 -18 l6 20 Z" fill="#7f7f86"/>` });
+  o += vierbeiner(395, 850, 0.45, { koerper: [32, 24], bein: 14, beinb: 10, farbe: "#d7c3a8", kopf: 20, briefs: 0.4,
+    ohren: (x, y) => `<ellipse cx="${x - 6}" cy="${y - 36}" rx="7" ry="22" fill="#d7c3a8"/><ellipse cx="${x + 6}" cy="${y - 34}" rx="7" ry="20" fill="#cdb597"/>` });
+  o += vierbeiner(335, 862, 0.32, { koerper: [26, 15], bein: 6, beinb: 6, farbe: "#9e9e9e", kopf: 13, schwanz: 3, briefs: 0.3,
+    ohren: (x, y) => `<circle cx="${x - 6}" cy="${y - 13}" r="8" fill="#f2b6c4" stroke="#9e9e9e" stroke-width="3"/>` });
+  o += `<text x="330" y="900" text-anchor="middle" font-size="26" font-weight="800" fill="#2d4a1e">Maus</text>`;
+  // Fledermäuse
+  for (let i = 0; i < 5; i++) {
+    const x = 380 + i * 150 + R() * 60, y = 110 + R() * 120;
+    o += `<g transform="translate(${r1(x)} ${r1(y)})"><g class="schweben" style="animation-delay:-${r1(R() * 4)}s;animation-duration:2.4s"><path d="M0 0 Q-20 -22 -46 -10 Q-34 -6 -32 6 Q-20 0 0 8 Q20 0 32 6 Q34 -6 46 -10 Q20 -22 0 0 Z" fill="#3b3150"/><circle cx="0" cy="-2" r="8" fill="#3b3150"/>${brief(0, 24, 0.4)}</g></g>`;
+  }
+  o += herrP(1210, 900, 0.36, "staunen");
+  return { svg: o };
+};
+
+/* ----- 22. Dezember: Ameisen ----- */
+ZEICHNER.ameisen = () => {
+  const R = zufall(22);
+  let o = `<rect x="-1800" y="-1500" width="5200" height="1720" fill="#cde9f7"/>`;
+  o += `<rect x="-1800" y="220" width="5200" height="2400" fill="#7a5235"/>`;
+  o += `<path d="M-1800 220 H3400 V250 H-1800 Z" fill="#5fa046"/>`;
+  for (let i = 0; i < 140; i++) { const x = -400 + i * 18 + R() * 10; o += `<path d="M${r1(x)} 222 q${r1((R() - 0.5) * 10)} -20 ${r1((R() - 0.5) * 14)} -${r1(20 + R() * 22)}" stroke="#4e8f39" stroke-width="4" fill="none"/>`; }
+  for (let i = 0; i < 80; i++) o += `<circle cx="${r1(-300 + R() * 2200)}" cy="${r1(260 + R() * 900)}" r="${r1(2 + R() * 7)}" fill="#6a4529"/>`;
+  // Ameisenhügel
+  o += `<path d="M1100 222 Q1200 70 1300 222 Z" fill="#8f6440"/><circle cx="1200" cy="140" r="9" fill="#3a2414"/>`;
+  // Gänge
+  const pfade = [
+    [[-300, 300], [200, 320], [500, 420], [800, 380], [1100, 450], [1900, 430]],
+    [[-300, 560], [300, 520], [600, 600], [900, 560], [1250, 640], [1900, 600]],
+    [[1900, 790], [1300, 820], [1000, 760], [700, 820], [400, 760], [-300, 800]],
+    [[1200, 160], [1220, 260], [1150, 340], [1180, 450], [1240, 560], [1320, 640]],
+  ];
+  pfade.forEach((p) => { o += `<path d="M${p.map((q) => q.join(" ")).join(" L")}" fill="none" stroke="#4d3220" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"/>`; });
+  pfade.forEach((p) => { o += `<path d="M${p.map((q) => q.join(" ")).join(" L")}" fill="none" stroke="#5b3c27" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>`; });
+  // Kammer mit Briefstapel
+  o += `<ellipse cx="760" cy="690" rx="120" ry="50" fill="#4d3220"/>` + haufen(760, 720, 180, 60, 18, 3, 0.5);
+  // Ameise (Symbol)
+  o += `<defs><g id="ameise"><g stroke="#1a0f08" stroke-width="2.4" stroke-linecap="round" fill="none">` +
+    `<path class="bein1" d="M-2 0 l-8 10 M-2 0 l-8 -10 M4 0 l4 11 M4 0 l4 -11 M-8 0 l-12 9 M-8 0 l-12 -9"/></g>` +
+    `<ellipse cx="-14" cy="0" rx="9" ry="6.5" fill="#2a1a0e"/><ellipse cx="0" cy="0" rx="6" ry="4.5" fill="#2a1a0e"/><circle cx="10" cy="0" r="5.5" fill="#2a1a0e"/>` +
+    `<path d="M13 -3 q6 -8 12 -6 M13 3 q6 8 12 6" stroke="#1a0f08" stroke-width="1.8" fill="none"/>` +
+    `<g transform="translate(-2 -12) rotate(-8)"><rect x="-11" y="-7" width="22" height="14" rx="1.5" fill="#fffdf4" stroke="#7d6250" stroke-width="1.3"/><path d="M-10 -6 L0 1 L10 -6" stroke="#7d6250" stroke-width="1.2" fill="none"/></g></g></defs>`;
+  let ameisen = "";
+  const M = 90;
+  for (let i = 0; i < M; i++) ameisen += `<use href="#ameise"/>`;
+  o += `<g class="ameisen">${ameisen}</g>`;
+  // oben auf dem Gras: Ameisenstraße
+  o += herrP(360, 215, 0.42, "lupe");
+  const strecken = pfade.map((p) => { const l = [0]; for (let i = 1; i < p.length; i++) l.push(l[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p, l, L: l[l.length - 1] }; });
+  strecken.push({ p: [[1900, 214], [-300, 214]], l: [0, 2200], L: 2200 });
+  const info = [...Array(M)].map((_, i) => ({ s: i % strecken.length, off: R(), v: 40 + R() * 25 }));
+  return {
+    svg: o,
+    tick(t, w) {
+      if (!this.el) this.el = [...w.querySelectorAll(".ameisen use")];
+      const sek = t / 1000;
+      this.el.forEach((e, i) => {
+        const a = info[i], st = strecken[a.s];
+        const d = (a.off * st.L + sek * a.v) % st.L;
+        let k = 1; while (k < st.l.length - 1 && st.l[k] < d) k++;
+        const p0 = st.p[k - 1], p1 = st.p[k];
+        const f = (d - st.l[k - 1]) / (st.l[k] - st.l[k - 1]);
+        const x = p0[0] + (p1[0] - p0[0]) * f, y = p0[1] + (p1[1] - p0[1]) * f;
+        const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * 180 / Math.PI;
+        const wack = Math.sin(sek * 18 + i) * 3;
+        const flip = Math.abs(ang) > 90 ? -1 : 1;
+        e.setAttribute("transform", `translate(${r1(x)} ${r1(y + wack * 0.3)}) rotate(${r1(flip < 0 ? ang + 180 : ang)}) scale(${flip * 1.25} 1.25)`);
+      });
+    },
+  };
+};
+
+/* ----- 24. Dezember: Heiligabend ----- */
+function baum(x, y, s, seed) {
+  const R = zufall(seed);
+  let o = `<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(s * 100) / 100})"><rect x="-10" y="-30" width="20" height="30" fill="#5a3a22"/>`;
+  [[0, -30, 90, 90], [0, -90, 72, 80], [0, -145, 54, 70]].forEach(([cx, cy, w, h]) => {
+    o += `<path d="M${-w} ${cy} L0 ${cy - h - 20} L${w} ${cy} Z" fill="#1f6b3a"/><path d="M${-w} ${cy} Q${-w / 2} ${cy - 12} 0 ${cy - 4} Q${w / 2} ${cy - 12} ${w} ${cy} Z" fill="#fff" opacity=".85"/>`;
+  });
+  const farben = ["#ffd84a", "#ff5a5a", "#6ad1ff", "#fff"];
+  for (let i = 0; i < 12; i++) {
+    const yy = -40 - R() * 180, br = (1 - (-yy - 20) / 230) * 70;
+    o += `<circle cx="${r1((R() - 0.5) * 2 * br)}" cy="${r1(yy)}" r="5" fill="${farben[i % 4]}" class="funkeln" style="animation-delay:-${r1(R() * 1.4)}s"/>`;
+  }
+  o += `<path d="M0 -258 l6 14 l15 1 l-12 9 l4 15 l-13 -8 l-13 8 l4 -15 l-12 -9 l15 -1 Z" fill="#ffd84a"/></g>`;
+  return o;
+}
+ZEICHNER.heiligabend = () => {
+  const R = zufall(24);
+  let o = `<rect x="-1800" y="-1500" width="5200" height="2300" fill="url(#nachthimmel)"/>`;
+  for (let i = 0; i < 90; i++) o += `<circle cx="${r1(-600 + R() * 2800)}" cy="${r1(-600 + R() * 1000)}" r="${r1(1 + R() * 1.8)}" fill="#fff" class="funkeln" style="animation-delay:-${r1(R() * 1.4)}s"/>`;
+  o += `<circle cx="1180" cy="140" r="55" fill="#fff6d0"/><circle cx="1158" cy="128" r="50" fill="#1b2f55" opacity=".0"/>`;
+  o += `<path d="M800 40 l10 26 l28 2 l-22 17 l8 28 l-24 -16 l-24 16 l8 -28 l-22 -17 l28 -2 Z" fill="#ffe27a" class="funkeln" style="animation-duration:2.5s"/><circle cx="800" cy="70" r="70" fill="url(#glanz)" opacity=".7"/>`;
+  o += `<path d="M-1800 620 Q200 520 700 600 T1600 580 T3400 600 V2600 H-1800 Z" fill="#dfe9f7"/>`;
+  o += `<path d="M-1800 720 Q300 660 900 720 T3400 700 V2600 H-1800 Z" fill="#f4f8ff"/>`;
+  // Bäume überall
+  const plaetze = [];
+  for (let i = 0; i < 26; i++) plaetze.push([-500 + R() * 2600, 590 + R() * 60, 0.35 + R() * 0.25]);
+  for (let i = 0; i < 12; i++) plaetze.push([-300 + R() * 2200, 700 + R() * 80, 0.6 + R() * 0.3]);
+  plaetze.push([400, 880, 1.15], [1220, 890, 1.2], [560, 810, 0.85], [1060, 800, 0.85]);
+  plaetze.sort((a, b) => a[1] - b[1]).forEach(([x, y, s], i) => { if (!(x > 700 && x < 900 && y > 750)) o += baum(x, y, s, i + 1); });
+  // Briefhaufen
+  o += haufen(800, 880, 360, 70, 30, 5, 0.55) + haufen(300, 880, 200, 40, 14, 6, 0.5) + haufen(1300, 885, 220, 40, 14, 7, 0.5);
+  o += herrP(800, 860, 0.9, "staunen", { muetze: true });
+  // Schnee aus Briefen
+  for (let i = 0; i < 130; i++) {
+    const x = -500 + R() * 2600;
+    o += `<g class="fallen" style="--x:${r1(x)}px;--s:${r1((R() - 0.5) * 300)}px;--r:${r1((R() - 0.5) * 720)}deg;animation-duration:${r1(7 + R() * 9)}s;animation-delay:-${r1(R() * 16)}s">${brief(0, 0, 0.25 + R() * 0.35)}</g>`;
+  }
+  return { svg: o };
+};
+
+/* ----- Bonus ----- */
+ZEICHNER.sand = () => {
+  let o = `<rect x="-1800" y="-1500" width="5200" height="2300" fill="#cfe7f7"/><rect x="-1800" y="780" width="5200" height="2000" fill="#d6c08a"/>`;
+  // Isometrischer Würfel: Kantenlänge 1 km = 440 Einheiten
+  const a = 440, cx = 800, by = 820;
+  const dx = a * 0.866 * 0.62, dy = a * 0.5 * 0.62;
+  const vorn = [cx, by], links = [cx - dx, by - dy], rechts = [cx + dx, by - dy];
+  const pt = (p, h) => `${r1(p[0])} ${r1(p[1] - h)}`;
+  o += `<g class="wachsen" style="animation-delay:.3s">` +
+    `<path d="M${pt(links, 0)} L${pt(vorn, 0)} L${pt(vorn, a)} L${pt(links, a)} Z" fill="#d9b46a"/><path d="M${pt(links, 0)} L${pt(vorn, 0)} L${pt(vorn, a)} L${pt(links, a)} Z" fill="url(#sand)" opacity=".7"/>` +
+    `<path d="M${pt(vorn, 0)} L${pt(rechts, 0)} L${pt(rechts, a)} L${pt(vorn, a)} Z" fill="#c49a52"/><path d="M${pt(vorn, 0)} L${pt(rechts, 0)} L${pt(rechts, a)} L${pt(vorn, a)} Z" fill="url(#sand)" opacity=".5"/>` +
+    `<path d="M${pt(links, a)} L${pt(vorn, a)} L${pt(rechts, a)} L${r1(cx)} ${r1(by - 2 * dy - a)} Z" fill="#f0d79a"/>` +
+    `</g>`;
+  o += `<g class="ein" style="animation-delay:2.5s" font-weight="900" font-size="38" fill="#4a3410">` +
+    `<text x="${r1((links[0] + vorn[0]) / 2 - 40)}" y="${r1((links[1] + vorn[1]) / 2 + 50)}" text-anchor="middle">1 km</text>` +
+    `<text x="${r1((rechts[0] + vorn[0]) / 2 + 40)}" y="${r1((rechts[1] + vorn[1]) / 2 + 50)}" text-anchor="middle">1 km</text>` +
+    `<text x="${r1(rechts[0] + 70)}" y="${r1(rechts[1] - a / 2)}" text-anchor="middle">1 km</text></g>`;
+  // Kirchturm (132 m) und Herr P im Maßstab
+  const m = a / 1000;
+  o += `<g class="ein" style="animation-delay:2.8s"><g transform="translate(${r1(rechts[0] + 150)} ${by - 30})"><rect x="-8" y="${r1(-132 * m * 0.8)}" width="16" height="${r1(132 * m * 0.8)}" fill="#8a5240"/><path d="M-6 ${r1(-132 * m * 0.8)} L0 ${r1(-132 * m)} L6 ${r1(-132 * m * 0.8)} Z" fill="#5f8d77"/>` +
+    `<text x="20" y="-20" font-size="24" font-weight="700" fill="#4a3410">Kirchturm, 132 m</text>` +
+    `<circle cx="70" cy="30" r="3" fill="#f06aa8"/><path d="M70 30 L120 70" stroke="#4a3410" stroke-width="2"/><text x="124" y="82" font-size="22" font-weight="700" fill="#4a3410">Herr P (kleiner als ein Punkt)</text></g></g>`;
+  // Lupe: ein Sandkorn
+  o += `<g class="pop" style="animation-delay:1.2s"><g transform="translate(400 260)"><circle r="95" fill="#fff7e2" stroke="#5a3a1a" stroke-width="10"/><path d="M66 66 L130 130" stroke="#5a3a1a" stroke-width="18" stroke-linecap="round"/><rect x="-26" y="-26" width="52" height="52" fill="#e3c27e" stroke="#8a6630" stroke-width="3" transform="rotate(12)"/><text y="78" text-anchor="middle" font-size="24" font-weight="800" fill="#5a3a1a">1 mm³</text></g></g>`;
+  return { svg: o };
+};
+ZEICHNER.zeit = () => {
+  let o = grossflaeche("#1a2440");
+  o += `<g transform="translate(470 420)"><circle r="190" fill="#fffaf0" stroke="#c9a03c" stroke-width="16"/>`;
+  for (let i = 0; i < 60; i++) { const a = i * 6 * Math.PI / 180; const l = i % 5 ? 10 : 24; o += `<path d="M${r1(Math.sin(a) * (170 - l))} ${r1(-Math.cos(a) * (170 - l))} L${r1(Math.sin(a) * 170)} ${r1(-Math.cos(a) * 170)}" stroke="#333" stroke-width="${i % 5 ? 2 : 5}"/>`; }
+  const sek = [...Array(60).keys()].map((i) => i * 6).join(";") + ";360";
+  o += `<g><path d="M0 0 L0 -90" stroke="#333" stroke-width="12" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="300" to="660" dur="43200s" repeatCount="indefinite"/></g>` +
+    `<g><path d="M0 0 L0 -140" stroke="#333" stroke-width="8" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="3600s" repeatCount="indefinite"/></g>` +
+    `<g><path d="M0 30 L0 -155" stroke="#e0344a" stroke-width="4"/><circle r="9" fill="#e0344a"/><animateTransform attributeName="transform" type="rotate" values="${sek}" calcMode="discrete" dur="61s" repeatCount="indefinite"/></g></g>`;
+  // Ein Brief pro Sekunde fällt in den Stapel
+  o += `<g transform="translate(470 760)">${haufen(0, 40, 200, 40, 12, 1, 0.5)}</g>`;
+  o += `<g transform="translate(470 620)"><g style="animation:sekfall 1s linear infinite">${brief(0, 0, 0.55)}</g></g>`;
+  // Balken
+  const L = 560 / 30.03;
+  o += `<g transform="translate(720 360)" font-weight="800">` +
+    `<text x="0" y="-20" font-size="30" fill="#cfe0ff">Alter des Universums</text>` +
+    `<rect x="0" y="0" width="${r1(13.8 * L)}" height="60" rx="10" fill="#6aa7ff" class="breit" style="animation-delay:.4s"/>` +
+    `<text x="${r1(13.8 * L + 14)}" y="42" font-size="32" fill="#fff" class="ein" style="animation-delay:2.4s">13,8 Mrd. Jahre</text>` +
+    `<text x="0" y="150" font-size="30" fill="#cfe0ff">1 Trillion Sekunden</text>` +
+    `<rect x="0" y="170" width="${r1(30.03 * L)}" height="60" rx="10" fill="#ffc940" class="breit" style="animation-delay:1.2s;animation-duration:3.6s"/>` +
+    `<text x="${r1(30.03 * L - 14)}" y="212" text-anchor="end" font-size="32" fill="#2a1d00" class="ein" style="animation-delay:4.6s">≈ 30 Mrd. Jahre</text>` +
+    `<text x="0" y="310" font-size="34" fill="#ffc940" class="ein" style="animation-delay:5s">mehr als doppelt so lang!</text></g>`;
+  return { svg: o };
+};
+ZEICHNER.papier = () => {
+  const R = zufall(31);
+  let o = grossflaeche("#050915");
+  for (let i = 0; i < 140; i++) o += `<circle cx="${r1(-600 + R() * 2800)}" cy="${r1(-700 + R() * 2300)}" r="${r1(0.8 + R() * 1.6)}" fill="#fff" opacity=".8"/>`;
+  o += `<circle cx="1180" cy="450" r="130" fill="url(#sonne)"/><circle cx="1180" cy="450" r="200" fill="url(#glanz)" opacity=".5"/>`;
+  o += `<text x="1180" y="640" text-anchor="middle" font-size="32" font-weight="800" fill="#ffd27a">Sonne</text>`;
+  o += `<g transform="translate(400 450)"><circle r="44" fill="#2f6fc0"/><path d="${klecks(-6, -6, 22, 18, 3)}" fill="#5fae5a"/><circle r="44" fill="url(#kugel)"/></g>`;
+  o += `<text x="400" y="540" text-anchor="middle" font-size="32" font-weight="800" fill="#9fc6ff">Erde</text>`;
+  // Stapel: Erde → Sonne, dann 600× hin und her
+  o += `<rect x="444" y="440" width="606" height="20" fill="#fffdf4" class="breit" style="animation-duration:1.6s;animation-delay:.4s"/>`;
+  o += `<text x="747" y="420" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" class="ein" style="animation-delay:1.6s">150 Mio. km</text>`;
+  for (let i = 0; i < 14; i++) {
+    const y = 300 - i * 14;
+    o += `<rect x="444" y="${y}" width="606" height="9" fill="#fffdf4" opacity="${r1(0.9 - i * 0.05)}" class="breit" style="animation-duration:.4s;animation-delay:${r1(2.2 + i * 0.18)}s"/>`;
+  }
+  o += `<g class="ein" style="animation-delay:5s"><text x="747" y="110" text-anchor="middle" font-size="56" font-weight="900" fill="#ffc940">× 633</text><text x="747" y="160" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">≈ 95 Milliarden km Papier</text></g>`;
+  o += `<g class="ein" style="animation-delay:5.4s"><text x="747" y="590" text-anchor="middle" font-size="28" font-weight="700" fill="#cfe0ff">Mit Lichtgeschwindigkeit: ≈ 3,7 Tage vom Boden bis zur Spitze</text></g>`;
+  return { svg: o };
+};
+ZEICHNER.atome = () => {
+  const R = zufall(41);
+  let o = grossflaeche("#eaf4fb");
+  // Lineal 0…1 mm (1 mm = 600 Einheiten)
+  const x0 = 500, y0 = 760, mm = 600;
+  o += `<rect x="${x0 - 30}" y="${y0}" width="${mm + 60}" height="90" fill="#f7e08a" stroke="#8a6a1a" stroke-width="3"/>`;
+  for (let i = 0; i <= 20; i++) o += `<path d="M${x0 + i * mm / 20} ${y0} v${i % 10 === 0 ? 40 : i % 5 === 0 ? 28 : 16}" stroke="#3a2a00" stroke-width="${i % 10 ? 2 : 4}"/>`;
+  o += `<text x="${x0}" y="${y0 + 75}" text-anchor="middle" font-size="26" font-weight="800">0</text><text x="${x0 + mm / 2}" y="${y0 + 75}" text-anchor="middle" font-size="26" font-weight="800">0,5 mm</text><text x="${x0 + mm}" y="${y0 + 75}" text-anchor="middle" font-size="26" font-weight="800">1 mm</text>`;
+  // Tröpfchen 0,25 mm = 150
+  const d = 0.25 * mm, tx = x0 + d / 2, ty = y0 - d / 2 - 4;
+  o += `<g class="pop" style="animation-delay:.4s"><path d="M${tx} ${ty - d / 2 - 22} Q${tx + d / 2 + 4} ${ty - 6} ${tx + d / 2} ${ty + 10} A${d / 2} ${d / 2} 0 1 1 ${tx - d / 2} ${ty + 10} Q${tx - d / 2 - 4} ${ty - 6} ${tx} ${ty - d / 2 - 22} Z" fill="url(#tropfen)" stroke="#2f80b8" stroke-width="3"/><ellipse cx="${tx - 22}" cy="${ty - 4}" rx="12" ry="22" fill="#fff" opacity=".7"/></g>`;
+  o += `<path d="M${x0} ${y0 - 10} H${x0 + d}" stroke="#e0344a" stroke-width="4" class="ein" style="animation-delay:1s"/><text x="${x0 + d / 2}" y="${y0 - d - 50}" text-anchor="middle" font-size="34" font-weight="900" fill="#e0344a" class="ein" style="animation-delay:1s">≈ 0,25 mm</text>`;
+  // Vergrößerung: Moleküle
+  o += `<g class="ein" style="animation-delay:1.6s"><path d="M${tx + 50} ${ty - 40} L980 250" stroke="#2f80b8" stroke-width="3" stroke-dasharray="8 8"/><circle cx="1050" cy="330" r="190" fill="#d8f0fc" stroke="#2f80b8" stroke-width="8"/>`;
+  o += `<clipPath id="molclip"><circle cx="1050" cy="330" r="184"/></clipPath><g clip-path="url(#molclip)">`;
+  for (let i = 0; i < 46; i++) {
+    const x = 860 + R() * 380, y = 140 + R() * 380, w = R() * 360;
+    o += `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(w)})"><g class="wippen" style="animation-duration:${r1(0.6 + R())}s;animation-delay:-${r1(R())}s"><circle r="13" fill="#e0344a"/><circle cx="-12" cy="11" r="8" fill="#fff" stroke="#999"/><circle cx="12" cy="11" r="8" fill="#fff" stroke="#999"/></g></g>`;
+  }
+  o += `</g><text x="1050" y="565" text-anchor="middle" font-size="28" font-weight="800" fill="#1f4f78">Wasser: H₂O</text></g>`;
+  o += `<text x="430" y="200" font-size="40" font-weight="900" fill="#1f4f78" class="ein" style="animation-delay:2.2s">1 Trillion Atome</text><text x="430" y="250" font-size="30" font-weight="700" fill="#1f4f78" class="ein" style="animation-delay:2.4s">= ein winziges Tröpfchen</text>`;
+  return { svg: o };
+};
+ZEICHNER.erden = () => {
+  let o = grossflaeche("#070c1a");
+  o += `<defs><pattern id="erdmuster" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="32" cy="32" r="24" fill="#2f6fc0"/><path d="${klecks(28, 28, 12, 10, 4)}" fill="#5fae5a"/><path d="${klecks(40, 40, 6, 5, 6)}" fill="#5fae5a"/><circle cx="32" cy="32" r="24" fill="url(#kugel)"/></pattern></defs>`;
+  o += `<g class="zoomraus" style="animation-duration:5s"><rect x="-1800" y="-1500" width="5200" height="3900" fill="url(#erdmuster)"/></g>`;
+  o += `<rect x="-1800" y="-1500" width="5200" height="3900" fill="#070c1a" opacity=".35"/>`;
+  o += `<g class="ein" style="animation-delay:3.5s"><rect x="470" y="330" width="660" height="240" rx="30" fill="rgba(7,12,26,.85)" stroke="#ffc940" stroke-width="5"/><text x="800" y="440" text-anchor="middle" font-size="84" font-weight="900" fill="#ffc940">× 114 Mio.</text><text x="800" y="510" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">Erden voller Menschen</text></g>`;
+  return { svg: o };
+};
+ZEICHNER.schluss = () => {
+  const neu24 = neuAmTag(24), vor24 = gesamtNachTag(23);
+  let o = grossflaeche("#14223a");
+  const H = 560, basis = 820;
+  const h2 = H * Number(vor24) / Number(neu24);
+  o += `<path d="M380 ${basis} H1240" stroke="#6f86ad" stroke-width="4"/>`;
+  o += `<rect x="520" y="${r1(basis - h2)}" width="220" height="${r1(h2)}" rx="8" fill="#6aa7ff" class="wachsen" style="animation-delay:.3s"/>`;
+  o += `<rect x="860" y="${basis - H}" width="220" height="${H}" rx="8" fill="#ffc940" class="wachsen" style="animation-delay:1.5s"/>`;
+  o += `<text x="630" y="${r1(basis - h2 - 60)}" text-anchor="middle" font-size="30" font-weight="800" fill="#cfe0ff" class="ein" style="animation-delay:1.2s">1.–23. Dezember</text>` +
+    `<text x="630" y="${r1(basis - h2 - 20)}" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" class="ein" style="animation-delay:1.2s">${kurzWorte(vor24).replace("≈ ", "")}</text>`;
+  o += `<text x="970" y="${basis - H - 60}" text-anchor="middle" font-size="30" font-weight="800" fill="#ffe08a" class="ein" style="animation-delay:3.4s">nur der 24. Dezember</text>` +
+    `<text x="970" y="${basis - H - 20}" text-anchor="middle" font-size="30" font-weight="900" fill="#fff" class="ein" style="animation-delay:3.4s">${kurzWorte(neu24).replace("≈ ", "")}</text>`;
+  o += `<text x="800" y="${basis + 50}" text-anchor="middle" font-size="30" font-weight="700" fill="#9fb3d6">neue Briefe</text>`;
+  o += herrP(1230, basis, 0.42, "staunen");
+  return { svg: o };
+};
+/* Fallback für neue Szenen ohne eigene Zeichnung */
+ZEICHNER.standard = () => {
+  let o = grossflaeche("#20365a");
+  o += `<rect x="-1800" y="760" width="5200" height="2000" fill="#2c4a78"/>`;
+  o += haufen(980, 800, 520, 260, 60, 99, 0.8);
+  o += herrP(560, 820, 0.8, "staunen");
+  return { svg: o };
+};
+
+/* =====================================================================
+   Ablaufsteuerung
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const el = {
+  tage: $("tage"), szenen: $("szenen"), buehne: $("buehne"), textbox: $("textbox"), datum: $("datum"), titel: $("titel"),
+  beschreibung: $("beschreibung"), vergleich: $("vergleich"), zaehler: $("zaehler"), worte: $("worte"), wortevoll: $("wortevoll"),
+  skala: $("skala"), skalafuell: $("skalafuell"), skalamarke: $("skalamarke"), hinweis: $("hinweis"),
+  zurueck: $("zurueck"), weiter: $("weiter"), vollbild: $("vollbild"), einheit: $("einheit"),
+};
+const SZENENTAGE = new Set(SZENEN.filter((s) => !s.bonus).map((s) => s.tag));
+const tagZellen = [];
+for (let d = 1; d <= LETZTER_TAG; d++) {
+  const z = document.createElement("div");
+  z.className = "tag" + (SZENENTAGE.has(d) ? " szene" : "");
+  z.textContent = d;
+  el.tage.appendChild(z); tagZellen.push(z);
+}
+/* logarithmische Skala */
+const LOG_MAX = 18.25;
+const logPos = (x) => Math.max(0, Math.min(1, Math.log10(Math.max(1, x)) / LOG_MAX));
+for (let k = 0; k <= 18; k += 3) {
+  const t = document.createElement("div"); t.className = "dek"; t.style.left = (logPos(10 ** k) * 100) + "%"; el.skala.appendChild(t);
+}
+const msEl = MEILENSTEINE.map((m, i) => {
+  const d = document.createElement("div");
+  const pos = logPos(m.wert);
+  d.className = "meilenstein " + (i % 2 ? "unten" : "oben") + (pos < 0.08 ? " links" : pos > 0.92 ? " rechts" : "");
+  d.style.left = (pos * 100) + "%";
+  d.textContent = m.name;
+  el.skala.appendChild(d);
+  return d;
+});
+
+function tagDerFolie(i) { const s = SZENEN[i]; return s.bonus ? LETZTER_TAG : s.tag; }
+
+let aktIdx = -1;
+let anzTag = 1;              // angezeigter (gebrochener) Tag
+let zaehlAnim = null;
+let gesehen = false;
+
+function wertBeiTag(f) {
+  const a = Math.floor(f + 1e-9), fr = f - a;
+  if (fr < 1e-6) return gesamtNachTag(a);
+  const va = Number(gesamtNachTag(a)), vb = Number(gesamtNachTag(a + 1));
+  if (va < 1) return BigInt(Math.round(vb * fr));
+  const v = Math.pow(10, Math.log10(va) + fr * (Math.log10(vb) - Math.log10(va)));
+  return BigInt(Math.round(v));
+}
+let letzteWorte = "";
+function zeigeZaehler(f, exakt) {
+  const b = wertBeiTag(f);
+  el.zaehler.textContent = punkte(b);
+  el.einheit.textContent = b === 1n ? "Kettenbrief" : "Kettenbriefe";
+  const w = kurzWorte(b) + zusatz(b);
+  if (w !== letzteWorte) { el.worte.textContent = w; letzteWorte = w; }
+  el.wortevoll.textContent = Number(b) >= 1e6 ? "In Worten: " + inWorten(b) : "";
+  const pos = logPos(Number(b)) * 100;
+  el.skalafuell.style.width = pos + "%";
+  el.skalamarke.style.left = pos + "%";
+  msEl.forEach((m, i) => m.classList.toggle("erreicht", Number(b) >= MEILENSTEINE[i].wert * 0.999));
+  const tag = Math.round(f);
+  tagZellen.forEach((z, i) => {
+    const d = i + 1;
+    z.classList.toggle("aktuell", d === tag);
+    z.classList.toggle("vorbei", d < tag);
+    z.classList.toggle("rauschen", !exakt && d === tag && !SZENENTAGE.has(d));
+  });
+}
+function starteZaehler(ziel) {
+  if (zaehlAnim) cancelAnimationFrame(zaehlAnim.raf);
+  const von = anzTag, diff = ziel - von;
+  if (Math.abs(diff) < 1e-6) { anzTag = ziel; zeigeZaehler(ziel, true); zaehlAnim = null; return; }
+  const dauer = Math.min(3400, 700 + 300 * Math.abs(diff)) * (diff < 0 ? 0.6 : 1);
+  const t0 = performance.now();
+  const schritt = (jetzt) => {
+    const p = Math.min(1, (jetzt - t0) / dauer);
+    const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    anzTag = von + diff * e;
+    if (p >= 1) { anzTag = ziel; zeigeZaehler(ziel, true); zaehlAnim = null; return; }
+    zeigeZaehler(anzTag, false);
+    zaehlAnim.raf = requestAnimationFrame(schritt);
+  };
+  zaehlAnim = { raf: requestAnimationFrame(schritt) };
+}
+
+function fuelleText(t, s) {
+  const tag = s.bonus ? LETZTER_TAG : s.tag;
+  const g = gesamtNachTag(tag);
+  const v = s.vergleich;
+  const faktor = v ? Number(g) / v.wert : 0;
+  return t.replace(/\{gesamt\}/g, punkte(g)).replace(/\{neu\}/g, punkte(neuAmTag(tag))).replace(/\{tag\}/g, tag)
+    .replace(/\{gesamtWorte\}/g, kurzWorte(g).replace("≈ ", "Rund ")).replace(/\{faktor\}/g, dezimal(faktor, 1));
+}
+function zeigeText(s) {
+  el.textbox.classList.add("weg");
+  clearTimeout(zeigeText.t);
+  zeigeText.t = setTimeout(() => {
+    el.datum.textContent = s.bonus ? "Bonus · Wie groß ist 1 Trillion?" : `${s.tag}. Dezember`;
+    el.titel.textContent = fuelleText(s.titel, s);
+    el.beschreibung.textContent = fuelleText(s.text, s);
+    const v = s.vergleich;
+    if (v) {
+      const g = Number(gesamtNachTag(s.tag));
+      const r = g / v.wert;
+      const anteil = r < 1 ? `<b>${Math.round(r * 100)} %</b> davon erreicht` : `Kettenbriefe: <b>${r < 10 ? dezimal(r, 1) : dezimal(r, 0)}-mal</b> so viele`;
+      el.vergleich.innerHTML = `Vergleich: ${v.name} (${v.anzeige}) · ${anteil}`;
+    } else el.vergleich.innerHTML = "";
+    el.textbox.classList.remove("weg");
+    layout();
+  }, 280);
+}
+
+/* ---------- Kamera / Szenenwechsel ---------- */
+const NS = "http://www.w3.org/2000/svg";
+let lebend = [];   // {svg, tick, t0}
+function kamera(svg) {
+  const W = el.buehne.clientWidth, H = el.buehne.clientHeight;
+  if (!W || !H) return;
+  let ax = 0, aw = W;
+  const quer = !matchMedia("(max-aspect-ratio: 13/10)").matches;
+  if (quer) {
+    const tb = el.textbox.getBoundingClientRect(), bb = el.buehne.getBoundingClientRect();
+    ax = Math.max(0, tb.right - bb.left + 8); aw = W - ax - 8;
+    if (aw < W * 0.5) { ax = 0; aw = W; }
+  }
+  const s = Math.min(aw / 1000, H / 820);
+  const vw = W / s, vh = H / s;
+  const x0 = 800 - (ax + aw / 2) / s, y0 = 450 - (H / 2) / s;
+  svg.setAttribute("viewBox", `${r1(x0)} ${r1(y0)} ${r1(vw)} ${r1(vh)}`);
+  svg.style.transformOrigin = `${((ax + aw / 2) / W) * 100}% 50%`;
+}
+function layout() { lebend.forEach((l) => kamera(l.svg)); }
+
+function zeigeSzene(s, vorwaerts) {
+  const fn = ZEICHNER[s.typ] || ZEICHNER.standard;
+  const sz = fn();
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "szene");
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", s.titel);
+  svg.innerHTML = sz.svg;
+  kamera(svg);
+  // Kamera zoomt hinaus: neue Szene kommt von groß nach normal, alte schrumpft weg
+  svg.style.transition = "none";
+  svg.style.opacity = "0";
+  svg.style.transform = `scale(${vorwaerts ? 2.6 : 0.35})`;
+  el.szenen.appendChild(svg);
+  const alt = lebend.slice();
+  const neu = { svg, tick: sz.tick ? sz.tick.bind(sz) : null, t0: performance.now() };
+  lebend.push(neu);
+  svg.getBoundingClientRect();
+  requestAnimationFrame(() => {
+    svg.style.transition = "";
+    svg.style.opacity = "1";
+    svg.style.transform = "scale(1)";
+    alt.forEach((a) => {
+      a.svg.style.opacity = "0";
+      a.svg.style.transform = `scale(${vorwaerts ? 0.3 : 2.6})`;
+      clearTimeout(a.weg);
+      a.weg = setTimeout(() => { a.svg.remove(); lebend = lebend.filter((l) => l !== a); }, 1250);
+    });
+  });
+}
+function schleife(jetzt) {
+  for (const l of lebend) if (l.tick) { try { l.tick(jetzt - l.t0, l.svg); } catch (e) { console.error(e); l.tick = null; } }
+  requestAnimationFrame(schleife);
+}
+
+function gehe(i) {
+  if (i < 0 || i >= SZENEN.length || i === aktIdx) return;
+  const vor = i > aktIdx;
+  aktIdx = i;
+  const s = SZENEN[i];
+  document.body.classList.toggle("bonus", !!s.bonus);
+  zeigeSzene(s, vor);
+  zeigeText(s);
+  starteZaehler(tagDerFolie(i));
+  el.zurueck.disabled = i === 0;
+  el.weiter.disabled = i === SZENEN.length - 1;
+  if (i > 0 && !gesehen) { gesehen = true; el.hinweis.classList.add("weg"); }
+  if (i === SZENEN.length - 1) { el.hinweis.textContent = "Ende · R = Neustart"; el.hinweis.classList.remove("weg"); }
+  else if (gesehen) el.hinweis.classList.add("weg");
+}
+const weiter = () => gehe(aktIdx + 1);
+const zurueck = () => gehe(aktIdx - 1);
+function neustart() { gehe(0); }
+function vollbild() {
+  const d = document;
+  if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+  else { const r = d.documentElement; const f = r.requestFullscreen || r.webkitRequestFullscreen; if (f) { const p = f.call(r); if (p && p.catch) p.catch(() => {}); } }
+}
+
+/* ---------- Eingaben ---------- */
+document.addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const k = e.key;
+  if (k === " " || k === "ArrowRight" || k === "PageDown" || k === "Enter" || k === "ArrowDown") { e.preventDefault(); weiter(); }
+  else if (k === "ArrowLeft" || k === "PageUp" || k === "Backspace" || k === "ArrowUp") { e.preventDefault(); zurueck(); }
+  else if (k === "r" || k === "R" || k === "Home") { e.preventDefault(); neustart(); }
+  else if (k === "f" || k === "F") { e.preventDefault(); vollbild(); }
+});
+let wisch = null, wischGemacht = false;
+$("app").addEventListener("touchstart", (e) => { const t = e.changedTouches[0]; wisch = { x: t.clientX, y: t.clientY }; }, { passive: true });
+$("app").addEventListener("touchend", (e) => {
+  if (!wisch) return;
+  const t = e.changedTouches[0]; const dx = t.clientX - wisch.x, dy = t.clientY - wisch.y; wisch = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { wischGemacht = true; dx < 0 ? weiter() : zurueck(); setTimeout(() => (wischGemacht = false), 500); }
+}, { passive: true });
+$("app").addEventListener("click", (e) => {
+  if (wischGemacht) return;
+  if (e.target.closest("#nav")) return;
+  weiter();
+});
+el.weiter.addEventListener("click", (e) => { e.stopPropagation(); weiter(); });
+el.zurueck.addEventListener("click", (e) => { e.stopPropagation(); zurueck(); });
+el.vollbild.addEventListener("click", (e) => { e.stopPropagation(); vollbild(); });
+[el.weiter, el.zurueck, el.vollbild].forEach((b) => b.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") e.stopPropagation(); }));
+window.addEventListener("resize", () => { clearTimeout(layout.t); layout.t = setTimeout(layout, 60); });
+
+/* ---------- Start ---------- */
+zeigeZaehler(1, true);
+gehe(0);
+requestAnimationFrame(schleife);
+// für Tests
+window.KETTENBRIEF = { gesamtNachTag, neuAmTag, inWorten, kurzWorte, punkte, gehe, weiter, zurueck, get index() { return aktIdx; }, get tag() { return anzTag; }, SZENEN };
+</script>
+</body>
+</html>
