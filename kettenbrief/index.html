@@ -165,15 +165,7 @@ body.bonus #bonusmarke{display:block}
       <path d="M3 37 L23 20 M57 37 L37 20" stroke="#cdb9a6" stroke-width="1.6"/>
       <path d="M30 35 c-6-4-9-8-5-11 c2-1.5 4-1 5 1 c1-2 3-2.5 5-1 c4 3 1 7-5 11z" fill="#e0344a"/>
     </symbol>
-    <pattern id="blumen" width="28" height="28" patternUnits="userSpaceOnUse">
-      <rect width="28" height="28" fill="#7a4a2a"/>
-      <g fill="#f0b64a"><circle cx="7" cy="4.5" r="2.6"/><circle cx="9.6" cy="7" r="2.6"/><circle cx="7" cy="9.5" r="2.6"/><circle cx="4.4" cy="7" r="2.6"/></g>
-      <circle cx="7" cy="7" r="1.8" fill="#fff3c4"/>
-      <g fill="#f4e2c2"><circle cx="21" cy="17.5" r="2.4"/><circle cx="23.5" cy="20" r="2.4"/><circle cx="21" cy="22.5" r="2.4"/><circle cx="18.5" cy="20" r="2.4"/></g>
-      <circle cx="21" cy="20" r="1.6" fill="#c0392b"/>
-      <path d="M12 14 q3 -3 5 0 q-3 3 -5 0z" fill="#5f8a3a"/>
-      <path d="M1 22 q3 -3 5 0 q-3 3 -5 0z" fill="#5f8a3a"/>
-    </pattern>
+    <clipPath id="arneJacke"><path d="M28 124V80q0-18 22-18t22 18v44z"/></clipPath>
     <pattern id="briefmuster" width="44" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
       <rect x="4" y="4" width="34" height="23" rx="2" fill="#fffdf4" stroke="#8a7060" stroke-width="1.4"/>
       <path d="M5 6 L21 18 L37 6" fill="none" stroke="#8a7060" stroke-width="1.4"/>
@@ -443,119 +435,87 @@ function haufen(cx, cy, breite, hoehe, anzahl, seed, s = 0.6) {
 function grossflaeche(farbe) { return `<rect x="-1800" y="-1500" width="5200" height="3900" fill="${farbe}"/>`; }
 function lonlat(punkte, proj) { return "M" + punkte.map(([lo, la]) => { const [x, y] = proj(lo, la); return r1(x) + " " + r1(y); }).join(" L") + " Z"; }
 
-/* ---------- Herr P ---------- */
-const HAUT = "#f2c6a0", HAUT_S = "#dca17c", HAAR = "#2a1d14", PINK = "#f06aa8", PINK_S = "#c94a88", SCHUH = "#ff3d9a";
-const P_HAARE = (() => {           // genau 50 einzelne Haare, einmal berechnet
-  const R = zufall(50); const h = [];
-  for (let i = 0; i < 50; i++) {
-    const u = (i / 49) * 2 - 1;
-    const a = (270 + 78 * Math.sign(u) * Math.pow(Math.abs(u), 0.55) + (R() - 0.5) * 6) * Math.PI / 180;
-    const x0 = 33 * 0.96 * Math.cos(a), y0 = -392 + 41 * 0.96 * Math.sin(a);
-    const nx = Math.cos(a), ny = Math.sin(a);
-    const len = 9 + R() * 10, kipp = (R() - 0.5) * 0.9;
-    const dx = nx * Math.cos(kipp) - ny * Math.sin(kipp), dy = nx * Math.sin(kipp) + ny * Math.cos(kipp);
-    const x1 = x0 + dx * len, y1 = y0 + dy * len;
-    const cx = (x0 + x1) / 2 + (R() - 0.5) * 7, cy = (y0 + y1) / 2 + (R() - 0.5) * 7;
-    h.push(`M${r1(x0)} ${r1(y0)} Q${r1(cx)} ${r1(cy)} ${r1(x1)} ${r1(y1)}`);
-  }
-  return h.join(" ");
-})();
-const P_STOPPELN = (() => {
-  const R = zufall(7); let o = "";
-  let n = 0;
-  while (n < 90) {
-    const x = (R() - 0.5) * 62, y = -384 + R() * 33;
-    if ((x * x) / (31 * 31) + ((y + 392) * (y + 392)) / (40 * 40) > 1) continue;
-    if (y < -372 && Math.abs(x) < 9) continue;
-    o += `<circle cx="${r1(x)}" cy="${r1(y)}" r="1"/>`; n++;
-  }
-  return o;
-})();
-function arm(pts, hand = true, extra = "") {
-  const [a, b, c] = pts;
-  const d = `M${a[0]} ${a[1]} Q${b[0]} ${b[1]} ${c[0]} ${c[1]}`;
-  return `<path d="${d}" fill="none" stroke="#3e2414" stroke-width="27" stroke-linecap="round"/>` +
-    `<path d="${d}" fill="none" stroke="url(#blumen)" stroke-width="21" stroke-linecap="round"/>` +
-    (hand ? `<circle cx="${c[0]}" cy="${c[1]}" r="11.5" fill="${HAUT}" stroke="${HAUT_S}" stroke-width="2"/>` : "") + extra;
+/* ---------- Herr P ----------
+   Zeichnung „Arne“ aus Lasses Welt: kurze dunkle Haare (Seiten grau), hohe Stirn, durchsichtige eckige Brille,
+   dunkler Schnurrbart, graumelierter Bart, Bomberjacke mit bunten Blumen, schwarzes Hemd mit Kirschmuster.
+   Originalmaße: viewBox 100×200, Boden bei y = 196. Hier vergrößert (Faktor P_K) mit Ursprung zwischen den Füßen. */
+const AK = `stroke="#4a3728" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
+const P_K = 2.3;
+const P_HAUT = "#f2c9a6", P_JACKE = "#1f2440", P_HOSE = "#3a4766";
+const arneFlower = (x, y, r, c, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot})">${[0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="${-r * .6}" rx="${r * .42}" ry="${r * .62}" fill="${c}" transform="rotate(${a})"/>`).join("")}<circle r="${r * .3}" fill="#ffd34d"/></g>`;
+const arneLeaf = (x, y, rot, c = "#2f7de1") => `<path d="M0 0q6-8 14-4-6 8-14 4z" fill="${c}" transform="translate(${x} ${y}) rotate(${rot})"/>`;
+const arneFlowers = (dx = 0, dy = 0, s = 1) => `<g transform="translate(${dx} ${dy}) scale(${s})">` +
+  `<path d="M2 40q12-16 6-36M30 44q-4-18 10-30M58 40q6-14 22-18M70 6q-10 8-8 22" stroke="#e8402f" stroke-width="1.8" fill="none"/>` +
+  arneLeaf(4, 18, -30) + arneLeaf(40, 30, 200, "#7fae4a") + arneLeaf(62, 20, 20) + arneLeaf(20, 6, 160, "#7fae4a") + arneLeaf(76, 36, -60, "#2f7de1") +
+  arneFlower(10, 8, 9, "#ff3d8b", 10) + arneFlower(34, 18, 8, "#ffa62b", -20) + arneFlower(66, 8, 9, "#ff3d8b", 30) + arneFlower(52, 34, 7, "#2f7de1", 0) + arneFlower(16, 34, 7, "#ffa62b", 40) + arneFlower(82, 26, 7, "#ff3d8b", 0) + `</g>`;
+const arneShirt = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#16181f"/>` +
+  Array.from({ length: 14 }, (_, i) => `<circle cx="${x + 3 + (i * 7.3) % (w - 4)}" cy="${y + 3 + ((i * 11) % h)}" r="${i % 3 ? 1.3 : .9}" fill="${i % 3 ? "#e8402f" : "#ffffff"}"/>`).join("");
+const arneHead = (cx, cy, staunt) => `
+  <ellipse cx="${cx - 19}" cy="${cy + 2}" rx="4.4" ry="6.4" fill="#f0c3a0" ${AK}/><ellipse cx="${cx + 19}" cy="${cy + 2}" rx="4.4" ry="6.4" fill="#f0c3a0" ${AK}/>
+  <path d="M${cx - 19} ${cy - 4}q-1-22 19-23t19 23q1 14-4 22-5 9-15 9t-15-9q-5-8-4-22z" fill="${P_HAUT}" ${AK}/>
+  <path d="M${cx - 19} ${cy + 2}q-1-14 3-20 0 10 2 14zM${cx + 19} ${cy + 2}q1-14-3-20 0 10-2 14z" fill="#9a948e"/>
+  <path d="M${cx - 17} ${cy - 10}q1-16 17-17 16 1 17 17-3-6-6-8-4-5-11-5t-11 5q-3 2-6 8z" fill="#3a3330"/>
+  <path d="M${cx - 16} ${cy + 8}q1 10 5 14 5 7 11 7t11-7q4-4 5-14-3 5-7 5-2 7-9 8-7-1-9-8-4 0-7-5z" fill="#a9a29a" opacity=".5"/>
+  ${staunt
+    ? `<path d="M${cx - 13} ${cy - 8}q4-3 8 0M${cx + 5} ${cy - 8}q4-3 8 0" stroke="#3a3330" stroke-width="2" fill="none"/>
+       <circle cx="${cx - 8}" cy="${cy}" r="3" fill="#fff"/><circle cx="${cx + 8}" cy="${cy}" r="3" fill="#fff"/>
+       <circle cx="${cx - 8}" cy="${cy}" r="2" fill="#5a3416"/><circle cx="${cx + 8}" cy="${cy}" r="2" fill="#5a3416"/>`
+    : `<path d="M${cx - 13} ${cy - 5}q4-2 8 0M${cx + 5} ${cy - 5}q4-2 8 0" stroke="#3a3330" stroke-width="2" fill="none"/>
+       <circle cx="${cx - 8}" cy="${cy}" r="2.2" fill="#5a3416"/><circle cx="${cx + 8}" cy="${cy}" r="2.2" fill="#5a3416"/>
+       <circle cx="${cx - 7.3}" cy="${cy - .7}" r=".7" fill="#fff"/><circle cx="${cx + 8.7}" cy="${cy - .7}" r=".7" fill="#fff"/>`}
+  <rect x="${cx - 16}" y="${cy - 6}" width="14" height="11" rx="3" fill="#ffffff" fill-opacity=".18" stroke="#c9c4be" stroke-width="2.2"/>
+  <rect x="${cx + 2}" y="${cy - 6}" width="14" height="11" rx="3" fill="#ffffff" fill-opacity=".18" stroke="#c9c4be" stroke-width="2.2"/>
+  <path d="M${cx - 2} ${cy - 2}h4M${cx - 16} ${cy - 4}l-3-1M${cx + 16} ${cy - 4}l3-1" stroke="#c9c4be" stroke-width="2"/>
+  <path d="M${cx - 13} ${cy - 3}l3-2" stroke="#ffffff" stroke-width="1.4" opacity=".8"/>
+  <path d="M${cx} ${cy + 1}q-3 6-1 8 2 1 4 0" fill="none" stroke="#c98f6f" stroke-width="1.8"/>
+  ${staunt
+    ? `<ellipse cx="${cx}" cy="${cy + 18}" rx="3.6" ry="4.2" fill="#5a2a22" stroke="#4a3728" stroke-width="1.4"/><path d="M${cx - 9} ${cy + 13}q4-4 9-2 5-2 9 2-4 1-9 0-5 1-9 0z" fill="#2e2622"/>`
+    : `<path d="M${cx - 9} ${cy + 13}q4-4 9-2 5-2 9 2-4 1-9 0-5 1-9 0z" fill="#2e2622"/><path d="M${cx - 6} ${cy + 16}q6 4 12 0" stroke="#4a3728" stroke-width="1.8" fill="#ffffff"/>`}`;
+function p_arm(d, hx, hy, extra = "") {
+  return `<path d="${d}" stroke="#4a3728" stroke-width="13" stroke-linecap="round" fill="none"/><path d="${d}" stroke="${P_JACKE}" stroke-width="8.6" stroke-linecap="round" fill="none"/>` +
+    extra + `<circle cx="${hx}" cy="${hy}" r="5.6" fill="${P_HAUT}" ${AK}/>`;
 }
-/* pose: stehen | staunen | verteilen | sitzen (schreibend) | lupe ; opt.muetze */
+/* Hand mit Brief bei „verteilen“ (für die Flugbahn der Briefe) – in Szenenkoordinaten relativ zu den Füßen */
+const P_HAND = [(108 - 50) * P_K, (58 - 196) * P_K];
+/* pose: stehen | staunen | verteilen | sitzen (schreibend) | lupe ; opt.muetze = Weihnachtsmütze */
 function herrP(x, y, s = 1, pose = "stehen", opt = {}) {
-  const sitzt = pose === "sitzen";
-  const hoch = sitzt ? 105 : 0;
-  let o = `<g transform="translate(${r1(x)} ${r1(y)}) scale(${s})">`;
-  // Beine + Schuhe
-  if (sitzt) {
-    o += `<path d="M-38 -60 L-36 -12 L-12 -12 L-14 -60 Z M14 -60 L12 -12 L36 -12 L38 -60 Z" fill="${PINK}" stroke="${PINK_S}" stroke-width="3"/>`;
-  } else {
-    o += `<path d="M-38 -206 L-36 -12 L-12 -12 L-3 -168 L3 -168 L12 -12 L36 -12 L38 -206 Z" fill="${PINK}" stroke="${PINK_S}" stroke-width="3" stroke-linejoin="round"/>` +
-      `<path d="M-24 -150 L-24 -20 M24 -150 L24 -20" stroke="${PINK_S}" stroke-width="2" opacity=".6"/>`;
-  }
-  o += `<ellipse cx="-27" cy="-6" rx="25" ry="10" fill="${SCHUH}" stroke="#b0206a" stroke-width="2.5"/>` +
-       `<ellipse cx="27" cy="-6" rx="25" ry="10" fill="${SCHUH}" stroke="#b0206a" stroke-width="2.5"/>` +
-       `<ellipse cx="-33" cy="-10" rx="8" ry="3" fill="#fff" opacity=".45"/><ellipse cx="21" cy="-10" rx="8" ry="3" fill="#fff" opacity=".45"/>`;
-  // Oberkörper (beim Sitzen nach unten versetzt)
+  const sitzt = pose === "sitzen", staunt = pose === "staunen";
+  const hoch = sitzt ? 45 : 0;
+  let o = `<g transform="translate(${r1(x)} ${r1(y)}) scale(${r1(s * P_K * 1000) / 1000}) translate(-50 -196)">`;
+  if (!sitzt) o += `<ellipse cx="50" cy="196" rx="30" ry="4" fill="#00000018"/>`;
+  // Beine
+  if (sitzt) o += `<path d="M34 166v24h13v-24zM53 166v24h13v-24z" fill="${P_HOSE}" ${AK}/>`;
+  else o += `<path d="M34 118l-2 72h15l3-50 3 50h15l-2-72z" fill="${P_HOSE}" ${AK}/>`;
+  o += `<ellipse cx="39" cy="193" rx="10" ry="4.6" fill="#16181f" ${AK}/><ellipse cx="61" cy="193" rx="10" ry="4.6" fill="#16181f" ${AK}/>`;
   o += `<g transform="translate(0 ${hoch})">`;
-  // Arme hinten
-  let armeHinten = "", armeVorne = "";
-  if (pose === "staunen") {
-    armeHinten = arm([[-46, -326], [-98, -350], [-104, -420]]) + arm([[46, -326], [98, -350], [104, -420]]);
-  } else if (pose === "verteilen") {
-    armeHinten = arm([[-46, -326], [-62, -262], [-56, -200]]);
-    armeVorne = arm([[46, -326], [110, -318], [160, -350]], true, brief(176, -368, 0.75, -15));
-  } else if (pose === "sitzen") {
-    armeVorne = arm([[-46, -326], [-74, -280], [-22, -262]]) +
-      `<g class="schreibhand">` + arm([[46, -326], [86, -284], [34, -266]]) +
-      `<path d="M34 -266 L60 -300" stroke="#222" stroke-width="5" stroke-linecap="round"/><path d="M33 -264 L36 -270" stroke="#0a2a6a" stroke-width="3"/></g>`;
-  } else if (pose === "lupe") {
-    armeHinten = arm([[-46, -326], [-62, -262], [-56, -200]]);
-    armeVorne = arm([[46, -326], [100, -300], [140, -330]], true,
-      `<path d="M146 -336 L160 -356" stroke="#5a3a1a" stroke-width="9" stroke-linecap="round"/>` +
-      `<circle cx="178" cy="-382" r="30" fill="rgba(200,235,255,.35)" stroke="#333" stroke-width="7"/>`);
-  } else {
-    armeHinten = arm([[-46, -326], [-64, -262], [-58, -198]]) + arm([[46, -326], [64, -262], [58, -198]]);
-  }
-  o += armeHinten;
-  // Hemd mit Blumenmuster
-  o += `<path d="M-50 -336 Q-58 -262 -42 -200 L42 -200 Q58 -262 50 -336 Q0 -352 -50 -336 Z" fill="url(#blumen)" stroke="#3e2414" stroke-width="3.5" stroke-linejoin="round"/>`;
-  o += `<path d="M-11 -345 L0 -322 L11 -345 Z" fill="${HAUT}"/>` +
-       `<path d="M-13 -347 L-3 -318 L-24 -330 Z M13 -347 L3 -318 L24 -330 Z" fill="#8c5a36" stroke="#3e2414" stroke-width="2.5" stroke-linejoin="round"/>` +
-       `<path d="M0 -318 L0 -210" stroke="#3e2414" stroke-width="2" opacity=".5"/>` +
-       `<circle cx="0" cy="-296" r="2.6" fill="#e8d6b8"/><circle cx="0" cy="-266" r="2.6" fill="#e8d6b8"/><circle cx="0" cy="-236" r="2.6" fill="#e8d6b8"/>`;
-  if (!sitzt) o += `<rect x="-41" y="-214" width="82" height="13" rx="3" fill="#4a2c1a"/><rect x="-7" y="-215" width="14" height="15" rx="2" fill="none" stroke="#d9b45a" stroke-width="3"/>`;
-  // Hals + Kopf
-  o += `<rect x="-11" y="-362" width="22" height="22" fill="${HAUT}"/>`;
-  o += `<ellipse cx="-33" cy="-390" rx="7" ry="11" fill="${HAUT}" stroke="${HAUT_S}" stroke-width="2"/><ellipse cx="33" cy="-390" rx="7" ry="11" fill="${HAUT}" stroke="${HAUT_S}" stroke-width="2"/>`;
-  o += `<ellipse cx="0" cy="-392" rx="33" ry="41" fill="${HAUT}" stroke="${HAUT_S}" stroke-width="2.5"/>`;
-  o += `<ellipse cx="-10" cy="-423" rx="13" ry="6" fill="#fff" opacity=".4" transform="rotate(-18 -10 -423)"/>`;
-  // Sieben-Tage-Bart
-  o += `<path d="M-31 -386 Q-30 -354 0 -350 Q30 -354 31 -386 Q20 -372 0 -372 Q-20 -372 -31 -386 Z" fill="#5b4636" opacity=".22"/>`;
-  o += `<g fill="#3a2a20" opacity=".8">${P_STOPPELN}</g>`;
-  // Haare: 50 einzelne Striche
-  o += `<path d="${P_HAARE}" fill="none" stroke="${HAAR}" stroke-width="1.7" stroke-linecap="round"/>`;
-  // Gesicht
-  const staunt = pose === "staunen";
+  // Arme hinter dem Körper
+  const links = { stehen: ["M28 72q-8 22-6 46", 22, 122], staunen: ["M28 72q-16-6-20-34", 8, 38] };
+  const rechts = { stehen: ["M72 72q8 22 6 46", 78, 122], staunen: ["M72 72q16-6 20-34", 92, 38] };
+  let vorne = "";
   if (staunt) {
-    o += `<circle cx="-17" cy="-396" r="6" fill="#fff"/><circle cx="17" cy="-396" r="6" fill="#fff"/><circle cx="-17" cy="-396" r="3" fill="#222"/><circle cx="17" cy="-396" r="3" fill="#222"/>` +
-         `<path d="M-28 -419 Q-17 -426 -6 -420 M6 -420 Q17 -426 28 -419" stroke="${HAAR}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    o += p_arm(...links.staunen) + p_arm(...rechts.staunen);
+  } else if (pose === "verteilen") {
+    o += p_arm(...links.stehen);
+    vorne = p_arm("M72 74q18 6 30-8", 102, 66) + brief(108, 58, 0.32, -15);
+  } else if (pose === "lupe") {
+    o += p_arm(...links.stehen);
+    vorne = p_arm("M72 74q16 6 26-6", 98, 68, `<path d="M100 66l7-8" stroke="#5a3a1a" stroke-width="4" stroke-linecap="round"/><circle cx="113" cy="50" r="11" fill="rgba(200,235,255,.35)" stroke="#333" stroke-width="3"/>`);
+  } else if (sitzt) {
+    vorne = p_arm("M28 74q-8 12 14 12", 42, 86) +
+      `<g class="schreibhand">` + p_arm("M72 74q10 12-10 12", 62, 86) + `<path d="M62 86l9-13" stroke="#222" stroke-width="2.2" stroke-linecap="round"/></g>`;
   } else {
-    o += `<circle cx="-17" cy="-395" r="3.2" fill="#222"/><circle cx="17" cy="-395" r="3.2" fill="#222"/>` +
-         `<path d="M-27 -412 Q-17 -416 -7 -412 M7 -412 Q17 -416 27 -412" stroke="${HAAR}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    o += p_arm(...links.stehen) + p_arm(...rechts.stehen);
   }
-  o += `<path d="M-1 -394 Q-8 -380 1 -377" stroke="${HAUT_S}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-  // Mund
-  o += staunt ? `<ellipse cx="0" cy="-359" rx="5" ry="6" fill="#7a2a2a"/>` : `<path d="M-8 -361 Q0 -355 8 -361" stroke="#7a2a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-  // Schnurrbart (länger)
-  o += `<path d="M0 -375 C-9 -379 -24 -376 -30 -361 C-26 -364 -22 -366 -19 -366 C-12 -366 -6 -367 0 -369 C6 -367 12 -366 19 -366 C22 -366 26 -364 30 -361 C24 -376 9 -379 0 -375 Z" fill="${HAAR}"/>`;
-  // Große eckige Brille
-  o += `<g fill="rgba(210,235,255,.28)" stroke="#1d1d1d" stroke-width="3.6" stroke-linejoin="round">` +
-       `<rect x="-33" y="-409" width="28" height="25" rx="3.5"/><rect x="5" y="-409" width="28" height="25" rx="3.5"/></g>` +
-       `<path d="M-5 -399 Q0 -403 5 -399 M-33 -402 L-39 -398 M33 -402 L39 -398" stroke="#1d1d1d" stroke-width="3.2" fill="none"/>` +
-       `<path d="M-29 -405 L-23 -405 M9 -405 L15 -405" stroke="#fff" stroke-width="2" opacity=".7"/>`;
-  if (opt.muetze) {
-    o += `<path d="M-36 -418 Q-10 -470 40 -468 Q30 -452 34 -418 Z" fill="#d42a2a"/><path d="M-40 -422 Q0 -432 40 -422 L40 -410 Q0 -420 -40 -410 Z" fill="#fff"/><circle cx="44" cy="-468" r="9" fill="#fff"/>`;
-  }
-  o += armeVorne;
-  o += `</g></g>`;
+  // Jacke + Hemd
+  const jacke = "M28 124V80q0-18 22-18t22 18v44z";
+  o += `<path d="${jacke}" fill="${P_JACKE}" ${AK}/>`;
+  o += `<g clip-path="url(#arneJacke)">${arneFlowers(26, 64, 1)}${arneFlowers(30, 92, .9)}</g>`;
+  o += arneShirt(44, 62, 12, 60) + `<path d="M50 70v54" stroke="#16181f" stroke-width="1.4"/><path d="M38 62l12 8 12-8" fill="none" stroke="#16181f" stroke-width="4"/>`;
+  o += `<path d="M28 120h44" stroke="#16181f" stroke-width="4"/><path d="${jacke}" fill="none" ${AK}/>`;
+  o += `<rect x="44" y="50" width="12" height="13" rx="4" fill="${P_HAUT}" ${AK}/>`;
+  o += arneHead(50, 30, staunt);
+  if (opt.muetze) o += `<path d="M31 12q4-22 30-26 12 2 20 14-10-4-14 0 4 6 4 12z" fill="#d42a2a" ${AK}/><path d="M29 14q21-8 42 0v6q-21-8-42 0z" fill="#fff" ${AK}/><circle cx="82" cy="1" r="5" fill="#fff" ${AK}/>`;
+  o += vorne + `</g></g>`;
   return o;
 }
 
@@ -686,7 +646,7 @@ function seminarPlaetze() {
 ZEICHNER.seminar = () => {
   let o = seminarRaum();
   const { reihen, p } = seminarPlaetze();
-  const hand = { x: 360 + 176 * 0.85, y: 860 - 368 * 0.85 };
+  const hand = { x: 360 + P_HAND[0] * 0.85, y: 860 + P_HAND[1] * 0.85 };
   const flug = [];
   reihen.forEach((r, ri) => {
     for (let j = 0; j < 5; j++) {
@@ -1186,7 +1146,7 @@ ZEICHNER.sand = () => {
   const m = a / 1000;
   o += `<g class="ein" style="animation-delay:2.8s"><g transform="translate(${r1(links[0] - 260)} ${by - 30})"><rect x="-8" y="${r1(-132 * m * 0.8)}" width="16" height="${r1(132 * m * 0.8)}" fill="#8a5240"/><path d="M-6 ${r1(-132 * m * 0.8)} L0 ${r1(-132 * m)} L6 ${r1(-132 * m * 0.8)} Z" fill="#5f8d77"/>` +
     `<text x="-14" y="-70" font-size="22" font-weight="700" fill="#4a3410" text-anchor="end">Kirchturm, 132 m</text>` +
-    `<circle cx="60" cy="28" r="3" fill="#f06aa8"/><path d="M60 26 L60 -70" stroke="#4a3410" stroke-width="2"/><text x="66" y="-100" font-size="22" font-weight="700" fill="#4a3410">Herr P:</text><text x="66" y="-74" font-size="22" font-weight="700" fill="#4a3410">kleiner als ein Punkt</text></g></g>`;
+    `<circle cx="60" cy="28" r="3" fill="#1f2440"/><path d="M60 26 L60 -70" stroke="#4a3410" stroke-width="2"/><text x="66" y="-100" font-size="22" font-weight="700" fill="#4a3410">Herr P:</text><text x="66" y="-74" font-size="22" font-weight="700" fill="#4a3410">kleiner als ein Punkt</text></g></g>`;
   // Lupe: ein Sandkorn
   o += `<g class="pop" style="animation-delay:1.2s"><g transform="translate(400 260)"><circle r="95" fill="#fff7e2" stroke="#5a3a1a" stroke-width="10"/><path d="M66 66 L130 130" stroke="#5a3a1a" stroke-width="18" stroke-linecap="round"/><rect x="-26" y="-26" width="52" height="52" fill="#e3c27e" stroke="#8a6630" stroke-width="3" transform="rotate(12)"/><text y="78" text-anchor="middle" font-size="24" font-weight="800" fill="#5a3a1a">1 mm³</text></g></g>`;
   return { svg: o };
