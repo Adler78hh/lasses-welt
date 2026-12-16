@@ -80,6 +80,11 @@ node werkzeug/check2.js $PWD/<ordner>/index.html
 
 ## Stand der Welten
 
+**Lasses Welt (Teil 1)**, Änderungen Dezember 2026: Weltkarte als blaue Kinder-Landkarte (Ozean mit Wellen, Inseln und Landmassen,
+Brücken, Schiff und Auto; `mapLand` in `index.html`, Farben über `body.mapmode`-Variablen, Gruppen in `MAP_GROUPS`).
+Gefängnisinsel (Lego-Welt, Level 4): Güterzug nach Lasses Set (`GZ` in `index.html`: Diesellok, Kranwagen, Gefangenenwagen,
+Flachwagen) fährt durchs Gleis und hängt als Wandbilder; Leiter und Lok von vorn entfernt.
+
 **Schristians Welt / große Welt** (je 10 Welten × 6 Level):
 1. Fußball & HSV: Schulhof-Kicker · Bolzplatz · Volksparkstadion · Bengalo Fankurve · Superbowl · Deutscher Meister 2037
 2. Musikalische Hunde: Who Let The Dogs Out · Chihuahua · Claudia hat 'nen Schäferhund · Hundi · Young, Wild & Free · Time of Our Lives
