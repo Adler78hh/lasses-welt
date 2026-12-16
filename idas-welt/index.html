@@ -8687,6 +8687,11 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
       let h = sym.outerHTML.replace(/^<symbol id="[^"]+"/, `<symbol id="i5weltsym-${i}"`).replace(/#e2402f|#e3000b|#e3350d|#ef4b4b|#e0242a|#d8262e/gi, ROSENHOLZ).replace(/#9a0b0c|#a81218|#b8181f/gi, "#8e4a5a");
       h = h.replace(/id="(fg\d+|hg\d+|hk\d+)"/g, `id="$1-k${i}"`).replace(/url\(#(fg\d+|hg\d+|hk\d+)\)/g, `url(#$1-k${i})`);
       document.querySelector("svg defs").insertAdjacentHTML("beforeend", h); T.mapIcon = `i5weltsym-${i}`; }); }
+  // Idas Kinderzimmer: der Bauklotz auf der Weltkarte in Rosa statt Blau
+  WORLDS.forEach((W, i) => { if (W.theme !== "familie") return; const T = THEMES.familie, sym = document.getElementById(T.mapIcon || T.box); if (!sym) return;
+    document.querySelector("svg defs").insertAdjacentHTML("beforeend", sym.outerHTML.replace(/^<symbol id="[^"]+"/, `<symbol id="i5weltsym-${i}"`)
+      .replace("#05608c", "#c8609a").replace("#078bc9", "#f28dbb"));
+    T.mapIcon = `i5weltsym-${i}`; });
 
   // ---------- Startbild: Ida ----------
   const baseRP = renderPlayers;
