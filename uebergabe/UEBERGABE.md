@@ -128,7 +128,8 @@ Welten 7–9 direkt aus Lasses Welt (Themen `lego`, `pokemon`, `familie` werden 
 7. Duplo: Duplo-Zoo (wie bei Lasse) · Duplo-Bauernhof · Duplo-Traumhaus (beide neu im gleichen Duplo-Stil), je 2 Level
 8. Taschenmonster: Lasses Welt mit allen sechs Schauplätzen und Lasses Monstern (Panzerli, Apfelbrumm, Blitzi, Kiesel, Gedankling, Glutdrache), ein Schauplatz pro Level
 9. Idas Kinderzimmer (aus Lasses Familien-Welt): Teddy, Puppen und Lasses Zusatzbilder; Papa Sören, Mama Anna, Arne und Matze je einmal als Bild;
-   geschoben werden die Buchstaben-Klötze I, D, A
+   geschoben werden die Buchstaben-Klötze I, D, A; Level 5–6 Hamsterparadies (`t5-hamster.js`: knuffige Hamster in Pastell auf Nester,
+   Laufrad, Häuschen, Tunnel, Kletterbrücke, Körner, Wasserflasche, Heu)
 
 ## Offene Punkte
 

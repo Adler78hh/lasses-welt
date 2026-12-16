@@ -83,8 +83,20 @@
 
   // ---------- Idas Kinderzimmer: aus Lasses Familien-Welt, in allen sechs Leveln ----------
   const FA = THEMES.familie, kz = FA.levelScenes.find(s => s.name === "Idas Kinderzimmer");
-  Object.assign(FA, { title: "Idas Kinderzimmer", worldName: "Idas Kinderzimmer", levelScenes: [kz, kz, kz, kz, kz, kz],
-    box: "klotz-I", levelName: () => "Idas Kinderzimmer", levelBox: () => "klotz-I", boxCycle: () => ["klotz-I", "klotz-d", "klotz-a", "klotz-I2"],
-    winText: (m, p) => `Idas Kinderzimmer aufgeräumt! ${m} Schritte, ${p} Schübe.`,
+  // Level 5–6: Hamsterparadies (t5-hamster.js) – knuffige Hamster in Pastell werden auf kuschelige Nester geschoben
+  const HM = HAMSTER, tP = (inner) => svgT(`${pad("#fdf3f8", "#e8c8d8")}<g transform="translate(4 4) scale(.92)">${inner}</g>`);
+  const hamsterWand = [HM.laufrad(), HM.haeuschen(), HM.tunnel(), HM.bruecke(), HM.koerner(), HM.flasche(), HM.heu(), HM.herzchen(), HM.kuscheln(), HM.laufrad()].map(x => () => tP(x));
+  document.querySelector("svg defs").insertAdjacentHTML("beforeend", HM.PASTELL.map((_, i) => `<symbol id="i5hamster-${i}" viewBox="0 0 100 100" overflow="visible">${HM.hamster(i)}</symbol>`).join(""));
+  const hp = { name: "Hamsterparadies", lasse: "ida", i5own: true, pal: { "--bg": "#fdf0f6", "--bg-2": "#fffafd", "--floor-a": "#f2e2c8", "--floor-b": "#ecdabc" },
+    floor: (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? "#f2e2c8" : "#ecdabc"}"/>${[[20, 30], [60, 20], [40, 70], [80, 60], [30, 50]].map(([cx, cy], i) => pick(x, y, 9 + i, 2) === 0 ? `<path d="M${cx} ${cy}l8 3" stroke="#d8c098" stroke-width="2.4" stroke-linecap="round"/>` : "").join("")}`),
+    wall: feierWalls(hamsterWand, () => IDA5.onkel(tP)), deco: () => "", extras: () => "" };
+  const hamsterL = (l) => l >= 4, kzZiel = FA.target, kzHint = FA.hint;
+  Object.assign(FA, { title: "Idas Kinderzimmer", worldName: "Idas Kinderzimmer", levelScenes: [kz, kz, kz, kz, hp, hp],
+    box: "klotz-I", levelName: (l) => hamsterL(l) ? "Hamsterparadies" : "Idas Kinderzimmer", levelNames: ["Kinderzimmer", "Kinderzimmer", "Kinderzimmer", "Kinderzimmer", "Hamster", "Hamster"],
+    levelBox: (l) => hamsterL(l) ? "i5hamster-0" : "klotz-I", boxCycle: (l) => hamsterL(l) ? HM.PASTELL.map((_, i) => `i5hamster-${i}`) : ["klotz-I", "klotz-d", "klotz-a", "klotz-I2"],
+    hint: (l) => hamsterL(l) ? "Hamsterparadies! Bring jeden Hamster in ein kuscheliges Nest. Hamster lassen sich nur schieben, nicht ziehen." : (typeof kzHint === "function" ? kzHint(l) : kzHint),
+    winTitle: (l) => hamsterL(l) ? "Kuschelig!" : "Hab euch lieb!",
+    winText: (m, p, l) => hamsterL(l) ? `Alle Hamster sind im Nest! ${m} Schritte, ${p} Schübe.` : `Idas Kinderzimmer aufgeräumt! ${m} Schritte, ${p} Schübe.`,
+    target: (l) => hamsterL(l) ? `<svg viewBox="0 0 100 100"><ellipse class="glow" cx="50" cy="58" rx="40" ry="24" fill="#fff3b0"/>${HM.nest()}<g class="fx" fill="#ffd23a"><path d="M12 8l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><path d="M86 4l2.5 5.5 6 .8-4.3 4 1 6-5.2-3-5.2 3 1-6-4.3-4 6-.8z"/></g></svg>` : kzZiel(l),
     prize: { ...FA.prize, title: "Aufgeräumt!", text: (m) => `Du hast Idas Kinderzimmer geschafft! Finale in ${m} Schritten.` } });
 }
