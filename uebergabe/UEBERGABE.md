@@ -107,10 +107,11 @@ Welten mit eigenem Thema (Zeichenstil von Lasses Welt, Kacheln mit `pad`):
 2. Bützow (`t5-w12.js`): Stiftskirche · Rathaus am Markt · Krummes Haus (Backsteine), dann Schulkind in Bützow: Klassenzimmer · Schulhof · Schulweg (Schulranzen)
 3. Dinosaurier (`t5-w3.js`): Pflanzenfresser · Flugsaurier · Fleischfresser (je 2 Level), Dino-Eier in Nester; Idas Lieblingsdino
    Triceratops ist überall (Wände, Begleiter, groß am Rand, Emblem), Ida als Dino-Forscherin
-4. Helden (`t5-w456.js`, Hunde in `t5-hunde.js`): angelehnt an Paw Patrol, aber eigene, naturgetreue Hunde in deutschen Uniformen:
-   Feuerwache (Dalmatiner, Feuerwehr) · Polizeiwache (Schäferhund, Polizei) · Rettungsteam (Bulldogge THW, Labrador Wasserrettung,
-   Mischling Stadtreinigung, Cockapoo Luftrettung); dann angelehnt an Bluey: blaue Australian Cattle Dogs in Garten mit Trampolin ·
-   Spielzimmer · Am Strand. Knochen zum Napf.
+4. Helden (`t5-w456.js`, Hunde in `t5-hunde.js`, alle als Welpen mit gemeinsamem Welpenkopf): angelehnt an Paw Patrol, Welpen in
+   deutschen Uniformen: Feuerwache (Dalmatiner, Feuerwehr) · Polizeiwache (Schäferhund, Polizei) · Rettungsteam (Bulldogge THW,
+   Labrador Wasserrettung, Mischling Stadtreinigung, Cockapoo Luftrettung) · Blaue Hunde (2 Level, angelehnt an Bluey: blaue
+   Australian Cattle Dogs, Garten und Spielzimmer) · Pinker Hubschrauber (Cocker-Spaniel-Welpe mit pinkem Hubschrauber, Ida als
+   Pilotin). Knochen zum Napf.
 5. Brettspiele (`t5-w456.js`, Figuren in `t5-figuren.js`): Spieleabend (Pöppel, Würfel, Spielbrett, 2 Level) · Kartenrunde
    (Zahlenkarten wie UNO, ohne Logo, 2 Level) · „Wer war es?“ (Spukschloss, Gespenst, Truhen) · Meeple-Zirkus (Meeple aus Holz als Clown,
    Dompteur, Jongleur, Seiltänzer, Turm, Einrad)

@@ -53,6 +53,42 @@
   LASSE.i5_held = IDA5.ida("#f57a1a", "#1d2b4f", "#2d3036", `<path d="M33 66h34M33 72h34" stroke="#e8ff3a" stroke-width="3"/><path d="M50 50v26" stroke="#c45a0a" stroke-width="1.6"/>`,
     `<path d="M26 26q0-22 24-22t24 22z" fill="#d9f02a" stroke="${INK}" stroke-width="2.2"/><path d="M26 26h48" stroke="#c9ccd2" stroke-width="3"/>`);
   LASSE.i5_hundefreundin = IDA5.ida("#ff8fb1", "#4a6fb3", "#ffffff", `<path d="M42 50q8 6 16 0" stroke="#ffffff" stroke-width="3" fill="none"/><g transform="translate(43 58) scale(.14)">${H.RASSEN.blauerHund({ ohneHals: true })}</g>`);
+  // Pinker Hubschrauber (Seitenansicht, nach rechts), optional mit Welpe im Cockpit
+const HELI = (() => {
+  const K = `stroke="#4a2a3a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`, K1 = `stroke="#4a2a3a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
+  const P = "#ff6fb0", P2 = "#e0458f", P3 = "#ffc2de";
+  const rotor = (dreht) => `<g class="${dreht ? "heli-rotor" : ""}"><path d="M8 18h84" stroke="#4a2a3a" stroke-width="3.4" stroke-linecap="round"/><path d="M10 18h80" stroke="#c9ccd2" stroke-width="1.6" stroke-linecap="round"/></g><rect x="46" y="18" width="8" height="8" rx="2" fill="${P2}" ${K1}/>`;
+  const heli = (welpe = "", dreht = true) => `
+    <path d="M18 52L2 44v12l16 4z" fill="${P}" ${K}/><path d="M2 40v20" stroke="#4a2a3a" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="50" r="6" fill="none" stroke="#c9ccd2" stroke-width="2" class="${dreht ? "heli-heck" : ""}"/>
+    <path d="M14 50q8-4 18-4h6v12H18q-6 0-4-8z" fill="${P}" ${K}/>
+    <path d="M34 62q-2-26 26-34h12q20 4 22 28 0 12-12 14H44q-10 0-10-8z" fill="${P}" ${K}/>
+    <path d="M40 64q20 4 52-2" stroke="${P2}" stroke-width="3" fill="none"/>
+    <path d="M62 30h10q18 4 20 24H62z" fill="#cfeaff" ${K1}/><path d="M68 34q8 2 12 10" stroke="#ffffff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>
+    ${welpe ? `<g transform="translate(56 20) scale(.4)">${welpe}</g><path d="M62 30h10q18 4 20 24H62z" fill="#cfeaff" opacity=".25"/>` : ""}
+    <rect x="44" y="40" width="12" height="12" rx="2" fill="${P3}" ${K1}/><path d="M50 46c-3-2-3-5-1-5 .6 0 1 .5 1 .5s.4-.5 1-.5c2 0 2 3-1 5z" fill="${P2}"/>
+    ${[46, 58, 70].map(x => `<circle cx="${x}" cy="36" r="1.4" fill="#ffffff" opacity=".8"/>`).join("")}
+    <path d="M44 72v8M82 72v8" stroke="#4a2a3a" stroke-width="3"/><path d="M34 82h60q4 0 6-4" fill="none" stroke="#4a2a3a" stroke-width="3.4" stroke-linecap="round"/>
+    ${rotor(dreht)}<path d="M50 26v4" stroke="#4a2a3a" stroke-width="3"/>`;
+  return { heli };
+})();
+  document.head.insertAdjacentHTML("beforeend", `<style>.heli-rotor { transform-box: fill-box; transform-origin: center; animation: helirotor .35s linear infinite; }
+    @keyframes helirotor { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.2); } } .heli-heck { transform-box: fill-box; transform-origin: center; animation: helirotor .3s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .heli-rotor, .heli-heck { animation: none !important; } }</style>`);
+  // Cocker-Spaniel-Welpe als Pilot: pinke Fliegerkappe mit Brille, pinkes Halstuch
+  const PILOTKAPPE = `<path d="M24 30q0-26 26-26t26 26z" fill="#ff6fb0" ${K}/><path d="M24 30h52" stroke="#e0458f" stroke-width="3"/><g transform="translate(0 4)"><ellipse cx="40" cy="18" rx="8" ry="6" fill="#cfeaff" ${K1}/><ellipse cx="60" cy="18" rx="8" ry="6" fill="#cfeaff" ${K1}/><path d="M48 18h4" stroke="${INK}" stroke-width="2"/><ellipse cx="38" cy="16" rx="3" ry="2" fill="#ffffff" opacity=".8"/></g>`;
+  const halstuch = `<path d="M30 66q20 10 40 0l-6 8q-14 12-28 0z" fill="#ff6fb0" ${K}/><path d="M38 76q12 8 24 0" stroke="#ffffff" stroke-width="1.4" fill="none" stroke-dasharray="2 3"/>`;
+  const COCKER = [HUND.RASSEN.cocker({}) + halstuch, HUND.RASSEN.cocker({ zunge: true }) + halstuch + PILOTKAPPE, HUND.RASSEN.cocker({ zu: true }) + halstuch, HUND.RASSEN.cocker({}) + PILOTKAPPE];
+  const tHeli = tile("#ffe3f1", "#f2a6c8", .94);
+  const cockerDog = (i) => () => asPerson(tHeli(COCKER[i]), "cocker" + i);
+  const landeplatz = `<circle cx="50" cy="52" r="34" fill="#9aa3b1" ${K}/><circle cx="50" cy="52" r="28" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M38 36v32M62 36v32M38 52h24" stroke="#ffffff" stroke-width="7" stroke-linecap="square"/>`;
+  const windsack = `<path d="M24 88V18" stroke="#8a8f99" stroke-width="4"/><g class="sway"><path d="M24 20l56 8v16l-56 6z" fill="#ff6fb0" ${K1}/><path d="M38 22v26M52 24v22M66 26v18" stroke="#ffffff" stroke-width="5"/></g>`;
+  const hangar = `<path d="M8 86V48q42-34 84 0v38z" fill="#ffd6ea" ${K}/><path d="M26 86V58h48v28" fill="#ffffff" ${K1}/>${[34, 42, 50, 58, 66].map(x => `<path d="M${x} 58v28" stroke="#e8c4d6" stroke-width="2"/>`).join("")}<path d="M50 30c-6-4-6-10-1.6-10 1 0 1.6 1 1.6 1s.6-1 1.6-1c4.4 0 4.4 6-1.6 10z" fill="#ff6fb0"/>`;
+  const wolkeH = `<g class="float"><circle cx="34" cy="54" r="14" fill="#ffffff" ${K1}/><circle cx="52" cy="44" r="18" fill="#ffffff" ${K1}/><circle cx="70" cy="56" r="12" fill="#ffffff" ${K1}/><rect x="24" y="54" width="54" height="14" rx="7" fill="#ffffff"/></g>`;
+  const heliFlug = `<g class="float"><g transform="translate(4 6) scale(.9)">${HELI.heli("", true)}</g></g>`;
+  const heliPup = `<g transform="translate(0 6)">${HELI.heli(HUND.RASSEN.cocker({ zunge: true }), true)}</g>`;
+  const herzchen = `${[[30, 40, 12, "#ff6fb0"], [64, 34, 9, "#ffc2de"], [56, 64, 11, "#e0458f"]].map(([x, y, r, c]) => `<path class="bob" d="M${x} ${y + r}c-${r * 1.4}-${r}-${r * 1.4}-${r * 2}-${r * .5}-${r * 2}c${r * .3} 0 ${r * .5} ${r * .3} ${r * .5} ${r * .3}s${r * .2}-${r * .3} ${r * .5}-${r * .3}c${r * .9} 0 ${r * .9} ${r}-${r * .5} ${r * 2}z" fill="${c}" ${K1}/>`).join("")}`;
+  LASSE.i5_pilotin = IDA5.ida("#ff6fb0", "#ff6fb0", "#ffffff", `<path d="M50 50v26" stroke="#e0458f" stroke-width="1.6"/><rect x="54" y="56" width="8" height="6" rx="1.5" fill="#ffc2de" stroke="${INK}" stroke-width="1.2"/>`,
+    `<path d="M26 26q0-22 24-22t24 22z" fill="#ff6fb0" stroke="${INK}" stroke-width="2.2"/><path d="M26 26h48" stroke="#e0458f" stroke-width="3"/><ellipse cx="40" cy="16" rx="6" ry="4.4" fill="#cfeaff" stroke="${INK}" stroke-width="1.4"/><ellipse cx="60" cy="16" rx="6" ry="4.4" fill="#cfeaff" stroke="${INK}" stroke-width="1.4"/>`);
   const HELDEN = [
     szene("Feuerwache", "i5_held", { "--bg": "#fbe6dc", "--bg-2": "#fff8f4", "--floor-a": "#cfc8c2", "--floor-b": "#c7c0ba" }, boden("#cfc8c2", "#c7c0ba"),
       [...HELDEN_FEUER.map(f => f(tF)), () => tF(feuerwehrauto), () => tF(hydrant), () => tF(schlauch), HELDEN_TEAM[0](tF), () => tF(H.HUT.feuerwehr())], tF),
@@ -60,12 +96,12 @@
       [...HELDEN_POLIZEI.map(f => f(tP)), () => tP(streifenwagen), () => tP(blaulicht), () => tP(kelle), HELDEN_TEAM[2](tP)], tP),
     szene("Rettungsteam", "i5_held", { "--bg": "#e2f0f6", "--bg-2": "#f6fbfd", "--floor-a": "#cdd5d8", "--floor-b": "#c5cdd0" }, boden("#cdd5d8", "#c5cdd0"),
       [...HELDEN_TEAM.map(f => f(tR)), () => tR(hubschrauber), () => tR(boot), () => tR(radlader), () => tR(kehrwagen), HELDEN_FEUER[0](tR), HELDEN_POLIZEI[0](tR)], tR),
-    szene("Garten mit Trampolin", "i5_hundefreundin", { "--bg": "#e6f5d8", "--bg-2": "#f8fcf3", "--floor-a": "#a8db86", "--floor-b": "#9fd47c" }, boden("#a8db86", "#9fd47c"),
+    szene("Blaue Hunde", "i5_hundefreundin", { "--bg": "#e6f5d8", "--bg-2": "#f8fcf3", "--floor-a": "#a8db86", "--floor-b": "#9fd47c" }, boden("#a8db86", "#9fd47c"),
       [blauDog(0, tG), blauDog(1, tG), blauDog(2, tG), blauDog(3, tG), () => tG(trampolin), () => tG(schaukel), () => tG(sandkasten), () => tG(knochenSpiel)], tG, () => birdHTML()),
-    szene("Spielzimmer", "i5_hundefreundin", { "--bg": "#f3eaf6", "--bg-2": "#fcf9fd", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" }, boden("#e3c79c", "#dcbf92"),
+    szene("Blaue Hunde", "i5_hundefreundin", { "--bg": "#f3eaf6", "--bg-2": "#fcf9fd", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" }, boden("#e3c79c", "#dcbf92"),
       [blauDog(0, tZ), blauDog(2, tZ), blauDog(3, tZ), blauDog(4, tZ), () => tZ(sofa), () => tZ(spielkiste), () => tZ(hundekorb), () => tZ(knochenSpiel)], tZ),
-    szene("Am Strand", "i5_hundefreundin", { "--bg": "#dff1fb", "--bg-2": "#f5fbff", "--floor-a": "#f2dca8", "--floor-b": "#ecd49c" }, boden("#f2dca8", "#ecd49c"),
-      [blauDog(1, tS), blauDog(2, tS), blauDog(3, tS), blauDog(4, tS), () => tS(schirm), () => tS(sandburg), () => tS(muschel), () => tS(wasserball), () => tile("#bfe3f5", "#86bfd9")(wellen)], tS, () => birdHTML())
+    szene("Pinker Hubschrauber", "i5_pilotin", { "--bg": "#ffe9f3", "--bg-2": "#fff8fb", "--floor-a": "#d8d4dc", "--floor-b": "#d0ccd4" }, boden("#d8d4dc", "#d0ccd4", (x, y) => pick(x, y, 2, 6) === 0 ? `<path d="M20 50h60" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6" opacity=".7"/>` : ""),
+      [cockerDog(0), cockerDog(1), cockerDog(2), cockerDog(3), () => tHeli(heliPup), () => tHeli(heliFlug), () => tHeli(landeplatz), () => tHeli(windsack), () => tHeli(hangar), () => tile("#e3f1fb", "#9cc2d6", .94)(wolkeH), () => tHeli(herzchen)], tHeli, () => birdHTML())
   ];
   // Hundeknochen in acht Farben, Ziel: Napf
   const knochen = (c) => `<ellipse cx="50" cy="84" rx="30" ry="5" fill="#00000024"/><g transform="rotate(-20 50 54)"><rect x="22" y="47" width="56" height="14" rx="7" fill="${c}" ${K}/>${[[22, 47], [22, 61], [78, 47], [78, 61]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="${c}" ${K}/>`).join("")}<rect x="24" y="49" width="52" height="10" fill="${c}"/><path d="M28 50h40" stroke="#ffffff" stroke-width="3" opacity=".5" stroke-linecap="round"/></g>`;
@@ -76,7 +112,7 @@
     prize: { symbol: "i5knochen-3", title: "Heldenmedaille!", text: (m) => `Welt „Helden“ geschafft! Finale in ${m} Schritten.` },
     pal: { ...IDA5.PAL5, "--bg": "#fbe6dc", "--bg-2": "#fff8f4", "--floor-a": "#cfc8c2", "--floor-b": "#c7c0ba" },
     target: ziel("#8a5a2b", `<ellipse cx="50" cy="62" rx="26" ry="10" fill="#9aa3b1" opacity=".5"/><ellipse cx="50" cy="58" rx="20" ry="6" fill="#c9cdd6" opacity=".6"/>`),
-    scenes: HELDEN, levelScenes: HELDEN, levelName: (l) => HELDEN[l].name, levelNames: ["Feuerwehr", "Polizei", "Rettung", "Garten", "Spielzimmer", "Strand"],
+    scenes: HELDEN, levelScenes: HELDEN, levelName: (l) => HELDEN[l].name, levelNames: ["Feuerwehr", "Polizei", "Rettung", "Blaue Hunde", "Blaue Hunde", "Hubschrauber"],
     levelBox: () => "i5knochen-0", boxCycle: () => PL.map((_, i) => `i5knochen-${i}`) };
 
   // ===================== Welt 5: Brettspiele =====================
