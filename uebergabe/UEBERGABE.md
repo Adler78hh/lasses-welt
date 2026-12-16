@@ -122,7 +122,8 @@ Welten mit eigenem Thema (Zeichenstil von Lasses Welt, Kacheln mit `pad`):
    Spielchips, altes Bauernhaus mit Geistertüren, Fenstern, Mauselöchern, Mäusen gelb/rot, Hasen grün/blau, schwarzer Eule, weißer Kröte) ·
    „Wer war es?“ (Spukschloss, Gespenst, Truhen) · Meeple-Zirkus
 6. Prinzessin (`t5-w456.js`): Schlossgarten · Thronsaal · Wolkenreich; Diamanten auf Samtkissen, fliegende Einhörner, Krönchen, Schlösser
-Welt 10 noch schlicht: Sternenschloss (Laternen).
+10. Ohana (`t5-ohana.js`): Hawaii, Aliens und Freundschaft, Anspielung auf Stitch ohne Kopie (eigene blaue und rosa Aliens):
+   Strand von Hawaii · Ohana-Haus · Alien-Nacht (je 2 Level), Hibiskusblüten auf Blumenkränze, Ida im Hula-Outfit.
 Welten 7–9 direkt aus Lasses Welt (Themen `lego`, `pokemon`, `familie` werden in `t5-lasse.js` angepasst):
 7. Duplo: Duplo-Zoo (wie bei Lasse) · Duplo-Bauernhof · Duplo-Traumhaus (beide neu im gleichen Duplo-Stil), je 2 Level
 8. Taschenmonster: Lasses Welt mit allen sechs Schauplätzen und Lasses Monstern (Panzerli, Apfelbrumm, Blitzi, Kiesel, Gedankling, Glutdrache), ein Schauplatz pro Level
@@ -131,6 +132,5 @@ Welten 7–9 direkt aus Lasses Welt (Themen `lego`, `pokemon`, `familie` werden 
 
 ## Offene Punkte
 
-- Idas Welt: Welt 10 (Sternenschloss) hat noch kein eigenes Thema.
 - Download-Seite enthält noch die alte Fassung von Idas Welt (vor Duplo, Monster, Kinderzimmer).
 

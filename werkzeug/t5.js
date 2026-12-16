@@ -98,7 +98,7 @@ const IDA5 = {};
     null, // i5w5: eigene Datei
     null, // i5w6: eigene Datei
     null, null, null,
-    ["i5w10", "Sternenschloss", "paneel", ["#8f8fc0", "#b9a6d2", "#a3a8c8"], ["#f0f0f8", "#f4f0f8", "#eef0f6"], "laterne"]
+    null // i5w10: eigene Datei (t5-ohana.js)
   ];
   const platz = kTarget(`${kGlow(`<rect x="12" y="14" width="76" height="74" opacity="0"/>`)}<rect x="12" y="14" width="76" height="74" rx="14" fill="none" stroke="#e58fac" stroke-width="5" stroke-dasharray="10 7"/><path d="M50 66C36 56 36 42 44 41c3 0 5 2 6 4 1-2 3-4 6-4 8 1 8 15-6 25z" fill="#f2a7bb"/>`);
   const NAMEN = { kiste: ["Kiste", "Kisten"], geschenk: ["Geschenk", "Geschenke"], ball: ["Ball", "Bälle"], truhe: ["Truhe", "Truhen"], eimer: ["Eimer", "Eimer"], laterne: ["Laterne", "Laternen"], ballon: ["Ballon", "Ballons"] };
