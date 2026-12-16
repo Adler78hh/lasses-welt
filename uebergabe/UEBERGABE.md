@@ -112,11 +112,12 @@ Welten mit eigenem Thema (Zeichenstil von Lasses Welt, Kacheln mit `pad`):
    Labrador Wasserrettung, Mischling Stadtreinigung, Cockapoo Luftrettung) · Blaue Hunde (2 Level, angelehnt an Bluey: richtig
    blaue Welpen mit dunkelblauen Ohren und gelber Schnauze, eigene runde Form, Garten und Spielzimmer) · Pinker Hubschrauber (Cocker-Spaniel-Welpe mit pinkem Hubschrauber, Ida als
    Pilotin). Knochen zum Napf.
-5. Brettspiele (`t5-w456.js`, Figuren in `t5-figuren.js`, Schnecken in `t5-schnecke.js`): Spieleabend (Pöppel, Würfel, Spielbrett) ·
-   Tempo, kleine Schnecke (Holzschnecken in Pink, Grün, Orange, Rot, Blau, Gelb auf Salatköpfe; Gemüsebeet mit Farbwürfeln) ·
-   Maskenball der Käfer (`t5-kaefer.js`: runde rote Holz-Marienkäfer ohne Fühler, fünf bunte Stifte je Käfer, Ameisen, gedeckter Tisch, Drehpfeil) · Kartenrunde
-   (Zahlenkarten wie UNO, ohne Logo) · „Wer war es?“ (Spukschloss, Gespenst, Truhen) · Meeple-Zirkus (Meeple aus Holz als Clown,
-   Dompteur, Jongleur, Seiltänzer, Turm, Einrad)
+5. Brettspiele (`t5-w456.js`, Figuren in `t5-figuren.js`, `t5-schnecke.js`, `t5-kaefer.js`, `t5-hubi.js`):
+   Klassiker (Pöppel; Wände: Würfel, Spielbrett und Spielkarten wie UNO, ohne Logo) · Tempo, kleine Schnecke (Holzschnecken in Pink, Grün,
+   Orange, Rot, Blau, Gelb auf Salatköpfe; Gemüsebeet mit Farbwürfeln) · Maskenball der Käfer (runde rote Holz-Marienkäfer ohne Fühler,
+   fünf bunte Stifte je Käfer, Ameisen, gedeckter Tisch, Drehpfeil) · Schnappt den Geist (angelehnt an „Schnappt Hubi!“: Geister auf
+   Spielchips, altes Bauernhaus mit Geistertüren, Fenstern, Mauselöchern, Mäusen gelb/rot, Hasen grün/blau, schwarzer Eule, weißer Kröte) ·
+   „Wer war es?“ (Spukschloss, Gespenst, Truhen) · Meeple-Zirkus
 6. Prinzessin (`t5-w456.js`): Schlossgarten · Thronsaal · Wolkenreich; Diamanten auf Samtkissen, fliegende Einhörner, Krönchen, Schlösser
 Welt 10 noch schlicht: Sternenschloss (Laternen).
 Welten 7–9 direkt aus Lasses Welt (Themen `lego`, `pokemon`, `familie` werden in `t5-lasse.js` angepasst):

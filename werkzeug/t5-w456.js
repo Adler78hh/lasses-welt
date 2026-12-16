@@ -117,12 +117,13 @@ const HELI = (() => {
 
   // ===================== Welt 5: Brettspiele =====================
   const F = FIG;
-  const tH = tile("#f4e4c8", "#c9a06a"), tK = tile("#e2f0e8", "#8fbfa2"), tN = tile("#3a3a62", "#22223e"), tM = tile("#fbe2e2", "#d89a9a");
+  const tH = tile("#f4e4c8", "#c9a06a"), tN = tile("#3a3a62", "#22223e"), tM = tile("#fbe2e2", "#d89a9a");
   const sanduhr = `<path d="M30 14h40M30 86h40" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M34 16q0 22 16 34-16 12-16 34h32q0-22-16-34 16-12 16-34z" fill="#dff3ff" fill-opacity=".7" ${K1}/><path d="M40 30q10 10 20 0zM38 82q12-14 24 0z" fill="#e9c98a"/>`;
   const schachtel = `<rect x="12" y="50" width="76" height="34" rx="3" fill="#2b5fd9" ${K}/><rect x="16" y="36" width="70" height="20" rx="3" fill="#e2402f" ${K}/><rect x="20" y="22" width="62" height="18" rx="3" fill="#3fae4a" ${K}/>${[[30, 70, "#ffd23a"], [52, 46, "#ffffff"], [40, 30, "#ffd23a"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="4" fill="${c}" ${K1}/>`).join("")}`;
   const kegelGruppe = `${[["#e2402f", 4, 30], ["#ffd23a", 34, 24], ["#3fae4a", 30, 46], ["#2b5fd9", 0, 50]].map(([c, x, y]) => `<g transform="translate(${x} ${y}) scale(.5)">${F.poeppel(c)}</g>`).join("")}<g transform="translate(56 40) scale(.4)">${F.wuerfel(3)}</g>`;
-  const BRETT = [() => tH(F.brett()), () => tH(F.wuerfel(6)), () => tH(F.wuerfel(3, "#e2402f", "#ffffff")), () => tH(kegelGruppe), () => tH(F.poeppel("#e2402f")), () => tH(schachtel), () => tH(sanduhr), () => tH(F.wuerfel(1, "#2b5fd9", "#ffffff"))];
-  const KARTEN = [() => tK(F.fächer()), () => tK(F.stapel()), () => tK(F.karte("#e2402f", 7)), () => tK(F.karte("#2b5fd9", 4, -8)), () => tK(F.karte("#3fae4a", 9, 6)), () => tK(F.karte("#ffd23a", 5, -4)), () => tK(F.joker(-6)), () => tK(F.karte("#e2402f", "+2", 4))];
+  const BRETT = [() => tH(F.brett()), () => tH(F.wuerfel(6)), () => tH(F.wuerfel(3, "#e2402f", "#ffffff")), () => tH(F.wuerfel(1, "#2b5fd9", "#ffffff")),
+    // Klassiker und Kartenspiel verschmolzen: dazu die Spielkarten
+    ...[F.fächer(), F.stapel(), F.karte("#e2402f", 7), F.karte("#2b5fd9", 4, -8), F.karte("#3fae4a", 9, 6), F.karte("#ffd23a", 5, -4), F.joker(-6), F.karte("#e2402f", "+2", 4)].map(k => () => tH(k))];
   const SPUK = [() => tN(F.gespenst({ mund: "huhu" })), () => tN(F.gespenst({ blick: -3 })), () => tN(F.gespenst({ blick: 3, extra: `<path d="M74 66q8-10 4-22" stroke="#c9a032" stroke-width="3" fill="none"/><rect x="72" y="66" width="10" height="12" rx="2" fill="#ffd86a" ${K1}/>` })),
     () => tN(F.spukschloss()), () => tN(F.kerzen()), () => tN(F.bild()), () => tN(F.fledermaus()), () => tN(F.schlüssel())];
   const ZIRKUS = [() => tM(F.klein(F.clown())), () => tM(F.klein(F.dompteur())), () => tM(F.klein(F.jongleur())), () => tM(F.seil()), () => tM(F.turm()), () => tM(F.einrad()), () => tM(F.zelt()), () => tM(F.podest())];
@@ -143,11 +144,15 @@ const HELI = (() => {
     () => tW(KF.ameise()), () => tW(KF.ameisenreihe()), () => tW(KF.ameise(50, 56, .8))];
   LASSE.i5_ballkleid = IDA5.ida("#8b5cf6", "#8b5cf6", "#ffffff", `<path d="M30 66h40l12 16H18z" fill="#b9a0f4" stroke="${INK}" stroke-width="1.8"/>${[[36, 72], [50, 76], [64, 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#e0242a"/><circle cx="${x}" cy="${y}" r="1" fill="#2a1e18"/>`).join("")}`,
     `<g transform="translate(22 22) scale(.56)"><path d="M14 48q4-14 18-12 10 2 18 8 8-6 18-8 14-2 18 12-2 16-16 16-10 0-20-8-10 8-20 8-14 0-16-16z" fill="#8b5cf6" stroke="${INK}" stroke-width="2.4"/><ellipse cx="34" cy="50" rx="8" ry="5" fill="#ffffff" opacity=".35"/><ellipse cx="66" cy="50" rx="8" ry="5" fill="#ffffff" opacity=".35"/><path d="M80 36q10-24 4-30-8 10-6 30" fill="#ff8fc8" stroke="${INK}" stroke-width="1.6"/></g>`);
+  // Level 4: „Schnappt den Geist“ (angelehnt an „Schnappt Hubi!“) – altes Bauernhaus, Geister werden geschoben
+  const HB = HUBI, tG5 = tile("#e6ecf4", "#a8b8cc");
+  const SPUKHAUS = [HB.tuer(), HB.tuer(), HB.fenster(), HB.mauseloch(), HB.uhr(), HB.balken(), HB.maus("#ffd23a"), HB.maus("#e2402f"), HB.hase("#3aa84a"), HB.hase("#2b6ae0"), HB.eule(), HB.kroete(), HB.chip("kaese"), HB.chip("karotte")].map(x => () => tG5(x));
+  LASSE.i5_geisterjaegerin = IDA5.ida("#2d3a6a", "#9a9ea6", "#ffffff", `<path d="M50 50v26" stroke="#1d2a5a" stroke-width="1.6"/><g transform="translate(60 56) rotate(-30)"><rect x="0" y="0" width="7" height="14" rx="2" fill="#ffd23a" stroke="${INK}" stroke-width="1.2"/><path d="M0 0l-4-8h15l-4 8z" fill="#fff6a0" opacity=".85"/></g>`);
   const SPIELE = [
     szene("Tempo, kleine Schnecke", "i5_gaertnerin", { "--bg": "#eaf6dc", "--bg-2": "#fafdf4", "--floor-a": "#8a6040", "--floor-b": "#82583a" }, boden("#8a6040", "#82583a", (x, y) => pick(x, y, 2, 4) === 0 ? `<path d="M30 70l3-10M36 72l1-12M64 40l3-9" stroke="#6fb84a" stroke-width="2.4" stroke-linecap="round"/>` : `<circle cx="${20 + pick(x, y, 3, 60)}" cy="${20 + pick(x, y, 4, 60)}" r="2" fill="#6a4428"/>`), BEET, tB),
-    szene("Spieleabend", "i5_spiel", { "--bg": "#fbf1dc", "--bg-2": "#fffbf2", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" }, boden("#e3c79c", "#dcbf92"), BRETT, tH),
+    szene("Klassiker", "i5_spiel", { "--bg": "#fbf1dc", "--bg-2": "#fffbf2", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" }, boden("#e3c79c", "#dcbf92"), BRETT, tH),
     szene("Maskenball der Käfer", "i5_ballkleid", { "--bg": "#eef7e2", "--bg-2": "#fbfdf6", "--floor-a": "#a8db86", "--floor-b": "#9fd47c" }, boden("#a8db86", "#9fd47c", (x, y) => pick(x, y, 2, 5) === 0 ? `<path d="M30 70l3-10M36 72l1-12" stroke="#6fb84a" stroke-width="2.4" stroke-linecap="round"/>` : ""), BALL, tW, () => birdHTML()),
-    szene("Kartenrunde", "i5_spiel", { "--bg": "#e2f0e8", "--bg-2": "#f6fbf8", "--floor-a": "#3f8a5a", "--floor-b": "#3a8254" }, boden("#3f8a5a", "#3a8254", (x, y) => pick(x, y, 2, 4) === 0 ? `<path d="M20 20l60 60M80 20L20 80" stroke="#ffffff" stroke-width="1" opacity=".08"/>` : ""), KARTEN, tK),
+    szene("Schnappt den Geist", "i5_geisterjaegerin", { "--bg": "#dde8f4", "--bg-2": "#f4f8fc", "--floor-a": "#b08a62", "--floor-b": "#a8825a" }, boden("#b08a62", "#a8825a", (x, y) => `<path d="M0 25h100M0 50h100M0 75h100" stroke="#8a6440" stroke-width="2"/><path d="M${30 + pick(x, y, 3, 40)} 0v25M${pick(x, y, 4, 60) + 10} 50v25" stroke="#8a6440" stroke-width="1.6"/>`), SPUKHAUS, tG5),
     szene("Wer war es?", "i5_spuk", { "--bg": "#2a2a52", "--bg-2": "#4a3a6a", "--floor-a": "#5a4a6a", "--floor-b": "#54446a", "--on-bg": "#e6dcff", "--on-bg-strong": "#ffffff" }, boden("#5a4a6a", "#54446a", (x, y) => pick(x, y, 2, 6) === 0 ? `<rect x="10" y="10" width="80" height="80" fill="none" stroke="#7a6a8a" stroke-width="2"/>` : ""), SPUK, tN),
     szene("Meeple-Zirkus", "i5_zirkus", { "--bg": "#fde4e4", "--bg-2": "#fff7f7", "--floor-a": "#e9c98a", "--floor-b": "#e2c080" }, boden("#e9c98a", "#e2c080", (x, y) => pick(x, y, 2, 5) === 0 ? `<circle cx="${20 + pick(x, y, 3, 60)}" cy="${20 + pick(x, y, 4, 60)}" r="2" fill="#c9a060"/>` : ""), ZIRKUS, tM, () => birdHTML())
   ];
@@ -155,19 +160,20 @@ const HELI = (() => {
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", PL.map((c, i) => symbol(`i5poeppel-${i}`, F.poeppel(c)) + symbol(`i5karte-${i}`, `<ellipse cx="50" cy="90" rx="26" ry="4" fill="#00000024"/><rect x="24" y="12" width="52" height="76" rx="7" fill="#ffffff" ${K1}/><rect x="28" y="16" width="44" height="68" rx="5" fill="${c}"/><ellipse cx="50" cy="50" rx="15" ry="25" fill="#ffffff" transform="rotate(30 50 50)"/><path d="M50 38l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="${c}"/>`) + symbol(`i5meeple-${i}`, F.meeple(c))).join(""));
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", [...SF, "#8b5cf6", "#4fd1c5"].map((c, i) => symbol(`i5schnecke-${i}`, S5.schnecke(c))).join(""));
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", KF.PUNKTE.map((c, i) => symbol(`i5kaefer-${i}`, KF.kaefer(i))).join(""));
-  const boxOf = (l) => ["i5poeppel", "i5schnecke", "i5kaefer", "i5karte", "i5truhe", "i5meeple"][l];
+  document.querySelector("svg defs").insertAdjacentHTML("beforeend", PL.map((c, i) => symbol(`i5geist-${i}`, HB.geist(c))).join(""));
+  const boxOf = (l) => ["i5poeppel", "i5schnecke", "i5kaefer", "i5geist", "i5truhe", "i5meeple"][l];
   THEMES.i5w5 = { title: "Brettspiele", worldName: "Brettspiele", emblem: "i5meeple-0", box: "i5poeppel-0", rolls: false, squish: true, boxWord: "Spielsachen", pushWord: "Züge",
-    hint: (l) => ["Zieh jeden Pöppel auf ein Spielfeld.", "Tempo, kleine Schnecke! Bring jede Schnecke zu einem Salatkopf.", "Maskenball! Bring jeden Käfer an seinen Platz am gedeckten Blatt.", "Leg jede Karte auf einen Ablagestapel.", "Schieb jede Truhe in den Zauberkreis. Wer war es?", "Bring jeden Meeple in die Manege."][l] + " Alles lässt sich nur schieben, nicht ziehen.",
-    winTitle: (l) => ["Gewonnen!", "Mampf, Salat!", "Auf zum Ball!", "Letzte Karte!", "Huhu, geschafft!", "Manege frei!"][l], winText: (m, p, l) => `${SPIELE[SPIELE_L[l]].name} geschafft! ${m} Schritte, ${p} Züge.`, confetti: PL.slice(0, 4),
+    hint: (l) => ["Zieh jeden Pöppel auf ein Spielfeld.", "Tempo, kleine Schnecke! Bring jede Schnecke zu einem Salatkopf.", "Maskenball! Bring jeden Käfer an seinen Platz am gedeckten Blatt.", "Schnappt den Geist! Schieb jeden Geist auf einen Spielchip.", "Schieb jede Truhe in den Zauberkreis. Wer war es?", "Bring jeden Meeple in die Manege."][l] + " Alles lässt sich nur schieben, nicht ziehen.",
+    winTitle: (l) => ["Gewonnen!", "Mampf, Salat!", "Auf zum Ball!", "Geschnappt!", "Huhu, geschafft!", "Manege frei!"][l], winText: (m, p, l) => `${SPIELE[SPIELE_L[l]].name} geschafft! ${m} Schritte, ${p} Züge.`, confetti: PL.slice(0, 4),
     prize: { symbol: "i5meeple-3", title: "Goldener Meeple!", text: (m) => `Welt „Brettspiele“ geschafft! Finale in ${m} Schritten.` },
     pal: { ...IDA5.PAL5, "--bg": "#fbf1dc", "--bg-2": "#fffbf2", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" },
     target: (l) => (l === 2 ? ziel("#3aa84a", `<path d="M22 54q28-22 56 0-28 22-56 0z" fill="#9ad860" opacity=".8"/><path d="M22 54h56" stroke="#5aa83a" stroke-width="1.4"/><ellipse cx="50" cy="52" rx="8" ry="4.4" fill="#ffffff" opacity=".9"/>`)
       : l === 1 ? ziel("#3aa84a", `<g transform="translate(50 54) scale(.62)">${["-14,4,13", "14,4,13", "0,-2,16"].map(t => { const [dx, dy, r] = t.split(",").map(Number); return `<circle cx="${dx}" cy="${dy}" r="${r}" fill="#9ad860" opacity=".75"/>`; }).join("")}</g>`)
       : l === 4 ? ziel("#c9a0ff", `<circle cx="50" cy="52" r="24" fill="none" stroke="#c9a0ff" stroke-width="2"/><path d="M50 30l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#c9a0ff" opacity=".5"/>`)
       : l === 5 ? ziel("#e2402f", `<path d="M50 30l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#ffd23a" opacity=".6"/>`)
-      : l >= 2 ? ziel("#ffffff", `<rect x="32" y="26" width="36" height="52" rx="5" fill="#ffffff" opacity=".55" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"/>`)
+      : l === 3 ? ziel("#3a9ad4", `<circle cx="50" cy="52" r="20" fill="#5ab4e4" opacity=".7"/><path d="M40 60l18-14 3 3-17 14z" fill="#f08a1a" opacity=".8"/>`)
       : ziel("#3a2a1e", `<circle cx="50" cy="52" r="16" fill="#ffffff" opacity=".6"/>`))(),
-    scenes: SPIELE, levelScenes: SPIELE_L.map(i => SPIELE[i]), levelName: (l) => SPIELE[SPIELE_L[l]].name, levelNames: ["Klassiker", "Schnecken", "Käfer", "Karten", "Wer war es?", "Zirkus"],
+    scenes: SPIELE, levelScenes: SPIELE_L.map(i => SPIELE[i]), levelName: (l) => SPIELE[SPIELE_L[l]].name, levelNames: ["Klassiker", "Schnecken", "Käfer", "Geist", "Wer war es?", "Zirkus"],
     levelBox: (l) => `${boxOf(l)}-0`, boxCycle: (l) => PL.map((_, i) => `${boxOf(l)}-${i}`) };
 
   // ===================== Welt 6: Prinzessin =====================
