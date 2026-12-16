@@ -23,6 +23,14 @@
   }
   LASSE.avatar = LASSE.fussball = LASSE.neutral = LASSE.ida;
 
+  // ---------- Weltkarte: Welten-Symbole in Rosenholz (Altrosa) statt Rot; Farbverläufe bekommen eigene Kennungen ----------
+  { const ROSENHOLZ = "#b86b7e";
+    WORLDS.forEach((W, i) => { if (W.custom || W.theme === "pokemon" || W.theme === "familie") return; const T = THEMES[W.theme];
+      const id = T.mapIcon || (T.box === "kiste" ? "welt" : T.box), sym = document.getElementById(id); if (!sym) return;
+      let h = sym.outerHTML.replace(/^<symbol id="[^"]+"/, `<symbol id="i5weltsym-${i}"`).replace(/#e2402f|#e3000b|#e3350d|#ef4b4b|#e0242a|#d8262e/gi, ROSENHOLZ).replace(/#9a0b0c|#a81218|#b8181f/gi, "#8e4a5a");
+      h = h.replace(/id="(fg\d+|hg\d+|hk\d+)"/g, `id="$1-k${i}"`).replace(/url\(#(fg\d+|hg\d+|hk\d+)\)/g, `url(#$1-k${i})`);
+      document.querySelector("svg defs").insertAdjacentHTML("beforeend", h); T.mapIcon = `i5weltsym-${i}`; }); }
+
   // ---------- Startbild: Ida ----------
   const baseRP = renderPlayers;
   renderPlayers = function () { baseRP(); const h = document.getElementById("hero"); if (h) { h.classList.remove("family"); h.innerHTML = LASSE.ida; } };
