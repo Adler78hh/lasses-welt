@@ -53,9 +53,14 @@
   // Pinke Gießkanne als Zeichen oben im Spiel
   { const g = document.getElementById("giesskanne");
     if (g) document.querySelector("svg defs").insertAdjacentHTML("beforeend", g.outerHTML.replace('id="giesskanne"', 'id="i5giesskanne"').replace(/#5fbf4a/g, "#e0569a")); }
+  // Pinke Blumentöpfe mit weißem Herz statt Terrakotta
+  { const t = document.getElementById("setzling");
+    if (t) document.querySelector("svg defs").insertAdjacentHTML("beforeend", t.outerHTML.replace('id="setzling"', 'id="i5setzling"')
+      .replace("#d9773f", "#e0569a").replace("#e88a52", "#f28dbb")
+      .replace("</symbol>", '<path d="M50 80c-6-4.6-6-9.4-2.4-9.4 1.2 0 2.4 1.2 2.4 1.2s1.2-1.2 2.4-1.2c3.6 0 3.6 4.8-2.4 9.4z" fill="#ffffff" stroke="#4a3728" stroke-width="1.2"/></symbol>')); }
   const G = THEMES.garten;
   Object.assign(G, {
-    worldName: "Idas Garten", emblem: "i5giesskanne",
+    worldName: "Idas Garten", emblem: "i5giesskanne", box: "i5setzling",
     boxColors: [["#ff8fb1", "#ffffff"], ["#e0569a", "#ffe3f1"], ["#d8c2f2", "#ffffff"], ["#ffffff", "#ff8fb1"], ["#f7c6d9", "#e0569a"], ["#c86b9a", "#ffe3f1"]],
     levelName: () => "Idas Garten",
     levelVars: () => ({ "--g1": "#e0569a", "--g2": "#8e2a5f", "--g3": "#f7c6d9" }),

@@ -133,7 +133,7 @@ Welten 7–9 direkt aus Lasses Welt (Themen `lego`, `pokemon`, `familie` werden 
 Überraschung: Idas Garten (`t5-garten.js`, wie Lasses Garten, öffnet nach allen 60 Leveln): Lasses großes Level Nr. 155,
    Rand aus Wandbildern aller Ida-Welten (gesammelt über `FEIER_DECOR`, jede Figur höchstens einmal, keine Schrift, möglichst
    kein Bild doppelt), innen Rosenhecke, Hortensien, Kirschblütenbaum, Blumenbeet; Ida als Gärtnerin (rosa Latzhose, Strohhut),
-   pinke Gießkanne; Arne und Matze je einmal. Theme-Schlüssel bleibt `garten` (in Idas Build überschrieben, Lasses Welt unberührt).
+   pinke Gießkanne, pinke Blumentöpfe mit weißem Herz (`i5setzling`); Arne und Matze je einmal. Theme-Schlüssel bleibt `garten` (in Idas Build überschrieben, Lasses Welt unberührt).
 
 ## Offene Punkte
 
