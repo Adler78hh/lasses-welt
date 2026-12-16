@@ -146,6 +146,9 @@ Fuchsia #c2387a, Petrol #1f6b78, Moos #6f7f2e, Kürbis #d4711f, Brombeere #6e2a5
 Ebenso Tempo-Schnecken und ihre Würfel (`SCHNECKE.FARBEN`), Duplo-Steine (`boxColors` in t5-lasse.js) und die Klötze I, D, A (build5.py).
 Ausnahmen mit Absicht: Käfer (rot wie im Spiel), Gespenster (weiß), Taschenmonster-Bälle (Lasses), Hamster (Pastell), Garten (Pink), Weihnachten (Silber/Altrosa).
 
-### Lösungsbuch (alle Spiele: Spieler „bock3112“ anlegen, dann auf der Weltkarte 3 Sekunden gedrückt halten)
-Lasses Welt: auf Mama Anna (bei Welt 2). Lasses große Welt, Christians Welt, Christians große Welt: unsichtbare Stelle
-auf dem grünen Häuserquadrat unter Welt 1. Idas Welt: auf Arne (Arne und Matze stehen bei Welt 2, wo bei Lasse Anna steht).
+### Lösungsbuch (alle fünf Spiele, für jeden Spieler, Cheat-Profil nicht nötig)
+Auf der Weltkarte 3 Sekunden gedrückt halten, dann erscheint ein Ziffernblock; Code **3112** schaltet das Lösungsbuch
+15 Minuten frei (auf diesem Gerät, je Spiel; Schlüssel `lb-frei-bis:<Pfad>` im localStorage). In der Zeit öffnet
+Gedrückthalten das Buch direkt; nach Ablauf schließt es sich. Auslöser: Lasses Welt Mama Anna (bei Welt 2);
+Lasses große Welt, Christians Welt, Christians große Welt unsichtbare Stelle auf dem grünen Häuserquadrat unter Welt 1;
+Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet weiterhin alle Welten frei.
