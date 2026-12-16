@@ -145,3 +145,7 @@ Kräftig, aber gebrochen, keine reinen Grundfarben. Palette `PL` in t5.js, t5-w1
 Fuchsia #c2387a, Petrol #1f6b78, Moos #6f7f2e, Kürbis #d4711f, Brombeere #6e2a5a, Burgund #8e1f30, Senf #c9a227, Taubenblau #4f6d8f.
 Ebenso Tempo-Schnecken und ihre Würfel (`SCHNECKE.FARBEN`), Duplo-Steine (`boxColors` in t5-lasse.js) und die Klötze I, D, A (build5.py).
 Ausnahmen mit Absicht: Käfer (rot wie im Spiel), Gespenster (weiß), Taschenmonster-Bälle (Lasses), Hamster (Pastell), Garten (Pink), Weihnachten (Silber/Altrosa).
+
+### Lösungsbuch (alle Spiele: Spieler „bock3112“ anlegen, dann auf der Weltkarte 3 Sekunden gedrückt halten)
+Lasses Welt: auf Mama Anna (bei Welt 2). Lasses große Welt, Christians Welt, Christians große Welt: unsichtbare Stelle
+auf dem grünen Häuserquadrat unter Welt 1. Idas Welt: auf Arne (Arne und Matze stehen bei Welt 2, wo bei Lasse Anna steht).

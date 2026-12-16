@@ -63,6 +63,10 @@ for x, y in [("#078bc9", "#1f6b78"), ("#05608c", "#134650"), ("#c870a0", "#c2387
     k = k.replace(x, y)
 s = s[:a] + k + s[b:]
 
+# Lösungsbuch: Auslöser ist Arne auf der Weltkarte (statt Mama Anna)
+rep('.mapfig[data-who="ANNA"] { pointer-events: auto;', '.mapfig[data-who="ARNE"] { pointer-events: auto;')
+rep('''const t = e.target.closest('[data-who="ANNA"], .lb-spot');''', '''const t = e.target.closest('[data-who="ARNE"], .lb-spot');''')
+
 # ---- Level: 10 Welten mit je 6 Leveln, kein Einstiegslevel von Lasse, kein Bonus-Garten ----
 i = s.index("const WORLD_LEVELS = "); j = s.index("\n", i)
 s = s[:i] + "const WORLD_LEVELS = " + json.dumps([[{"n": l["n"], "m": l["m"]} for l in LV[w * 6:w * 6 + 6]] for w in range(10)], ensure_ascii=False) + ";" + s[j:]

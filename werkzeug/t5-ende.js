@@ -40,13 +40,14 @@
   const baseRP = renderPlayers;
   renderPlayers = function () { baseRP(); const h = document.getElementById("hero"); if (h) { h.classList.remove("family"); h.innerHTML = LASSE.ida; } };
 
-  // ---------- Weltkarte: Arne und Matze, die beiden Onkel, stehen bei Welt 1 ----------
+  // ---------- Weltkarte: Arne und Matze, die beiden Onkel, stehen bei Welt 2 (wo bei Lasse Mama Anna steht) ----------
+  // Arne ist der Auslöser fürs Lösungsbuch: im Cheat-Profil 3 Sekunden gedrückt halten
   mapDeco = function (shown, open, pts) {
-    let html = "";
-    if (!pts || !pts[0]) return html;
-    [[ARNE_FULL, 20], [MATZE_FULL, 32]].forEach(([svg, dx], k) => {
-      html += `<div class="mapdeco mapfig" style="left:${Math.min(92, pts[0][0] + dx)}%;top:${pts[0][1] - 6}px;width:34px;height:68px;animation-delay:${-k * .8}s">${svg}</div>`; });
-    return html;
+    if (!pts || !pts[1]) return "";
+    const left = pts[1][0] < 50;
+    return [[ARNE_FULL, "ARNE"], [MATZE_FULL, "MATZE"]].map(([svg, id], k) => {
+      const x = pts[1][0] + (left ? 1 : -1) * (22 + k * 11), y = pts[1][1] + 22;
+      return `<div class="mapdeco mapfig" data-who="${id}" style="left:${x}%;top:${y}px;width:46px;height:92px;animation-delay:${-(1 + k) * .7}s">${mapIds(svg.replace("<svg ", '<svg overflow="visible" '), "map1" + k)}</div>`; }).join("");
   };
   if (screen === "players") renderPlayers();
 }
