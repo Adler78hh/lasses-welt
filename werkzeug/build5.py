@@ -56,22 +56,24 @@ s = s[:a] + s[a:b].replace("#c7d6ee", "#d9bccb").replace("#eef4ff", "#f8e8ef") +
 i = s.index("const WORLD_LEVELS = "); j = s.index("\n", i)
 s = s[:i] + "const WORLD_LEVELS = " + json.dumps([[{"n": l["n"], "m": l["m"]} for l in LV[w * 6:w * 6 + 6]] for w in range(10)], ensure_ascii=False) + ";" + s[j:]
 rep('WORLD_LEVELS[0][0] = { n: "Lasse 1",', '// (kein eigenes Einstiegslevel) WORLD_LEVELS[0][0] = { n: "Lasse 1",')
-rep("WORLD_LEVELS.push([{ n: 155, m: [", "if (false) WORLD_LEVELS.push([{ n: 155, m: [")
+# Überraschung am Ende: Lasses großes Bonus-Level (Nr. 155) wird zu Idas Garten (t5-garten.js)
+GARTEN_OPT = re.search(r'"10-0": (\d+)', s).group(1); GARTEN_SOL = re.search(r'"10-0":"([^"]+)"', s).group(1)
+rep("const feierWalls = (decor, people) => { let ref = null, plan = null;", "const FEIER_DECOR = [];\nconst feierWalls = (decor, people) => { FEIER_DECOR.push(decor); let ref = null, plan = null;")
 i = s.index("const OPTIMAL = "); j = s.index("\n", i)
-s = s[:i] + "const OPTIMAL = " + json.dumps({f"{w}-{k}": LV[w * 6 + k]["opt"] for w in range(10) for k in range(6)}) + ";" + s[j:]
+s = s[:i] + "const OPTIMAL = " + json.dumps({f"{w}-{k}": LV[w * 6 + k]["opt"] for w in range(10) for k in range(6)} | {"10-0": int(GARTEN_OPT)}) + ";" + s[j:]
 
 # ---- Welten von Idas Welt ----
-s, k = re.subn(r'const theme = \[[^\]]*\]\[i\] \|\| "neutral";', 'const theme = ["i5w1", "i5w2", "i5w3", "i5w4", "i5w5", "i5w6", "lego", "pokemon", "familie", "i5w10"][i] || "neutral";', s); assert k == 1
-rep("bonus: i === 10, name: (THEMES[theme] && THEMES[theme].worldName) || [", 'bonus: false, name: ["Warnowblick", "Bützow", "Dinosaurier", "Helden", "Brettspiele", "Prinzessin", "Duplo", "Taschenmonster", "Idas Kinderzimmer", "Ohana"][i] || [')
+s, k = re.subn(r'const theme = \[[^\]]*\]\[i\] \|\| "neutral";', 'const theme = ["i5w1", "i5w2", "i5w3", "i5w4", "i5w5", "i5w6", "lego", "pokemon", "familie", "i5w10", "garten"][i] || "neutral";', s); assert k == 1
+rep("bonus: i === 10, name: (THEMES[theme] && THEMES[theme].worldName) || [", 'bonus: i === 10, name: ["Warnowblick", "Bützow", "Dinosaurier", "Helden", "Brettspiele", "Prinzessin", "Duplo", "Taschenmonster", "Idas Kinderzimmer", "Ohana", "Idas Garten"][i] || [')
 
 # ---- Ida, schlichte Welten, Welten aus Lasses Welt (vor dem Aufbau der Designs), Abschluss am Ende ----
-A = open(os.path.join(D, "t5.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-weihnacht.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-mini.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-w12.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-w3.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-hunde.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-figuren.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-schnecke.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-kaefer.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-hubi.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-w456.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-ohana.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-hamster.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-lasse.js"), encoding="utf-8").read() + "\n"
+A = "const I5_FEIER_START = FEIER_DECOR.length;\n" + open(os.path.join(D, "t5.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-weihnacht.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-mini.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-w12.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-w3.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-hunde.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-figuren.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-schnecke.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-kaefer.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-hubi.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-w456.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-ohana.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-hamster.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-lasse.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-garten.js"), encoding="utf-8").read() + "\n"
 rep("// ---------- versteckte Welt für eigene Level ----------", A + "// ---------- versteckte Welt für eigene Level ----------")
 k = s.index('<script>if ("serviceWorker" in navigator)'); k = s.rindex("</script>", 0, k)
 s = s[:k] + open(os.path.join(D, "t5-ende.js"), encoding="utf-8").read() + s[k:]
 
 # ---- Lösungsbuch: die Lösungen dieses Spiels, über den Levelnamen den Leveln zugeordnet ----
-SOL = json.dumps({l["n"]: l["sol"] for l in LV}, ensure_ascii=False)
+SOL = json.dumps({**{l["n"]: l["sol"] for l in LV}, 155: GARTEN_SOL}, ensure_ascii=False)
 s, k = re.subn(r"const LOESUNGEN = \{[^\n]*?\};", lambda m: f"const LOESUNGEN_N = {SOL};\nconst LOESUNGEN = new Proxy({{}}, {{ get: (_, k) => {{ const [w, l] = String(k).split(\"-\").map(Number), lv = WORLDS[w] && WORLDS[w].levels[l]; return lv ? LOESUNGEN_N[lv.n] : undefined; }} }});", s)
 assert k == 1, "Lösungsbuch nicht gefunden"
 os.makedirs(os.path.dirname(OUT), exist_ok=True)

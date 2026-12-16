@@ -130,6 +130,10 @@ Welten 7–9 direkt aus Lasses Welt (Themen `lego`, `pokemon`, `familie` werden 
 9. Idas Kinderzimmer (aus Lasses Familien-Welt): Teddy, Puppen und Lasses Zusatzbilder; Papa Sören, Mama Anna, Arne und Matze je einmal als Bild;
    geschoben werden die Buchstaben-Klötze I, D, A; Level 5–6 Hamsterparadies (`t5-hamster.js`: knuffige Hamster in Pastell auf Nester,
    Laufrad, Häuschen, Tunnel, Kletterbrücke, Körner, Wasserflasche, Heu)
+Überraschung: Idas Garten (`t5-garten.js`, wie Lasses Garten, öffnet nach allen 60 Leveln): Lasses großes Level Nr. 155,
+   Rand aus Wandbildern aller Ida-Welten (gesammelt über `FEIER_DECOR`, jede Figur höchstens einmal, keine Schrift, möglichst
+   kein Bild doppelt), innen Rosenhecke, Hortensien, Kirschblütenbaum, Blumenbeet; Ida als Gärtnerin (rosa Latzhose, Strohhut),
+   pinke Gießkanne; Arne und Matze je einmal. Theme-Schlüssel bleibt `garten` (in Idas Build überschrieben, Lasses Welt unberührt).
 
 ## Offene Punkte
 

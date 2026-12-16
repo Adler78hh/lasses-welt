@@ -3017,7 +3017,7 @@ LASSE.zuhause = lasseBase("#ef6c3a", "#3d5bb8", "#ffffff", `<path d="M44 58q6 6 
 // ===== Bonus: Lasses Garten =====
 // Größte Fläche aller Microban-Level (Nr. 155 „The Dungeon“, 217 begehbare Felder).
 // In den Kammern blühen schon zehn Blumen; die letzte Pflanze muss quer durch den Garten.
-if (false) WORLD_LEVELS.push([{ n: 155, m: [
+WORLD_LEVELS.push([{ n: 155, m: [
   "    ######               ####",
   "#####*#  #################  ##",
   "#   ###                      #",
@@ -3638,7 +3638,8 @@ function feierPlan(decor, people) {
   }
   return plan;
 }
-const feierWalls = (decor, people) => { let ref = null, plan = null;
+const FEIER_DECOR = [];
+const feierWalls = (decor, people) => { FEIER_DECOR.push(decor); let ref = null, plan = null;
   return (x, y) => { if (ref !== walls) { ref = walls; plan = feierPlan(decor, people()); } return plan.get(key(x, y)) || decor[pick(x, y, 31, decor.length)](x, y); }; };
 
 // ---------- Die fünf Freunde: Levi, Willem, Lucas, Miko, Ege (Kindergeburtstag, Trainingsplatz) ----------
@@ -5142,7 +5143,7 @@ const FAMILY_HERO = `<svg viewBox="${typeof COMIC_LOGO === "undefined" ? "34 54 
   }
 })();
 // Kleinste mögliche Schrittzahl je Level (per Breitensuche ausgerechnet); fehlende Level sind zu groß für die Suche
-const OPTIMAL = {"0-0": 1, "0-1": 16, "0-2": 17, "0-3": 17, "0-4": 20, "0-5": 21, "1-0": 23, "1-1": 23, "1-2": 23, "1-3": 25, "1-4": 25, "1-5": 26, "2-0": 26, "2-1": 27, "2-2": 28, "2-3": 28, "2-4": 29, "2-5": 29, "3-0": 30, "3-1": 30, "3-2": 30, "3-3": 32, "3-4": 32, "3-5": 32, "4-0": 33, "4-1": 33, "4-2": 33, "4-3": 33, "4-4": 34, "4-5": 34, "5-0": 34, "5-1": 35, "5-2": 35, "5-3": 35, "5-4": 35, "5-5": 37, "6-0": 37, "6-1": 37, "6-2": 37, "6-3": 38, "6-4": 38, "6-5": 38, "7-0": 39, "7-1": 39, "7-2": 40, "7-3": 40, "7-4": 40, "7-5": 40, "8-0": 40, "8-1": 41, "8-2": 41, "8-3": 41, "8-4": 41, "8-5": 41, "9-0": 42, "9-1": 42, "9-2": 42, "9-3": 44, "9-4": 44, "9-5": 45};
+const OPTIMAL = {"0-0": 1, "0-1": 16, "0-2": 17, "0-3": 17, "0-4": 20, "0-5": 21, "1-0": 23, "1-1": 23, "1-2": 23, "1-3": 25, "1-4": 25, "1-5": 26, "2-0": 26, "2-1": 27, "2-2": 28, "2-3": 28, "2-4": 29, "2-5": 29, "3-0": 30, "3-1": 30, "3-2": 30, "3-3": 32, "3-4": 32, "3-5": 32, "4-0": 33, "4-1": 33, "4-2": 33, "4-3": 33, "4-4": 34, "4-5": 34, "5-0": 34, "5-1": 35, "5-2": 35, "5-3": 35, "5-4": 35, "5-5": 37, "6-0": 37, "6-1": 37, "6-2": 37, "6-3": 38, "6-4": 38, "6-5": 38, "7-0": 39, "7-1": 39, "7-2": 40, "7-3": 40, "7-4": 40, "7-5": 40, "8-0": 40, "8-1": 41, "8-2": 41, "8-3": 41, "8-4": 41, "8-5": 41, "9-0": 42, "9-1": 42, "9-2": 42, "9-3": 44, "9-4": 44, "9-5": 45, "10-0": 282};
 // ---------- Geräusche (mit Web Audio erzeugt, ohne Tondateien) ----------
 const SND = (() => {
   let ctx = null, muted = false;
@@ -5594,8 +5595,8 @@ THEMES.neutral = {
 // ---------- Welten ----------
 // Alle zehn Welten haben ihr Thema; die neutrale Welt bleibt als Rückfall.
 const WORLDS = WORLD_LEVELS.map((levels, i) => {
-  const theme = ["i5w1", "i5w2", "i5w3", "i5w4", "i5w5", "i5w6", "lego", "pokemon", "familie", "i5w10"][i] || "neutral";
-  return { theme, bonus: false, name: ["Warnowblick", "Bützow", "Dinosaurier", "Helden", "Brettspiele", "Prinzessin", "Duplo", "Taschenmonster", "Idas Kinderzimmer", "Ohana"][i] || ["Fußball", "Reiten", "Taschenmonster", "Lego", "Edelsteine", "Schlagzeug", "Tennis", "Essen", "Taschenmonster 2", "Familie", "Lasses Garten"][i] || `Welt ${i + 1}`, levels };
+  const theme = ["i5w1", "i5w2", "i5w3", "i5w4", "i5w5", "i5w6", "lego", "pokemon", "familie", "i5w10", "garten"][i] || "neutral";
+  return { theme, bonus: i === 10, name: ["Warnowblick", "Bützow", "Dinosaurier", "Helden", "Brettspiele", "Prinzessin", "Duplo", "Taschenmonster", "Idas Kinderzimmer", "Ohana", "Idas Garten"][i] || ["Fußball", "Reiten", "Taschenmonster", "Lego", "Edelsteine", "Schlagzeug", "Tennis", "Essen", "Taschenmonster 2", "Familie", "Lasses Garten"][i] || `Welt ${i + 1}`, levels };
 });
 const PER_WORLD = 9;
 // Anzahl Level je Welt: 9, der Bonus-Garten hat eins
@@ -6376,6 +6377,7 @@ document.querySelector("svg defs").insertAdjacentHTML("beforeend", `
     <path d="M14 86h72" stroke="#4a3728" stroke-width="4" stroke-linecap="round"/>
   </symbol>`);
 
+const I5_FEIER_START = FEIER_DECOR.length;
 // ===================== Idas Welt (Grundlage: Lasses Welt, Teil 1) =====================
 // Teil A: wird vor dem Aufbau der Designs eingefügt. Ida im Zeichenstil von Lasse, zehn Welten:
 // 1–6 und 10 schlicht (Grundwand, ruhiger Boden, Bildkacheln), 7 Duplo, 8 Taschenmonster, 9 Idas Kinderzimmer (aus Lasses Welt).
@@ -7662,6 +7664,86 @@ const HAMSTER = (() => {
     prize: { ...FA.prize, title: "Aufgeräumt!", text: (m) => `Du hast Idas Kinderzimmer geschafft! Finale in ${m} Schritten.` } });
 }
 
+// ===================== Idas Welt: Überraschung am Ende – Idas Garten =====================
+// Wie Lasses Garten: ein großes Level nach allen zehn Welten. Am Rand stehen Wandbilder aus allen Welten
+// von Idas Welt, innen blüht ein rosa Garten (Rosenhecke, Hortensien, Kirschblütenbaum).
+// Ida ist Gärtnerin, geschoben werden Blumentöpfe in Pink, Altrosa, Flieder und Weiß.
+{
+  // Wandbilder aller Ida-Welten: jede Liste, die eine Ida-Welt an feierWalls gegeben hat, ist eine Gruppe
+  const GRUPPEN = FEIER_DECOR.slice(I5_FEIER_START).filter(g => g && g.length);
+  // Taschenmonster und Kinderzimmer kommen aus Lasses Welt
+  GRUPPEN.push([() => pokeTile(voltPad, BLITZI), () => pokeTile(waterPad, PANZERLI), () => pokeTile(bushPad, KNOLLO), () => pokeTile(lavaPad, FLAMMI), () => pokeTile(psyPad, ROSALI)]);
+  GRUPPEN.push([() => teddy, doll]);
+
+  // Innen: Grünes in Idas Farben
+  const ROSA = ["#ff8fb1", "#e0569a", "#f7c6d9", "#ffffff", "#c86b9a"];
+  const rosen = (x, y) => [[24, 30], [56, 22], [76, 46], [36, 58], [64, 72], [22, 76]].map(([cx, cy], k) => {
+    const c = ROSA[(pick(x, y, 20 + k, ROSA.length))];
+    return `<circle cx="${cx}" cy="${cy}" r="6" fill="${c}" stroke="#4a3728" stroke-width="1.4"/><path d="M${cx - 3} ${cy}q3-4 6 0q-3 3-6 0" fill="none" stroke="#4a3728" stroke-width="1" opacity=".55"/>`; }).join("");
+  const rosenhecke = (x, y) => hedge.replace("</svg>", `${rosen(x, y)}</svg>`);
+  const hortensie = (x, y) => { const c = [["#f7b6d2", "#e58fb8"], ["#d8c2f2", "#b99ae0"], ["#ffd0e2", "#f2a6c6"]][pick(x, y, 30, 3)];
+    const dolde = (cx, cy) => `<g>${[[-7, -4], [0, -8], [7, -4], [-5, 4], [5, 4], [0, 0]].map(([dx, dy], k) => `<circle cx="${cx + dx}" cy="${cy + dy}" r="5.4" fill="${k % 2 ? c[0] : c[1]}" stroke="#4a3728" stroke-width="1.1"/>`).join("")}</g>`;
+    return svgT(`${bushPad}${dolde(30, 36)}${dolde(68, 30)}${dolde(50, 66)}`); };
+  const kirschbaum = (x, y) => yardPad(`<rect x="44" y="56" width="12" height="34" rx="4" fill="#8a5a2b" ${SC_OL}/><circle cx="50" cy="38" r="28" fill="#f7c6d9" ${SC_OL}/>
+    ${[[34, 30], [52, 20], [66, 36], [44, 46], [60, 52], [30, 46]].map(([cx, cy]) => flower(cx, cy, pick(x, y, cx, 2) ? "#ffffff" : "#ff8fb1", 3.4)).join("")}<circle cx="40" cy="26" r="8" fill="#ffffff" opacity=".3"/>`);
+  const beet = () => svgT(`${bushPad}${flower(30, 34, "#ff8fb1", 6)}${flower(68, 30, "#ffffff", 6)}${flower(50, 66, "#e0569a", 6)}${flower(24, 70, "#d8c2f2", 4)}${flower(78, 70, "#ffd0e2", 4)}`);
+  const GRUEN = [rosenhecke, hortensie, kirschbaum, rosenhecke, beet, () => meadowBush];
+  const innen = (x, y) => GRUEN[pick(x, y, 12, GRUEN.length)](x, y);
+
+  // Rand und Innen. Jede Figur (Hund, Alien, Dino …) höchstens einmal, keine Schrift,
+  // Arne und Matze genau einmal am Rand
+  const tafel = IDA5.padTile("#ffe3f1", "#f2b6d3");
+  let ref = null, plan = null;
+  const planen = () => {
+    plan = new Map(); const used = new Set(), gesehen = new Set();
+    const rand = [...walls].map(k => k.split(",").map(Number)).filter(([x, y]) => isBorderWall(x, y)).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+    const onkel = IDA5.onkel(tafel), n = rand.length;
+    [Math.floor(n * .2), Math.floor(n * .65)].forEach((i, k) => plan.set(key(...rand[i]), onkel[k]));
+    rand.forEach(([x, y]) => { const k = key(x, y); if (plan.has(k)) return;
+      for (let s = 0; s < 40; s++) {
+        const g = GRUPPEN[pick(x, y, 11 + s * 7, GRUPPEN.length)], h = g[pick(x, y, 13 + s * 7, g.length)](x, y);
+        if (/data-onkel|<text\b/.test(h)) continue;
+        const ids = [...h.matchAll(/data-person="([^"]+)"/g)].map(m => m[1]);
+        if (ids.some(i => used.has(i)) || (s < 36 && gesehen.has(h))) continue;
+        ids.forEach(i => used.add(i)); gesehen.add(h); plan.set(k, h); return; }
+      plan.set(k, innen(x, y)); });
+  };
+  const wand = (x, y) => { if (ref !== walls) { ref = walls; planen(); } return plan.get(key(x, y)) || innen(x, y); };
+
+  // Ida als Gärtnerin: weißes Shirt, rosa Latzhose, pinke Gummistiefel, Strohhut mit pinkem Band, pinke Gießkanne
+  LASSE.i5_gaertnerin = IDA5.ida("#ffffff", "#f28dbb", "#e0569a",
+    `<path d="M36 60h28v16H36z" fill="#f28dbb" stroke="${INK}" stroke-width="2"/><path d="M38 50v10M62 50v10" stroke="#f28dbb" stroke-width="4"/><path d="M50 70c-5-4-5-8-2-8 1 0 2 1 2 1s1-1 2-1c3 0 3 4-2 8z" fill="#ffffff" stroke="${INK}" stroke-width="1"/>
+     <g class="pick"><path d="M70 70h16l-2 16H72z" fill="#e0569a" stroke="${INK}" stroke-width="2"/><path d="M86 72l10-10" stroke="#e0569a" stroke-width="4" stroke-linecap="round"/><path d="M72 70q6-10 12 0" fill="none" stroke="${INK}" stroke-width="2"/></g>`,
+    `<ellipse cx="50" cy="14" rx="30" ry="7" fill="#f2d27a" stroke="${INK}" stroke-width="2.2"/><path d="M34 14q0-14 16-14t16 14z" fill="#f2d27a" stroke="${INK}" stroke-width="2.2"/><path d="M34 11q16 5 32 0" stroke="#e0569a" stroke-width="4" fill="none"/>${flower(64, 9, "#ff8fb1", 3)}`);
+
+  // Pinke Gießkanne als Zeichen oben im Spiel
+  { const g = document.getElementById("giesskanne");
+    if (g) document.querySelector("svg defs").insertAdjacentHTML("beforeend", g.outerHTML.replace('id="giesskanne"', 'id="i5giesskanne"').replace(/#5fbf4a/g, "#e0569a")); }
+  const G = THEMES.garten;
+  Object.assign(G, {
+    worldName: "Idas Garten", emblem: "i5giesskanne",
+    boxColors: [["#ff8fb1", "#ffffff"], ["#e0569a", "#ffe3f1"], ["#d8c2f2", "#ffffff"], ["#ffffff", "#ff8fb1"], ["#f7c6d9", "#e0569a"], ["#c86b9a", "#ffe3f1"]],
+    levelName: () => "Idas Garten",
+    levelVars: () => ({ "--g1": "#e0569a", "--g2": "#8e2a5f", "--g3": "#f7c6d9" }),
+    hint: "Überraschung! Schieb den Blumentopf in das freie Pflanzloch. Blumentöpfe lassen sich nur schieben, nicht ziehen.",
+    winTitle: "Alles blüht!", winText: (m, p) => `Idas Garten blüht! ${m} Schritte, ${p} Schübe.`,
+    confetti: ["#ff8fb1", "#e0569a", "#f7c6d9", "#d8c2f2", "#ffffff"],
+    prize: { symbol: "goldgiesskanne", title: "Goldene Gießkanne!", text: (m) => `Du hast alle Welten und die Überraschung geschafft! Garten in ${m} Schritten.` },
+    pal: { ...G.pal, "--accent": "#d6458c", "--accent-dark": "#a8306c", "--soft": "#fdeef5", "--edge": "#f2cfe0", "--on-bg": "#8a5a72", "--bg": "#fbeef4", "--bg-2": "#fff9fc" },
+    scenes: [{ name: "Idas Garten" }]
+  });
+  const S = G.levelScenes[0];
+  Object.assign(S, {
+    name: "Idas Garten", lasse: "i5_gaertnerin", i5own: true, pal: { "--bg": "#fbeef4", "--bg-2": "#fff9fc" },
+    floor: (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? "#9ed680" : "#a8e08a"}"/>
+      ${pick(x, y, 1, 4) === 0 ? flower(30 + pick(x, y, 2, 40), 30 + pick(x, y, 3, 40), ["#ffffff", "#ff8fb1", "#f7c6d9", "#d8c2f2"][pick(x, y, 4, 4)], 4) : ""}
+      ${pick(x, y, 5, 4) === 0 ? tufts("#7cc46a") : ""}
+      ${pick(x, y, 6, 9) === 0 ? `<ellipse cx="50" cy="52" rx="20" ry="13" fill="#e8dfe3" stroke="#c9b8c0" stroke-width="2"/>` : ""}`),
+    wall: wand,
+    extras: () => butterflyHTML("#ff8fb1", 0) + butterflyHTML("#ffffff", 1) + butterflyHTML("#d8c2f2", 2) + birdHTML()
+  });
+}
+
 // ---------- versteckte Welt für eigene Level ----------
 const CUSTOM_W = WORLDS.length;
 WORLDS.push({ theme: "custom", custom: {}, bonus: true, hidden: true, name: "Eigene Level", levels: [{ m: ["@"] }] });
@@ -8096,7 +8178,7 @@ window.addEventListener("resize", () => { if (screen === "editor" && edLevel) dr
 // Weltkarte bei geänderter Breite neu zeichnen (Inseln liegen in Pixeln unter den Welten)
 { let mw = 0; window.addEventListener("resize", () => { const m = document.getElementById("map"); if (screen === "map" && m && m.clientWidth !== mw) { mw = m.clientWidth; renderMap(); } }); }
 // Kürzeste Lösungen aller Level (klein = laufen, groß = schieben), für das Lösungsbuch im Cheat-Profil
-const LOESUNGEN_N = {"I-44": "R", "I-2": "rddLruulDuullddR", "I-21": "dllUdlUluurDRddlU", "I-31": "DuRurDDrddlluUluR", "I-40": "UdlluRuurrdDuLDuulDD", "I-30": "uluurDldddrrUruuLLulD", "II-10": "dllUdrruLuulldDuRDuurDD", "I-56": "uulLulldRurDrddllURuulD", "I-4": "ullDLdRuurrdLLrrddlUruL", "I-17": "drDullDRddrruLUddlUUddlUU", "I-5": "LuRllDrdRdrruuLLdlUddlluR", "I-52": "ddLruulDlDRllddrUluRddRdrU", "I-7": "uUlluurRDDlUdlddrUdrrUruuL", "II-2": "rdLulldddrrUUruLdddlluuRUrD", "III-91": "luRurrdLulDlddRdrruLULuurrdL", "III-92": "UrDrddlUruLLrddrrruuululullD", "II-14": "rRlddrUrULdlluururDDrdLurruLL", "I-25": "urrdLulluurDldRlddrUrruuLLulD", "II-49": "uruUULulldRDDRddlUrrruuluLuurD", "I-9": "urrDulldRdRluurDrDDlUruLdlUruL", "I-34": "drUdrrURlLuurDldRdllluRluRRurD", "III-90": "luurDrDLrrddlUruLullDlddrURUrrdL", "II-9": "ulllddrRlluurrDrDLuullddddrrUdrU", "III-49": "LULuurDDlLDlluRdddrUrUUrrdLuuulD", "III-68": "dddrruUrUrruullDDDlddrUdllluuuurR", "III-35": "ulLUUrDlllURlluurrDDldRRddrruuLuL", "I-1": "dlUrrrdLullddrUluRuulDrddrruLdlUU", "I-28": "rDulldRddrruLdlUUluurrdDldRuuulDD", "II-25": "ululuurDuurrdLrrddlUddllluurDRddlU", "III-4": "llddrRlluurrDrDLrDDLUddlluRdrdrUUU", "I-51": "rddllulURuLdlluurDldRRurDlddrrruuL", "III-95": "drDDLdRllluRRUruulDDrrdrddlUlUdrruL", "I-24": "ullDDlddrruLuuurrdLulDDDullddrRuulD", "I-32": "ullDullddrUrurrdLLLddrUluRuulDrrrdL", "I-103": "ulLulDrrrddllULrdddlluRdrUlURuUlDDD", "I-15": "DrdddllUUddrruuLuLLLdlluRRRRDrrddllUU", "I-38": "llluuurrrdDuurrrrddllLrrrddlllULLrURR", "I-67": "uurrdDrdLuuullddRRdrrddllUlURuuullddR", "I-53": "lUluuRurrDrddLUUdddlluUURldddrruLdlUU", "III-62": "ruuuLulldRdRRddlUruurrdLulDuLulldRRldR", "III-93": "llLURuulDDrdrruLdlUluurDldlDRllddrUluR", "III-102": "ruuuLulldRdRRddlUruurrdLulDuLulldRRldR", "II-11": "drdrruLruulDLrrddllUlURddrruLLrruulDrdL", "III-67": "urRdRluurDDullldddrrUUddlluuurRurrrddLL", "II-8": "rdLLdddrruLUluRdddlUruuullldRRurDDuurrdL", "II-15": "ulDrdLdlluURlluurDldRddrruruulDLLddrUdrU", "II-17": "ullDDuurrddLdddlluuRlddrruLuUrDuruullDDD", "II-71": "uLdlUUlulDlddrURuulDrrrUruulDDLLuRlulldR", "III-89": "lddrUrUUdLdlluurRuurrdLulDDDrUluurrdLulD", "II-51": "rRRuuuuLDlluRRdrddrrdLulLdlluRRUruLulldRR", "I-3": "ruuLLLulDrrrrddlUruLLLddllluurRDrdLuuurDD", "I-19": "urrDDDlddrUUUUruLLLdRurDDDlddrUUUUlllluRR", "I-26": "drddlUdrddlUUlldRurrddlUruLruuulldRDuurDD", "I-33": "ulLrrddlLUdLuluurDldDrrrruulLLrddlluUrrdL", "II-28": "uLrddlULUlldRRuRDrruLLLdrrddlUUrurruullllD", "III-94": "dlLURdrruulDrdLullluurDldRddlUUruulldRurDD", "III-100": "rruullDurrdddlllluuRDRdrruuullDldldRRluurD", "II-1": "dllUdrruLLUluurDDlDRdrruLdldlUUUrDldRuuuulDD", "I-58": "luluurDRDulldRddrruruuLLLdddrruLUddlUrrruulL", "II-90": "DuulUddldRddrruUdLdlUUUruUlDrrruLuullDDuRurDD"};
+const LOESUNGEN_N = {"I-44": "R", "I-2": "rddLruulDuullddR", "I-21": "dllUdlUluurDRddlU", "I-31": "DuRurDDrddlluUluR", "I-40": "UdlluRuurrdDuLDuulDD", "I-30": "uluurDldddrrUruuLLulD", "II-10": "dllUdrruLuulldDuRDuurDD", "I-56": "uulLulldRurDrddllURuulD", "I-4": "ullDLdRuurrdLLrrddlUruL", "I-17": "drDullDRddrruLUddlUUddlUU", "I-5": "LuRllDrdRdrruuLLdlUddlluR", "I-52": "ddLruulDlDRllddrUluRddRdrU", "I-7": "uUlluurRDDlUdlddrUdrrUruuL", "II-2": "rdLulldddrrUUruLdddlluuRUrD", "III-91": "luRurrdLulDlddRdrruLULuurrdL", "III-92": "UrDrddlUruLLrddrrruuululullD", "II-14": "rRlddrUrULdlluururDDrdLurruLL", "I-25": "urrdLulluurDldRlddrUrruuLLulD", "II-49": "uruUULulldRDDRddlUrrruuluLuurD", "I-9": "urrDulldRdRluurDrDDlUruLdlUruL", "I-34": "drUdrrURlLuurDldRdllluRluRRurD", "III-90": "luurDrDLrrddlUruLullDlddrURUrrdL", "II-9": "ulllddrRlluurrDrDLuullddddrrUdrU", "III-49": "LULuurDDlLDlluRdddrUrUUrrdLuuulD", "III-68": "dddrruUrUrruullDDDlddrUdllluuuurR", "III-35": "ulLUUrDlllURlluurrDDldRRddrruuLuL", "I-1": "dlUrrrdLullddrUluRuulDrddrruLdlUU", "I-28": "rDulldRddrruLdlUUluurrdDldRuuulDD", "II-25": "ululuurDuurrdLrrddlUddllluurDRddlU", "III-4": "llddrRlluurrDrDLrDDLUddlluRdrdrUUU", "I-51": "rddllulURuLdlluurDldRRurDlddrrruuL", "III-95": "drDDLdRllluRRUruulDDrrdrddlUlUdrruL", "I-24": "ullDDlddrruLuuurrdLulDDDullddrRuulD", "I-32": "ullDullddrUrurrdLLLddrUluRuulDrrrdL", "I-103": "ulLulDrrrddllULrdddlluRdrUlURuUlDDD", "I-15": "DrdddllUUddrruuLuLLLdlluRRRRDrrddllUU", "I-38": "llluuurrrdDuurrrrddllLrrrddlllULLrURR", "I-67": "uurrdDrdLuuullddRRdrrddllUlURuuullddR", "I-53": "lUluuRurrDrddLUUdddlluUURldddrruLdlUU", "III-62": "ruuuLulldRdRRddlUruurrdLulDuLulldRRldR", "III-93": "llLURuulDDrdrruLdlUluurDldlDRllddrUluR", "III-102": "ruuuLulldRdRRddlUruurrdLulDuLulldRRldR", "II-11": "drdrruLruulDLrrddllUlURddrruLLrruulDrdL", "III-67": "urRdRluurDDullldddrrUUddlluuurRurrrddLL", "II-8": "rdLLdddrruLUluRdddlUruuullldRRurDDuurrdL", "II-15": "ulDrdLdlluURlluurDldRddrruruulDLLddrUdrU", "II-17": "ullDDuurrddLdddlluuRlddrruLuUrDuruullDDD", "II-71": "uLdlUUlulDlddrURuulDrrrUruulDDLLuRlulldR", "III-89": "lddrUrUUdLdlluurRuurrdLulDDDrUluurrdLulD", "II-51": "rRRuuuuLDlluRRdrddrrdLulLdlluRRUruLulldRR", "I-3": "ruuLLLulDrrrrddlUruLLLddllluurRDrdLuuurDD", "I-19": "urrDDDlddrUUUUruLLLdRurDDDlddrUUUUlllluRR", "I-26": "drddlUdrddlUUlldRurrddlUruLruuulldRDuurDD", "I-33": "ulLrrddlLUdLuluurDldDrrrruulLLrddlluUrrdL", "II-28": "uLrddlULUlldRRuRDrruLLLdrrddlUUrurruullllD", "III-94": "dlLURdrruulDrdLullluurDldRddlUUruulldRurDD", "III-100": "rruullDurrdddlllluuRDRdrruuullDldldRRluurD", "II-1": "dllUdrruLLUluurDDlDRdrruLdldlUUUrDldRuuuulDD", "I-58": "luluurDRDulldRddrruruuLLLdddrruLUddlUrrruulL", "II-90": "DuulUddldRddrruUdLdlUUUruUlDrrruLuullDDuRurDD", "155": "uulldRRRRRRRRdrUUUruLLLLLLLLLLLLulDDDrdLLLLLLLLLLLulllddrrUdlluurRluurrdDldRRRRRRRRRRdrUUUluRRRRRRRRRdrUUUUUUruLLLulDDDrdLLLdlUUUruLLLulDDDrdLLLLdlUUUUdrruulLLrddlluUUluRRRRRRRRRRRRRRRRRRRurDDDDDDlddrUUUUUUruLLLLLLLLLLLLLLLLLLLLulDrdLLLLLulldRurDDDDDrddlluRdrUluRRurDDDDrrddllUUUUUU"};
 const LOESUNGEN = new Proxy({}, { get: (_, k) => { const [w, l] = String(k).split("-").map(Number), lv = WORLDS[w] && WORLDS[w].levels[l]; return lv ? LOESUNGEN_N[lv.n] : undefined; } });
 // ===== Lösungsbuch (nur im Cheat-Profil) =====
 // Teil 1: 3 Sekunden auf Anna auf der Weltkarte drücken. Teil 2: 3 Sekunden auf das grüne Häuserquadrat unter Welt 1 neben dem Weg zu Welt 2.
