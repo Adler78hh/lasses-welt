@@ -71,7 +71,7 @@
   const traum = eigen("Duplo-Traumhaus", "i5_traum", ["Hübsch!", "Klick!"], TRAUM, (x, y) => plate("#f7b6d2", "#fcd0e3", 2, x, y) + "</svg>",
     { "--bg": "#fff0f7", "--bg-2": "#fffafd", "--floor-a": "#f7b6d2", "--floor-b": "#f7b6d2" }, "#9fd8ff");
   const DUPLO = [zoo, zoo, hof, hof, traum, traum];
-  Object.assign(LG, { title: "Duplo", worldName: "Duplo", box: "duplostein",
+  Object.assign(LG, { title: "Duplo", worldName: "Duplo", box: "duplostein", emblem: "duplostein",
     // geschobene Duplo-Steine: kräftig, aber gebrochen (Petrol, Fuchsia, Moos, Kürbis, Brombeere, Burgund)
     boxColors: [["#1f6b78", "#134650"], ["#c2387a", "#8a2356"], ["#6f7f2e", "#4a561c"], ["#d4711f", "#9a4f12"], ["#6e2a5a", "#4a1a3c"], ["#8e1f30", "#5e1220"]], levelScenes: DUPLO,
     levelNames: ["Zoo", "Zoo", "Bauernhof", "Bauernhof", "Traumhaus", "Traumhaus"], levelBox: () => "duplostein",

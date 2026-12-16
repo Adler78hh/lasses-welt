@@ -15,12 +15,19 @@ const IDA5 = {};
     ${[[26, 40], [74, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${HAAR}" stroke="${INK}" stroke-width="1.4"/>`).join("")}
     <path d="M64 12l7-4 1 7z" fill="${PINK}" stroke="${INK}" stroke-width="1.5"/>`;
   // Gesicht: eher schmale, lachende Augen, Brauen, Backen, Lächeln mit Zähnen
+  // drei Ausdrücke: normal (i5f-n), lachend bei Treffer und Sieg (i5f-froh), staunend beim Anstoßen (i5f-oops); umgeschaltet per CSS (t5-anim.js)
   const FACE_IDA = `
-  <g class="eyes"><path d="M35 37q6-4.4 12 0q-6 2.6-12 0zM53 37q6-4.4 12 0q-6 2.6-12 0z" fill="#4a3728"/></g>
-  <path d="M35 31q5-3 10 0M55 31q5-3 10 0" stroke="${HAAR2}" stroke-width="2" fill="none" stroke-linecap="round"/>
   <ellipse cx="34" cy="43" rx="4.5" ry="3" fill="#ff8fa8" opacity=".6"/><ellipse cx="66" cy="43" rx="4.5" ry="3" fill="#ff8fa8" opacity=".6"/>
   <path d="M50 38q-2 3.4.6 4.6" stroke="#d1a488" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-  <path d="M44 45q6 6 12 0" fill="#ffffff" stroke="#4a3728" stroke-width="2.2" stroke-linecap="round"/>`;
+  <g class="i5f-n"><g class="eyes"><path d="M35 37q6-4.4 12 0q-6 2.6-12 0zM53 37q6-4.4 12 0q-6 2.6-12 0z" fill="#4a3728"/></g>
+    <path d="M35 31q5-3 10 0M55 31q5-3 10 0" stroke="${HAAR2}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M44 45q6 6 12 0" fill="#ffffff" stroke="#4a3728" stroke-width="2.2" stroke-linecap="round"/></g>
+  <g class="i5f-froh"><path d="M35 38q6-6.4 12 0M53 38q6-6.4 12 0" stroke="#4a3728" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M35 29.5q5-3.4 10 0M55 29.5q5-3.4 10 0" stroke="${HAAR2}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M42 44h16q-1 10-8 10t-8-10z" fill="#9a3a4c" stroke="#4a3728" stroke-width="2.2" stroke-linejoin="round"/><path d="M43.4 44.4h13.2v2.6h-13.2z" fill="#ffffff"/><path d="M45.6 51q4.4-3 8.8 0q-2 2.4-4.4 2.4t-4.4-2.4z" fill="#ff8fa8"/></g>
+  <g class="i5f-oops"><circle cx="41" cy="36" r="3.8" fill="#4a3728"/><circle cx="59" cy="36" r="3.8" fill="#4a3728"/><circle cx="42.2" cy="34.8" r="1.3" fill="#ffffff"/><circle cx="60.2" cy="34.8" r="1.3" fill="#ffffff"/>
+    <path d="M35 28q5-4 10-1M55 27q5-3 10 1" stroke="${HAAR2}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="50" cy="48" rx="3.4" ry="4.2" fill="#9a3a4c" stroke="#4a3728" stroke-width="2"/></g>`;
   // Macht aus einer Lasse-Figur (lasseBase) Ida: Strubbelhaare weg, Kopf und Gesicht von Ida
   IDA5.idaify = (svg) => {
     if (!svg || !svg.includes(HEADC) || !svg.includes(FACE)) return svg;

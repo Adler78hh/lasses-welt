@@ -67,6 +67,12 @@ s = s[:a] + k + s[b:]
 rep('.mapfig[data-who="ANNA"] { pointer-events: auto;', '.mapfig[data-who="ARNE"] { pointer-events: auto;')
 rep('''const t = e.target.closest('[data-who="ANNA"], .lb-spot');''', '''const t = e.target.closest('[data-who="ARNE"], .lb-spot');''')
 
+# Siegkarte erst nach 1,5 s, damit man Idas Jubel sieht
+rep('winEl.hidden = false; confetti(); } }, 450);', 'winEl.hidden = false; confetti(); } }, 1500);')
+# Duplo-Stein: ohne eigene Farbe Fuchsia statt Knallrot (Kopfzeile, Siegkarte)
+a = s.index('<symbol id="duplostein"'); b = s.index("</symbol>", a)
+s = s[:a] + s[a:b].replace("var(--c1, #e3000b)", "var(--c1, #c2387a)").replace("var(--c2, #9a0b0c)", "var(--c2, #8a2356)") + s[b:]
+
 # ---- Level: 10 Welten mit je 6 Leveln, kein Einstiegslevel von Lasse, kein Bonus-Garten ----
 i = s.index("const WORLD_LEVELS = "); j = s.index("\n", i)
 s = s[:i] + "const WORLD_LEVELS = " + json.dumps([[{"n": l["n"], "m": l["m"]} for l in LV[w * 6:w * 6 + 6]] for w in range(10)], ensure_ascii=False) + ";" + s[j:]
@@ -85,7 +91,7 @@ rep("bonus: i === 10, name: (THEMES[theme] && THEMES[theme].worldName) || [", 'b
 A = "const I5_FEIER_START = FEIER_DECOR.length;\n" + open(os.path.join(D, "t5.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-weihnacht.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-mini.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-w12.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-w3.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-hunde.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-figuren.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-schnecke.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-kaefer.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-hubi.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-w456.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-ohana.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-hamster.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-lasse.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-garten.js"), encoding="utf-8").read() + "\n"
 rep("// ---------- versteckte Welt für eigene Level ----------", A + "// ---------- versteckte Welt für eigene Level ----------")
 k = s.index('<script>if ("serviceWorker" in navigator)'); k = s.rindex("</script>", 0, k)
-s = s[:k] + open(os.path.join(D, "t5-ende.js"), encoding="utf-8").read() + s[k:]
+s = s[:k] + open(os.path.join(D, "t5-ende.js"), encoding="utf-8").read() + "\n" + open(os.path.join(D, "t5-anim.js"), encoding="utf-8").read() + s[k:]
 
 # ---- Lösungsbuch: die Lösungen dieses Spiels, über den Levelnamen den Leveln zugeordnet ----
 SOL = json.dumps({**{l["n"]: l["sol"] for l in LV}, 155: GARTEN_SOL}, ensure_ascii=False)

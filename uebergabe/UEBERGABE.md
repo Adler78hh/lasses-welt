@@ -152,3 +152,12 @@ Auf der Weltkarte 3 Sekunden gedrückt halten, dann erscheint ein Ziffernblock; 
 Gedrückthalten das Buch direkt; nach Ablauf schließt es sich. Auslöser: Lasses Welt Mama Anna (bei Welt 2);
 Lasses große Welt, Christians Welt, Christians große Welt unsichtbare Stelle auf dem grünen Häuserquadrat unter Welt 1;
 Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet weiterhin alle Welten frei.
+
+### Idas Welt: Begleiter, Reaktionen, Animationen (`t5-anim.js`, wird nach t5-ende.js eingebaut)
+- Begleiter: Kinderzimmer (alle 6 Level) goldgelber Hamster; Taschenmonster je Level ein anderes Monster; Dinos immer der Triceratops (Lieblingsdino, so lassen).
+- Idas Gesicht (t5.js `FACE_IDA`): normal / lachend (Treffer, Sieg) / staunend (Anstoßen), umgeschaltet per CSS.
+- Treffer: drei Herzchen steigen auf. Sieg: Tanz je Welt (Hula in Ohana, Drehung bei Brettspielen, Prinzessin, Garten, sonst Hüpfen),
+  Ida wirft den Gegenstand des Levels hoch, bei der Prinzessin bekommt sie eine Krone. Siegkarte erst nach 1,5 s (build5.py).
+- Level-Hintergrund je Schauplatz: Schnee, Blüten, Blätter, Seifenblasen, Herzen, Glitzer, Glühwürmchen, Konfetti, Schmetterlinge (nicht Taschenmonster).
+- Weltkarte: kleine Szenen je Insel (Boot, Schwan, schlüpfendes Ei, pinker Hubschrauber, Würfel, Glitzer, Duplo-Turm, Fangball, Wimpelkette, Ufo, Schmetterlinge).
+- Alles respektiert „Bewegung reduzieren“. Duplo-Stein und Duplo-Zeichen ohne eigene Farbe jetzt Fuchsia statt Rot.
