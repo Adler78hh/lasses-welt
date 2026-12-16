@@ -1,5 +1,5 @@
 // ---------- Idas Welt, Welt 1 „Warnowblick“ und Welt 2 „Bützow“ (Zeichenstil von Lasses Welt) ----------
-// Welt 1: an der Warnow, im Park, im Garten mit Rehen (je zwei Level). Geschoben werden Blumentöpfe auf Beete.
+// Welt 1: an der Warnow, Weihnachten zu Haus (t5-weihnacht.js), im Garten mit Rehen (je zwei Level). Blumentöpfe auf Beete, zu Weihnachten Geschenke.
 // Welt 2: Level 1–3 Bützower Altstadt (Stiftskirche, Rathaus, Krummes Haus und Schloss), Backsteine auf Bauplätze;
 //         Level 4–6 Schulkind in Bützow (Klassenzimmer, Schulhof, Schulweg), Schulranzen an die Haken.
 {
@@ -20,16 +20,6 @@
     pB(`${[20, 34, 48, 62, 76].map(x => `<rect x="${x - 6}" y="30" width="12" height="44" rx="2" fill="#c9935a" ${K1}/>`).join("")}<path d="M14 80v8M86 80v8" stroke="#8a5a2b" stroke-width="5"/><circle cx="80" cy="24" r="6" fill="#ffffff" ${K1}/><path d="M74 24h12M80 18v12" stroke="#e2402f" stroke-width="2"/>`),
     pW(`${welle(80)}${[18, 30, 44, 60, 74, 84].map((x, i) => `<path d="M${x} 88V${30 + (i % 3) * 8}" stroke="#4f8a32" stroke-width="3"/><ellipse cx="${x}" cy="${36 + (i % 3) * 8}" rx="3.4" ry="8" fill="#8a5a2b" ${K1}/>`).join("")}`)
   ];
-  const park = [
-    pG(`${baum(50, 50, 1.6)}`),
-    pG(`${baum(50, 52, 1.5, "#3f8a3a")}${[[40, 34], [60, 30], [52, 46]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#c9631f" ${K1}/>`).join("")}`),
-    pB(`<rect x="14" y="40" width="72" height="8" rx="3" fill="#c9935a" ${K}/><rect x="14" y="52" width="72" height="8" rx="3" fill="#c9935a" ${K}/><path d="M22 60v20M78 60v20M22 40V32M78 40V32" stroke="#4a4a52" stroke-width="5" stroke-linecap="round"/><rect x="14" y="26" width="72" height="8" rx="3" fill="#c9935a" ${K}/>`),
-    pG(`<path d="M50 88V30" stroke="#2d3036" stroke-width="5"/><path d="M38 30h24l-4-12H42z" fill="#2d3036" ${K1}/><path d="M42 30h16v10H42z" fill="#fff4b0" ${K1}/><rect x="42" y="82" width="16" height="6" rx="2" fill="#2d3036"/>`),
-    pB(`<ellipse cx="50" cy="70" rx="34" ry="12" fill="#a9b1bd" ${K}/><ellipse cx="50" cy="66" rx="28" ry="8" fill="#86c8ef"/><path d="M50 64V38" stroke="#a9b1bd" stroke-width="7"/><path class="bob" d="M50 34q-12 4-16 22M50 34q12 4 16 22M50 30v-10" stroke="#86c8ef" stroke-width="3.4" fill="none" stroke-linecap="round"/>`),
-    pG(`<path d="M50 88V40" stroke="#8a5a2b" stroke-width="5"/><path d="M50 40l-24 8 24 8M50 52l24 8-24 8" fill="#ffd23a" ${K}/><circle cx="50" cy="34" r="5" fill="#8a5a2b" ${K1}/>`),
-    pG(`<rect x="32" y="40" width="36" height="28" rx="3" fill="#c9935a" ${K}/><path d="M28 42L50 22l22 20z" fill="#e2402f" ${K}/><circle cx="50" cy="54" r="6" fill="${INK}"/><path d="M50 68v20" stroke="#8a5a2b" stroke-width="5"/><g class="bob"><circle cx="70" cy="30" r="5" fill="#2b5fd9" ${K1}/><path d="M74 30l5 1-5 2z" fill="#ffd23a"/></g>`),
-    pB(`<path d="M24 70h40l6-24H30z" fill="#7ab8ff" ${K}/><path d="M30 46q10-16 26-8" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="30" cy="78" r="7" fill="#4a4a52" ${K1}/><circle cx="62" cy="78" r="7" fill="#4a4a52" ${K1}/><path d="M66 46l12-12" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`)
-  ];
   const garten = [
     pG(`<g class="bob"><path d="M36 86V62M44 86V64M60 86V62M68 86V64" stroke="#a8652a" stroke-width="5" stroke-linecap="round"/><ellipse cx="52" cy="58" rx="22" ry="12" fill="#c9843f" ${K}/><path d="M30 54q-4-16 4-24l8 4q0 10-4 22z" fill="#c9843f" ${K}/><ellipse cx="34" cy="30" rx="9" ry="7" fill="#c9843f" ${K}/><path d="M30 24l-4-10 6 4M38 24l2-10-6 6" fill="#c9843f" ${K1}/><circle cx="32" cy="29" r="1.8" fill="${INK}"/><circle cx="26" cy="32" r="2" fill="${INK}"/>${[[48, 54], [58, 52], [66, 58], [54, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#ffffff"/>`).join("")}</g>`),
     pG(`<g class="bob"><path d="M44 86V64M56 86V66" stroke="#a8652a" stroke-width="4" stroke-linecap="round"/><ellipse cx="50" cy="60" rx="14" ry="9" fill="#d99a55" ${K}/><path d="M38 56q-4-12 2-18l6 3q0 8-3 15z" fill="#d99a55" ${K}/><ellipse cx="41" cy="38" rx="7" ry="5.4" fill="#d99a55" ${K}/><circle cx="39" cy="37" r="1.6" fill="${INK}"/>${[[46, 56], [54, 58], [50, 62]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="#ffffff"/>`).join("")}</g>${flower(76, 70, "#ffffff", 4)}`),
@@ -49,10 +39,9 @@
   const zielBeet = () => `<svg viewBox="0 0 100 100"><rect class="glow" x="10" y="12" width="80" height="78" rx="16" fill="#fff3b0"/><rect x="10" y="12" width="80" height="78" rx="16" fill="#8a5a2b" opacity=".35"/><rect x="10" y="12" width="80" height="78" rx="16" fill="none" stroke="#5a3a1a" stroke-width="4" stroke-dasharray="9 7"/><path d="M50 70C34 58 34 42 43 41c3 0 5 2 7 5 2-3 4-5 7-5 9 1 9 17-7 29z" fill="#ff8fb1" opacity=".8"/><g class="fx" fill="#ffd23a"><path d="M12 8l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><path d="M86 4l2.5 5.5 6 .8-4.3 4 1 6-5.2-3-5.2 3 1-6-4.3-4 6-.8z"/></g></svg>`;
   const zielPlatz = (c) => () => `<svg viewBox="0 0 100 100"><rect class="glow" x="10" y="12" width="80" height="78" rx="12" fill="#fff3b0"/><rect x="10" y="12" width="80" height="78" rx="12" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="10 7"/><path d="M50 30l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="${c}" opacity=".3"/><g class="fx" fill="#ffd23a"><path d="M12 8l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><path d="M86 4l2.5 5.5 6 .8-4.3 4 1 6-5.2-3-5.2 3 1-6-4.3-4 6-.8z"/></g></svg>`;
 
-  // Ida: Gummistiefel und Regenjacke an der Warnow, Sommerkleid im Park, Gartenschürze im Garten
+  // Ida: Gummistiefel und Regenjacke an der Warnow, Gartenschürze im Garten (Weihnachtsoutfit weiter unten)
   Object.assign(LASSE, {
     i5_warnow: IDA5.ida("#ffd23a", "#4a6fb3", "#2b5fd9", `<path d="M50 50v26" stroke="${INK}" stroke-width="1.6"/><circle cx="45" cy="60" r="1.6" fill="${INK}"/><circle cx="45" cy="68" r="1.6" fill="${INK}"/>`),
-    i5_park: IDA5.ida("#9fd8ff", "#9fd8ff", "#ffffff", `<path d="M33 70h34l6 10H27z" fill="#9fd8ff" stroke="${INK}" stroke-width="1.8"/>${flower(42, 62, "#ffffff", 3)}${flower(58, 66, "#ff8fb1", 3)}`),
     i5_garten: IDA5.ida("#f2c4d0", "#9a9ea6", "#3fae4a", `<path d="M38 58h24v18H38z" fill="#3fae4a" stroke="${INK}" stroke-width="1.6"/><path d="M38 58l-4-8M62 58l4-8" stroke="#3fae4a" stroke-width="3"/>${flower(50, 66, "#ffd23a", 3)}`),
     i5_stadt: IDA5.ida("#f2c4d0", "#9a9ea6", "#ffffff", `<path d="M42 50q8 6 16 0" stroke="#9a9ea6" stroke-width="3" fill="none"/><path d="M40 54l-6 22M60 54l6 22" stroke="#6e0f4c" stroke-width="3"/>`),
     // Schulkind: Schulranzen auf dem Rücken (Träger vorn), Ranzen hinter der Schulter sichtbar
@@ -64,18 +53,28 @@
   const wo = (tile) => () => IDA5.onkel(tile);
   const szene = (name, lasse, pal, floor, decor, tile, extras = () => "") => ({ name, lasse, pal, floor, i5own: true,
     wall: feierWalls(decor, wo(tile)), deco: () => "", extras });
+  // Level 3–4: „Weihnachten zu Haus“ – Idas weiß-graues Zuhause, Fellkissen, Kamin unter dem Fernseher, silberner Hirsch, Adventskranz,
+  // echter Baum mit Kugeln in Silber und Altrosa, Federn, Geschenke, Weihnachtsmann. Geschoben werden Geschenke in sanften Farben.
+  const WN = WEIHNACHT, tX = (inner) => svgT(`${pad("#fbfbfc", "#d6d6dc")}<g transform="translate(4 4) scale(.92)">${inner}</g>`);
+  const XMAS = [WN.kamin(), WN.baum(), WN.hirsch(), WN.kranz(), WN.kissen(), WN.sofa(), WN.geschenke(), WN.santa(), WN.federvase(), WN.laterne(), WN.schale(), WN.baum()].map(x => () => tX(x));
+  const XFARBEN = ["#d9a3ae", "#c9ccd4", "#fbfbfc", "#a8a6ae", "#ecc8ce", "#e8d8c0", "#b9c8d8", "#c8b8d8"], XBAND = ["#ffffff", "#d9a3ae", "#c9ccd4", "#ffffff", "#c9ccd4", "#d9a3ae", "#ffffff", "#ffffff"];
+  document.querySelector("svg defs").insertAdjacentHTML("beforeend", XFARBEN.map((c, i) => `<symbol id="i5xgeschenk-${i}" viewBox="0 0 100 100" overflow="visible"><ellipse cx="50" cy="88" rx="30" ry="5" fill="#00000022"/>${WN.geschenk(20, 36, 60, 50, c, XBAND[i])}${WN.glitzer([[78, 30, 5]])}</symbol>`).join(""));
+  LASSE.i5_weihnacht = IDA5.ida("#fbfbfc", "#a8a6ae", "#d9a3ae", `<path d="M36 56h28M38 64h24" stroke="#d9a3ae" stroke-width="3"/><path d="M50 50l2 4 4 .4-3 3 1 4-4-2-4 2 1-4-3-3 4-.4z" fill="#c9ccd4"/>`,
+    `<path d="M30 22q4-20 24-16 14 4 20 20l-4 2q-6-10-14-12-14 0-22 8z" fill="#d9a3ae" stroke="${INK}" stroke-width="2"/><circle cx="74" cy="28" r="5" fill="#ffffff" stroke="${INK}" stroke-width="1.4"/><path d="M30 22q20-8 42 0" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>`);
+  const zielBaum = () => `<svg viewBox="0 0 100 100"><ellipse class="glow" cx="50" cy="56" rx="38" ry="30" fill="#fff3b0"/><ellipse cx="50" cy="56" rx="36" ry="28" fill="#ffffff" opacity=".5"/><ellipse cx="50" cy="56" rx="36" ry="28" fill="none" stroke="#d9a3ae" stroke-width="4" stroke-dasharray="9 6"/><path d="M50 36l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z" fill="#c9ccd4" opacity=".8"/><g class="fx" fill="#ffd23a"><path d="M12 8l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><path d="M86 4l2.5 5.5 6 .8-4.3 4 1 6-5.2-3-5.2 3 1-6-4.3-4 6-.8z"/></g></svg>`;
+  const xmas = (l) => l === 2 || l === 3;
   const warnow = [
     szene("An der Warnow", "i5_warnow", { "--bg": "#dff1fb", "--bg-2": "#f4fbff", "--floor-a": "#e9dcb8", "--floor-b": "#e3d4ac" }, kies("#e9dcb8", "#e3d4ac"), ufer, (i) => svgT(`${pad("#e8f6ff", "#86bfd9")}${i}`), () => birdHTML()),
-    szene("Im Park", "i5_park", { "--bg": "#e6f5d8", "--bg-2": "#f8fcf3", "--floor-a": "#e7dcc6", "--floor-b": "#e0d3b9" }, kies("#e7dcc6", "#e0d3b9"), park, (i) => svgT(`${pad("#eef8e2", "#8fbf6a")}${i}`), () => birdHTML()),
+    szene("Weihnachten zu Haus", "i5_weihnacht", { "--bg": "#f4f3f6", "--bg-2": "#ffffff", "--floor-a": "#e6e3e8", "--floor-b": "#dfdce2" }, (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? "#e6e3e8" : "#dfdce2"}"/><path d="M0 33h100M0 66h100" stroke="#cfccd4" stroke-width="1.6"/><path d="M${20 + pick(x, y, 3, 60)} 0v33M${pick(x, y, 4, 70) + 10} 33v33M${30 + pick(x, y, 5, 50)} 66v34" stroke="#cfccd4" stroke-width="1.4"/>${pick(x, y, 6, 6) === 0 ? WEIHNACHT.glitzer([[30 + pick(x, y, 7, 40), 30 + pick(x, y, 8, 40), 3]]) : ""}`), XMAS, (i) => svgT(`${pad("#fbfbfc", "#d6d6dc")}${i}`)),
     szene("Garten mit Rehen", "i5_garten", { "--bg": "#eef7e2", "--bg-2": "#fbfdf6", "--floor-a": "#a8db86", "--floor-b": "#9fd47c" }, wiese("#a8db86", "#9fd47c"), garten, (i) => svgT(`${pad("#eef8e2", "#8fbf6a")}${i}`), () => birdHTML())
   ];
   THEMES.i5w1 = { title: "Warnowblick", worldName: "Warnowblick", emblem: "i5topf-6", box: "i5topf-0", rolls: false, squish: true, boxWord: "Blumentöpfe", pushWord: "Schübe",
-    hint: "Schieb jeden Blumentopf auf ein Beet. Töpfe lassen sich nur schieben, nicht ziehen.",
-    winTitle: "Wunderschön!", winText: (m, p) => `Alles blüht an der Warnow! ${m} Schritte, ${p} Schübe.`, confetti: ["#ff8fb1", "#ffd23a", "#3fae4a", "#86bfd9"],
+    hint: (l) => xmas(l) ? "Weihnachten! Schieb jedes Geschenk auf einen Platz unterm Baum. Geschenke lassen sich nur schieben, nicht ziehen." : "Schieb jeden Blumentopf auf ein Beet. Töpfe lassen sich nur schieben, nicht ziehen.",
+    winTitle: (l) => xmas(l) ? "Frohe Weihnachten!" : "Wunderschön!", winText: (m, p, l) => xmas(l) ? `Alle Geschenke liegen bereit! ${m} Schritte, ${p} Schübe.` : `Alles blüht an der Warnow! ${m} Schritte, ${p} Schübe.`, confetti: ["#ff8fb1", "#ffd23a", "#3fae4a", "#86bfd9"],
     prize: { symbol: "i5preis", title: "Goldener Stern!", text: (m) => `Welt „Warnowblick“ geschafft! Finale in ${m} Schritten.` },
-    pal: { ...IDA5.PAL5, "--bg": "#dff1fb", "--bg-2": "#f4fbff", "--floor-a": "#e9dcb8", "--floor-b": "#e3d4ac" }, target: zielBeet,
+    pal: { ...IDA5.PAL5, "--bg": "#dff1fb", "--bg-2": "#f4fbff", "--floor-a": "#e9dcb8", "--floor-b": "#e3d4ac" }, target: (l) => xmas(l) ? zielBaum() : zielBeet(),
     scenes: warnow, levelScenes: [0, 0, 1, 1, 2, 2].map(i => warnow[i]), levelName: (l) => warnow[[0, 0, 1, 1, 2, 2][l]].name,
-    levelBox: () => "i5topf-0", boxCycle: () => PL.map((_, i) => `i5topf-${i}`) };
+    levelBox: (l) => xmas(l) ? "i5xgeschenk-0" : "i5topf-0", boxCycle: (l) => PL.map((_, i) => `${xmas(l) ? "i5xgeschenk" : "i5topf"}-${i}`) };
 
   // ===== Welt 2: Bützow =====
   const pZ = P("#f2d8c8", "#c98a6a"), pS = P("#e9e4ec", "#b9aec2"), pT = P("#e3f1f7", "#9cc2d6");

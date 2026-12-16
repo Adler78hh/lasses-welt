@@ -103,7 +103,9 @@ Teil 1 im Y2K-Look, Teil 2 im ruhigen Stil 2026 (Hemd und Chino, Strich-Symbole,
 gleicher Rahmen, gleiche Weltkarte und Knöpfe wie bei Lasse. Ida (8 J., blonder Bauernzopf, Grau und blasses Pink) im Zeichenstil von Lasse
 (Lasses Körper, eigener Kopf; in Lasses Schauplätzen trägt sie Lasses Outfits). Arne und Matze als Onkel (je einmal pro Level an der Wand).
 Welten mit eigenem Thema (Zeichenstil von Lasses Welt, Kacheln mit `pad`):
-1. Warnowblick (`t5-w12.js`): An der Warnow · Im Park · Garten mit Rehen (je 2 Level), Blumentöpfe auf Beete
+1. Warnowblick (`t5-w12.js`): An der Warnow · Weihnachten zu Haus (`t5-weihnacht.js`: Idas weiß-graues Zuhause, Fellkissen,
+   Kamin unter dem Fernseher, silberner Hirsch, Adventskranz, Baum mit Kugeln in Silber und Altrosa, Federn, Geschenke, Weihnachtsmann;
+   Geschenke unter den Baum) · Garten mit Rehen (je 2 Level), sonst Blumentöpfe auf Beete
 2. Bützow (`t5-w12.js`): Stiftskirche · Rathaus am Markt · Krummes Haus (Backsteine), dann Schulkind in Bützow: Klassenzimmer · Schulhof · Schulweg (Schulranzen)
 3. Dinosaurier (`t5-w3.js`): Pflanzenfresser · Flugsaurier · Fleischfresser (je 2 Level), Dino-Eier in Nester; Idas Lieblingsdino
    Triceratops ist überall (Wände, Begleiter, groß am Rand, Emblem), Ida als Dino-Forscherin
