@@ -52,6 +52,10 @@ body.mapmode::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='ht
 a = s.index('<symbol id="wolke"'); b = s.index("</symbol>", a)
 s = s[:a] + s[a:b].replace("#c7d6ee", "#d9bccb").replace("#eef4ff", "#f8e8ef") + s[b:]
 
+# Werkzeugkoffer in Rosenholz (Altrosa) statt Rot, passend zu den Welten-Symbolen
+a = s.index('<symbol id="werkzeugkoffer"'); b = s.index("</symbol>", a)
+s = s[:a] + s[a:b].replace("#e2402f", "#b86b7e").replace("#f2604a", "#c98393") + s[b:]
+
 # ---- Level: 10 Welten mit je 6 Leveln, kein Einstiegslevel von Lasse, kein Bonus-Garten ----
 i = s.index("const WORLD_LEVELS = "); j = s.index("\n", i)
 s = s[:i] + "const WORLD_LEVELS = " + json.dumps([[{"n": l["n"], "m": l["m"]} for l in LV[w * 6:w * 6 + 6]] for w in range(10)], ensure_ascii=False) + ";" + s[j:]
