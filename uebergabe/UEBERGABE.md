@@ -112,7 +112,8 @@ Welten mit eigenem Thema (Zeichenstil von Lasses Welt, Kacheln mit `pad`):
    Labrador Wasserrettung, Mischling Stadtreinigung, Cockapoo Luftrettung) · Blaue Hunde (2 Level, angelehnt an Bluey: richtig
    blaue Welpen mit dunkelblauen Ohren und gelber Schnauze, eigene runde Form, Garten und Spielzimmer) · Pinker Hubschrauber (Cocker-Spaniel-Welpe mit pinkem Hubschrauber, Ida als
    Pilotin). Knochen zum Napf.
-5. Brettspiele (`t5-w456.js`, Figuren in `t5-figuren.js`): Spieleabend (Pöppel, Würfel, Spielbrett, 2 Level) · Kartenrunde
+5. Brettspiele (`t5-w456.js`, Figuren in `t5-figuren.js`, Schnecken in `t5-schnecke.js`): Spieleabend (Pöppel, Würfel, Spielbrett) ·
+   Tempo, kleine Schnecke (Holzschnecken in Pink, Grün, Orange, Rot, Blau, Gelb auf Salatköpfe; Gemüsebeet mit Farbwürfeln) · Kartenrunde
    (Zahlenkarten wie UNO, ohne Logo, 2 Level) · „Wer war es?“ (Spukschloss, Gespenst, Truhen) · Meeple-Zirkus (Meeple aus Holz als Clown,
    Dompteur, Jongleur, Seiltänzer, Turm, Einrad)
 6. Prinzessin (`t5-w456.js`): Schlossgarten · Thronsaal · Wolkenreich; Diamanten auf Samtkissen, fliegende Einhörner, Krönchen, Schlösser

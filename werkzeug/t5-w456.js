@@ -129,25 +129,35 @@ const HELI = (() => {
   LASSE.i5_spiel = IDA5.ida("#2b5fd9", "#9a9ea6", "#ffffff", `<g transform="translate(40 54) scale(.2)">${F.wuerfel(5)}</g>`);
   LASSE.i5_spuk = IDA5.ida("#5a4a8a", "#2d3036", "#2d3036", `<path d="M30 54q20 30 40 0l4 24H26z" fill="#2d2a4a" stroke="${INK}" stroke-width="1.6"/>`, `<path d="M28 26q22-30 44 0z" fill="#2d2a4a" stroke="${INK}" stroke-width="2"/><path d="M50 2l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#ffd86a"/>`);
   LASSE.i5_zirkus = IDA5.ida("#e2402f", "#ffffff", "#2d3036", `<path d="M44 50v26M56 50v26" stroke="#ffd23a" stroke-width="2"/>${[56, 64, 72].map(y => `<circle cx="50" cy="${y}" r="1.8" fill="#ffd23a"/>`).join("")}`, `<rect x="38" y="-2" width="24" height="18" rx="2" fill="#1d1714" stroke="${INK}" stroke-width="1.8"/><rect x="30" y="14" width="40" height="5" rx="2" fill="#1d1714"/><path d="M38 10h24" stroke="#e2402f" stroke-width="3"/>`);
+  // Level 2: „Tempo, kleine Schnecke“ – Gemüsebeet mit Farbwürfeln, geschoben werden Holzschnecken auf Salatköpfe
+  const S5 = SCHNECKE, SF = Object.values(S5.FARBEN);
+  const tB = tile("#e8f2d8", "#9cbf7a");
+  const BEET = [() => tB(S5.salatbeet()), () => tB(S5.moehren()), () => tB(S5.radieschen()), () => tB(S5.kohlrabi()), () => tB(S5.kohl()), () => tB(S5.keimlinge()), () => tB(S5.kanne), () => tB(S5.zaun), () => tB(S5.spur),
+    ...[[0, 1, 4], [2, 3, 5], [5, 0, 2], [1, 4, 3], [3, 2, 0], [4, 5, 1]].map(([a, b, c]) => () => tB(S5.wuerfel(SF[a], SF[b], SF[c])))];
+  LASSE.i5_gaertnerin = IDA5.ida("#f2c4d0", "#4a6fb3", "#3aa84a", `<path d="M38 58h24v18H38z" fill="#3aa84a" stroke="${INK}" stroke-width="1.6"/><path d="M38 58l-4-8M62 58l4-8" stroke="#3aa84a" stroke-width="3"/><g transform="translate(43 62) scale(.14)">${S5.schnecke(S5.FARBEN.pink)}</g>`,
+    `<ellipse cx="50" cy="16" rx="34" ry="7" fill="#f2d37a" stroke="${INK}" stroke-width="2.2"/><path d="M30 15q0-14 20-14t20 14z" fill="#f2d37a" stroke="${INK}" stroke-width="2.2"/><path d="M30 12h40" stroke="#3aa84a" stroke-width="3.4"/>`);
   const SPIELE = [
+    szene("Tempo, kleine Schnecke", "i5_gaertnerin", { "--bg": "#eaf6dc", "--bg-2": "#fafdf4", "--floor-a": "#8a6040", "--floor-b": "#82583a" }, boden("#8a6040", "#82583a", (x, y) => pick(x, y, 2, 4) === 0 ? `<path d="M30 70l3-10M36 72l1-12M64 40l3-9" stroke="#6fb84a" stroke-width="2.4" stroke-linecap="round"/>` : `<circle cx="${20 + pick(x, y, 3, 60)}" cy="${20 + pick(x, y, 4, 60)}" r="2" fill="#6a4428"/>`), BEET, tB),
     szene("Spieleabend", "i5_spiel", { "--bg": "#fbf1dc", "--bg-2": "#fffbf2", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" }, boden("#e3c79c", "#dcbf92"), BRETT, tH),
     szene("Kartenrunde", "i5_spiel", { "--bg": "#e2f0e8", "--bg-2": "#f6fbf8", "--floor-a": "#3f8a5a", "--floor-b": "#3a8254" }, boden("#3f8a5a", "#3a8254", (x, y) => pick(x, y, 2, 4) === 0 ? `<path d="M20 20l60 60M80 20L20 80" stroke="#ffffff" stroke-width="1" opacity=".08"/>` : ""), KARTEN, tK),
     szene("Wer war es?", "i5_spuk", { "--bg": "#2a2a52", "--bg-2": "#4a3a6a", "--floor-a": "#5a4a6a", "--floor-b": "#54446a", "--on-bg": "#e6dcff", "--on-bg-strong": "#ffffff" }, boden("#5a4a6a", "#54446a", (x, y) => pick(x, y, 2, 6) === 0 ? `<rect x="10" y="10" width="80" height="80" fill="none" stroke="#7a6a8a" stroke-width="2"/>` : ""), SPUK, tN),
     szene("Meeple-Zirkus", "i5_zirkus", { "--bg": "#fde4e4", "--bg-2": "#fff7f7", "--floor-a": "#e9c98a", "--floor-b": "#e2c080" }, boden("#e9c98a", "#e2c080", (x, y) => pick(x, y, 2, 5) === 0 ? `<circle cx="${20 + pick(x, y, 3, 60)}" cy="${20 + pick(x, y, 4, 60)}" r="2" fill="#c9a060"/>` : ""), ZIRKUS, tM, () => birdHTML())
   ];
-  const SPIELE_L = [0, 0, 1, 1, 2, 3];
+  const SPIELE_L = [1, 0, 2, 2, 3, 4];
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", PL.map((c, i) => symbol(`i5poeppel-${i}`, F.poeppel(c)) + symbol(`i5karte-${i}`, `<ellipse cx="50" cy="90" rx="26" ry="4" fill="#00000024"/><rect x="24" y="12" width="52" height="76" rx="7" fill="#ffffff" ${K1}/><rect x="28" y="16" width="44" height="68" rx="5" fill="${c}"/><ellipse cx="50" cy="50" rx="15" ry="25" fill="#ffffff" transform="rotate(30 50 50)"/><path d="M50 38l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="${c}"/>`) + symbol(`i5meeple-${i}`, F.meeple(c))).join(""));
-  const boxOf = (l) => ["i5poeppel", "i5poeppel", "i5karte", "i5karte", "i5truhe", "i5meeple"][l];
+  document.querySelector("svg defs").insertAdjacentHTML("beforeend", [...SF, "#8b5cf6", "#4fd1c5"].map((c, i) => symbol(`i5schnecke-${i}`, S5.schnecke(c))).join(""));
+  const boxOf = (l) => ["i5poeppel", "i5schnecke", "i5karte", "i5karte", "i5truhe", "i5meeple"][l];
   THEMES.i5w5 = { title: "Brettspiele", worldName: "Brettspiele", emblem: "i5meeple-0", box: "i5poeppel-0", rolls: false, squish: true, boxWord: "Spielsachen", pushWord: "Züge",
-    hint: (l) => ["Zieh jeden Pöppel auf ein Spielfeld.", "Zieh jeden Pöppel auf ein Spielfeld.", "Leg jede Karte auf einen Ablagestapel.", "Leg jede Karte auf einen Ablagestapel.", "Schieb jede Truhe in den Zauberkreis. Wer war es?", "Bring jeden Meeple in die Manege."][l] + " Alles lässt sich nur schieben, nicht ziehen.",
-    winTitle: (l) => ["Gewonnen!", "Gewonnen!", "Letzte Karte!", "Letzte Karte!", "Huhu, geschafft!", "Manege frei!"][l], winText: (m, p, l) => `${SPIELE[SPIELE_L[l]].name} geschafft! ${m} Schritte, ${p} Züge.`, confetti: PL.slice(0, 4),
+    hint: (l) => ["Zieh jeden Pöppel auf ein Spielfeld.", "Tempo, kleine Schnecke! Bring jede Schnecke zu einem Salatkopf.", "Leg jede Karte auf einen Ablagestapel.", "Leg jede Karte auf einen Ablagestapel.", "Schieb jede Truhe in den Zauberkreis. Wer war es?", "Bring jeden Meeple in die Manege."][l] + " Alles lässt sich nur schieben, nicht ziehen.",
+    winTitle: (l) => ["Gewonnen!", "Mampf, Salat!", "Letzte Karte!", "Letzte Karte!", "Huhu, geschafft!", "Manege frei!"][l], winText: (m, p, l) => `${SPIELE[SPIELE_L[l]].name} geschafft! ${m} Schritte, ${p} Züge.`, confetti: PL.slice(0, 4),
     prize: { symbol: "i5meeple-3", title: "Goldener Meeple!", text: (m) => `Welt „Brettspiele“ geschafft! Finale in ${m} Schritten.` },
     pal: { ...IDA5.PAL5, "--bg": "#fbf1dc", "--bg-2": "#fffbf2", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" },
-    target: (l) => (l === 4 ? ziel("#c9a0ff", `<circle cx="50" cy="52" r="24" fill="none" stroke="#c9a0ff" stroke-width="2"/><path d="M50 30l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#c9a0ff" opacity=".5"/>`)
+    target: (l) => (l === 1 ? ziel("#3aa84a", `<g transform="translate(50 54) scale(.62)">${["-14,4,13", "14,4,13", "0,-2,16"].map(t => { const [dx, dy, r] = t.split(",").map(Number); return `<circle cx="${dx}" cy="${dy}" r="${r}" fill="#9ad860" opacity=".75"/>`; }).join("")}</g>`)
+      : l === 4 ? ziel("#c9a0ff", `<circle cx="50" cy="52" r="24" fill="none" stroke="#c9a0ff" stroke-width="2"/><path d="M50 30l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#c9a0ff" opacity=".5"/>`)
       : l === 5 ? ziel("#e2402f", `<path d="M50 30l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#ffd23a" opacity=".6"/>`)
       : l >= 2 ? ziel("#ffffff", `<rect x="32" y="26" width="36" height="52" rx="5" fill="#ffffff" opacity=".55" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"/>`)
       : ziel("#3a2a1e", `<circle cx="50" cy="52" r="16" fill="#ffffff" opacity=".6"/>`))(),
-    scenes: SPIELE, levelScenes: SPIELE_L.map(i => SPIELE[i]), levelName: (l) => SPIELE[SPIELE_L[l]].name, levelNames: ["Klassiker", "Klassiker", "Karten", "Karten", "Wer war es?", "Zirkus"],
+    scenes: SPIELE, levelScenes: SPIELE_L.map(i => SPIELE[i]), levelName: (l) => SPIELE[SPIELE_L[l]].name, levelNames: ["Klassiker", "Schnecken", "Karten", "Karten", "Wer war es?", "Zirkus"],
     levelBox: (l) => `${boxOf(l)}-0`, boxCycle: (l) => PL.map((_, i) => `${boxOf(l)}-${i}`) };
 
   // ===================== Welt 6: Prinzessin =====================
