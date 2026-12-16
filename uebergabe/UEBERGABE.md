@@ -22,7 +22,10 @@ Commits als `Adler78hh` mit der E-Mail des Kontoinhabers.
 
 ## Wichtige Absprachen
 
-- **Lasses Welt und Lasses große Welt nicht verändern.** Ausdrücklicher Wunsch.
+- **Immer nur das Spiel bearbeiten, um das es gerade geht.** Änderungen an Idas Welt, Christians Spielen oder Lasses Spielen
+  niemals von selbst auf ein anderes Spiel übertragen. Lasses Welt (Teil 1) und Lasses große Welt (Teil 2) werden nur geändert,
+  wenn ausdrücklich darum gebeten wird. Achtung: Idas Welt wird aus Lasses Welt gebaut (`build5.py`) und übernimmt deshalb
+  Änderungen an `index.html` beim nächsten Bauen; ob Idas Welt die Änderung bekommen soll, vorher klären.
 - Antworten auf Deutsch, am Ende Screenshots und Links.
 - Wenn um Besprechen oder Warten gebeten wird: erst fragen, dann bauen.
 - Jede Person höchstens einmal pro Level an der Wand (geprüft mit `werkzeug/check2.js`).

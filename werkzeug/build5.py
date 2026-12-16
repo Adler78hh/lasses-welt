@@ -31,17 +31,21 @@ rep("if (!store.v6) {", "if (false) {")
 # ---- Startseite und Weltkarte: Grautöne, Pink und sehr dunkles Fuchsia ----
 rep('const DEFAULT_PAL = { "--bg": "#dcecff", "--bg-2": "#f3f8ff", "--ink": "#4a3728", "--muted": "#6a7fa8", "--accent": "#2a6ae0", "--accent-dark": "#1a4bae", "--soft": "#e3edff", "--edge": "#c9daf5",',
     'const DEFAULT_PAL = { "--bg": "#e4e1e4", "--bg-2": "#f7f5f7", "--ink": "#3a3439", "--muted": "#7a7178", "--accent": "#6e0f4c", "--accent-dark": "#430630", "--soft": "#f6dce8", "--edge": "#d6cbd2",')
-k = s.rindex("</style>")
+k = s.index("</style>")
 s = s[:k] + """/* Idas Welt: Startseite und Weltkarte in Grau, Pink und dunklem Fuchsia */
 html { background: #dcd8dc; }
 body[class=""] { background: radial-gradient(60% 40% at 12% 4%, #f8d3e3 0%, transparent 70%), radial-gradient(55% 40% at 95% 30%, #ffffff 0%, transparent 70%),
   radial-gradient(70% 45% at 30% 100%, #ead0dd 0%, transparent 70%), linear-gradient(#efecef, #dcd8dc); background-attachment: scroll; min-height: 100vh; }
 body[class=""] .title h1 { color: #6e0f4c; text-shadow: 0 3px 0 #f2b8d0; }
 body[class=""] .player .face { background: #f6dce8; }
-body[class=""] .world button { box-shadow: 0 6px 0 #c9bcc4, 0 10px 24px #6e0f4c1f; }
-body[class=""] .world .wname { color: #430630; }
-body[class=""] .world.current button::after { border-color: #c2187a; }
-body[class=""] .topbar h2 { color: #6e0f4c; }
+body[class=""] .world button, body.mapmode .world button { box-shadow: 0 6px 0 #c9bcc4, 0 10px 24px #6e0f4c1f; }
+body[class=""] .world .wname, body.mapmode .world .wname { color: #430630; }
+body[class=""] .world.current button::after, body.mapmode .world.current button::after { border-color: #c2187a; }
+body[class=""] .topbar h2, body.mapmode .topbar h2 { color: #6e0f4c; }
+/* Weltkarte als Landkarte in Idas Farben: graues Meer, rosa-weiße Inseln, dunkles Fuchsia an den Küsten */
+body.mapmode { --sea: #dcd6db; --sea-light: #ebe5ea; --wave: #f7f3f6; --wave-dark: #c2b6bf; --land: #fbf4f8; --land-2: #f2d3e2; --shore: #6e0f4c; --bridge: #ffffff;
+  background: radial-gradient(60% 40% at 12% 4%, #efd2e0 0%, transparent 70%), radial-gradient(55% 40% at 95% 60%, #e9e5e9 0%, transparent 70%), var(--sea); background-attachment: fixed; }
+body.mapmode::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cpath d='M10 20q6-6 12 0t12 0M70 65q6-6 12 0t12 0' fill='none' stroke='%23f7f3f6' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M78 22q5-5 10 0M22 70q5-5 10 0' fill='none' stroke='%23c2b6bf' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
 """ + s[k:]
 
 # Wolken auf der Weltkarte: rosa-graue Kontur statt Hellblau

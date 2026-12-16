@@ -610,6 +610,30 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .side svg .sl-awake { display: none; } .side svg.jubel .sl-sleep { display: none; } .side svg.jubel .sl-awake { display: inline; }
 .lv-ico { display: block; width: 64px; height: 64px; margin: -40px auto 2px; }
 .lv-ico svg { width: 100%; height: 100%; display: block; }
+/* Weltkarte als Kinder-Landkarte: blau in blau, Ozean mit Wellen, Inseln, Brücken */
+body.mapmode { --sea: #a6c9f0; --sea-light: #c2dbf7; --wave: #e2effc; --wave-dark: #86afe2; --land: #eef5fe; --land-2: #cadff7; --shore: #4f7cc0; --bridge: #f7fbff;
+  background: radial-gradient(70% 40% at 20% 10%, #b8d6f6 0%, transparent 70%), radial-gradient(60% 40% at 90% 70%, #98bfec 0%, transparent 70%), var(--sea); background-attachment: fixed; }
+body.mapmode::after { content: ""; position: fixed; inset: -40px; pointer-events: none; z-index: 0; opacity: .5; animation: mapsea 7s ease-in-out infinite alternate;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cpath d='M10 20q6-6 12 0t12 0M70 65q6-6 12 0t12 0' fill='none' stroke='%23e2effc' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M78 22q5-5 10 0M22 70q5-5 10 0' fill='none' stroke='%2386afe2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.map svg.land { position: absolute; top: 0; overflow: visible; pointer-events: none; }
+.mapwave { transform-box: fill-box; transform-origin: center; animation: mapwave 3.6s ease-in-out infinite alternate; }
+@keyframes mapwave { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+@keyframes mapsea { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+@media (prefers-reduced-motion: reduce) { .mapwave, body.mapmode::after { animation: none !important; } }
+/* Idas Welt: Startseite und Weltkarte in Grau, Pink und dunklem Fuchsia */
+html { background: #dcd8dc; }
+body[class=""] { background: radial-gradient(60% 40% at 12% 4%, #f8d3e3 0%, transparent 70%), radial-gradient(55% 40% at 95% 30%, #ffffff 0%, transparent 70%),
+  radial-gradient(70% 45% at 30% 100%, #ead0dd 0%, transparent 70%), linear-gradient(#efecef, #dcd8dc); background-attachment: scroll; min-height: 100vh; }
+body[class=""] .title h1 { color: #6e0f4c; text-shadow: 0 3px 0 #f2b8d0; }
+body[class=""] .player .face { background: #f6dce8; }
+body[class=""] .world button, body.mapmode .world button { box-shadow: 0 6px 0 #c9bcc4, 0 10px 24px #6e0f4c1f; }
+body[class=""] .world .wname, body.mapmode .world .wname { color: #430630; }
+body[class=""] .world.current button::after, body.mapmode .world.current button::after { border-color: #c2187a; }
+body[class=""] .topbar h2, body.mapmode .topbar h2 { color: #6e0f4c; }
+/* Weltkarte als Landkarte in Idas Farben: graues Meer, rosa-weiße Inseln, dunkles Fuchsia an den Küsten */
+body.mapmode { --sea: #dcd6db; --sea-light: #ebe5ea; --wave: #f7f3f6; --wave-dark: #c2b6bf; --land: #fbf4f8; --land-2: #f2d3e2; --shore: #6e0f4c; --bridge: #ffffff;
+  background: radial-gradient(60% 40% at 12% 4%, #efd2e0 0%, transparent 70%), radial-gradient(55% 40% at 95% 60%, #e9e5e9 0%, transparent 70%), var(--sea); background-attachment: fixed; }
+body.mapmode::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cpath d='M10 20q6-6 12 0t12 0M70 65q6-6 12 0t12 0' fill='none' stroke='%23f7f3f6' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M78 22q5-5 10 0M22 70q5-5 10 0' fill='none' stroke='%23c2b6bf' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
 </style>
 
 <!-- Gemeinsame Verläufe und Symbole -->
@@ -3769,16 +3793,6 @@ document.head.insertAdjacentHTML("beforeend", `<style>
   @keyframes burst { 0% { transform: scale(.55); opacity: .45; } 55% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.08); opacity: .45; } }
   .sparkler { animation: twinkle2 .6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   @media (prefers-reduced-motion: reduce) { .snow, .burst, .sparkler { animation: none !important; } .snow { display: none; } }
-/* Idas Welt: Startseite und Weltkarte in Grau, Pink und dunklem Fuchsia */
-html { background: #dcd8dc; }
-body[class=""] { background: radial-gradient(60% 40% at 12% 4%, #f8d3e3 0%, transparent 70%), radial-gradient(55% 40% at 95% 30%, #ffffff 0%, transparent 70%),
-  radial-gradient(70% 45% at 30% 100%, #ead0dd 0%, transparent 70%), linear-gradient(#efecef, #dcd8dc); background-attachment: scroll; min-height: 100vh; }
-body[class=""] .title h1 { color: #6e0f4c; text-shadow: 0 3px 0 #f2b8d0; }
-body[class=""] .player .face { background: #f6dce8; }
-body[class=""] .world button { box-shadow: 0 6px 0 #c9bcc4, 0 10px 24px #6e0f4c1f; }
-body[class=""] .world .wname { color: #430630; }
-body[class=""] .world.current button::after { border-color: #c2187a; }
-body[class=""] .topbar h2 { color: #6e0f4c; }
 </style>`);
 const snowHTML = () => Array.from({ length: 14 }, (_, i) => `<span class="snow" style="left:${(i * 37) % 100}%;--dur:${8 + (i % 5)}s;--delay:${-i * .9}s;transform:scale(${.5 + (i % 3) * .3})"></span>`).join("");
 
@@ -5595,7 +5609,7 @@ function show(name) {
   screen = name;
   for (const [k, id] of Object.entries(screens)) document.getElementById(id).hidden = k !== name;
   if (name === "players") { applyPal(DEFAULT_PAL); renderPlayers(); }
-  if (name === "map") { applyPal(DEFAULT_PAL); renderMap(); }
+  if (name === "map") { applyPal(DEFAULT_PAL, "mapmode"); renderMap(); }
   if (name === "toolbox") { applyPal(DEFAULT_PAL, "kitmode"); renderToolbox(); }
   if (name === "editor") { applyPal(DEFAULT_PAL, "kitmode"); renderEditor(); }
   if (name === "levels") { const th = THEMES[WORLDS[curWorld].theme]; applyPal(th.pal, "theme-" + WORLDS[curWorld].theme); renderLevels(); }
@@ -5645,6 +5659,67 @@ document.getElementById("add-form").addEventListener("submit", (e) => {
 // Weltkarte: Inseln im Zickzack, verbunden durch eine gestrichelte Linie
 const MAP_X = [28, 72, 34, 70, 26, 66, 32, 74, 30, 64, 50];
 const ROW = 150;
+// ---------- Weltkarte als Kinder-Landkarte: Ozean mit Wellen, Inseln und Landmassen unter den Welten, Brücken, Schiff und Auto ----------
+// Alles in einer Farbfamilie; die Töne kommen aus CSS-Variablen (--sea, --sea-light, --wave, --wave-dark, --land, --land-2, --shore, --bridge).
+// Welten in MAP_GROUPS liegen auf einer gemeinsamen Landmasse (Index in der Reihenfolge der Karte), alle anderen auf eigenen Inseln.
+const MAP_GROUPS = [[0, 1], [5, 6], [7, 8, 9]];
+function mapLand(pts, H, W) {
+  const rnd = (i, k) => { let h = (i * 7919 + k * 104729 + 17) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return (h % 10000) / 10000; };
+  const C = pts.map(([x, y]) => [x / 100 * W, y + 14]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const grp = (i) => MAP_GROUPS.findIndex(g => g.includes(i) && g.some(j => j !== i && j < pts.length));
+  // geschlossene, weiche Kurve durch Punkte (Catmull-Rom)
+  const smooth = (P) => { const n = P.length; let d = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+    for (let i = 0; i < n; i++) { const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
+      d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+    return d + "z"; };
+  const blob = (i, s = 1) => { const [cx, cy] = C[i]; const n = 16;
+    return smooth(Array.from({ length: n }, (_, k) => { const a = k / n * Math.PI * 2, r = (60 + 9 * rnd(i, k)) * s; return [cx + Math.cos(a) * r * 1.5, cy + Math.sin(a) * r * 1.02]; })); };
+  const seg = (i) => { const [x0, y0] = C[i], [x1, y1] = C[i + 1]; return `M${x0.toFixed(1)} ${y0.toFixed(1)}C${x0.toFixed(1)} ${(y0 + ROW / 2).toFixed(1)} ${x1.toFixed(1)} ${(y1 - ROW / 2).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  const links = [], brücken = [];
+  for (let i = 0; i + 1 < C.length; i++) (grp(i) >= 0 && grp(i) === grp(i + 1) ? links : brücken).push(i);
+  const blobs = C.map((_, i) => blob(i));
+  // Brandung, Brücken, Küste, Land
+  let s = `<g class="surf">${blobs.map(d => `<path d="${d}" fill="var(--sea-light)" stroke="var(--sea-light)" stroke-width="16" stroke-linejoin="round"/>`).join("")}
+    ${links.map(i => `<path d="${seg(i)}" fill="none" stroke="var(--sea-light)" stroke-width="136" stroke-linecap="round"/>`).join("")}
+    ${C.map((_, i) => `<path d="${blob(i, 1.16)}" fill="none" stroke="var(--wave)" stroke-width="2" stroke-dasharray="6 9" stroke-linecap="round"/>`).join("")}</g>`;
+  s += brücken.map(i => `<path id="mapbr${i}" d="${seg(i)}" fill="none" stroke="var(--shore)" stroke-width="24"/><path d="${seg(i)}" fill="none" stroke="var(--bridge)" stroke-width="18"/>
+    <path d="${seg(i)}" fill="none" stroke="var(--land-2)" stroke-width="18" stroke-dasharray="2.4 7"/><path d="${seg(i)}" fill="none" stroke="var(--shore)" stroke-width="1.6" stroke-dasharray="1 0" opacity=".25"/>`).join("");
+  s += `<g>${blobs.map(d => `<path d="${d}" fill="var(--shore)" stroke="var(--shore)" stroke-width="7" stroke-linejoin="round"/>`).join("")}${links.map(i => `<path d="${seg(i)}" fill="none" stroke="var(--shore)" stroke-width="128" stroke-linecap="round"/>`).join("")}
+    ${blobs.map(d => `<path d="${d}" fill="var(--land)"/>`).join("")}${links.map(i => `<path d="${seg(i)}" fill="none" stroke="var(--land)" stroke-width="121" stroke-linecap="round"/>`).join("")}</g>`;
+  // Höhenlinien und kleine Landschaftszeichen (nicht unter Knopf und Namen)
+  s += `<g fill="none" stroke="var(--land-2)" stroke-width="2" stroke-linecap="round">${C.map((_, i) => `<path d="${blob(i, .82)}" stroke-dasharray="1 6"/>`).join("")}</g>`;
+  const zeichen = [
+    (x, y) => `<path d="M${x} ${y + 8}v-6" stroke="var(--shore)" stroke-width="2"/><circle cx="${x}" cy="${y - 2}" r="6" fill="var(--land-2)" stroke="var(--shore)" stroke-width="1.4"/>`,
+    (x, y) => `<path d="M${x - 10} ${y + 6}q5-12 10-12t10 12" fill="var(--land-2)" stroke="var(--shore)" stroke-width="1.4"/><path d="M${x - 2} ${y - 3}l2-3 2 3" fill="none" stroke="var(--land)" stroke-width="1.4"/>`,
+    (x, y) => `<path d="M${x - 6} ${y + 6}v-8l6-5 6 5v8z" fill="var(--land)" stroke="var(--shore)" stroke-width="1.4"/><rect x="${x - 1.6}" y="${y + 1}" width="3.2" height="5" fill="var(--shore)"/>`,
+    (x, y) => `<path d="M${x - 6} ${y}l2-5M${x} ${y}l0-6M${x + 6} ${y}l-2-5" stroke="var(--shore)" stroke-width="1.4" opacity=".7"/>`,
+    (x, y) => `<path d="M${x} ${y + 8}v-4" stroke="var(--shore)" stroke-width="2"/><path d="M${x - 6} ${y + 4}l6-14 6 14z" fill="var(--land-2)" stroke="var(--shore)" stroke-width="1.4"/>`
+  ];
+  C.forEach(([cx, cy], i) => { for (let k = 0; k < 5; k++) { let a = (k / 5 + rnd(i, 40 + k) * .15) * Math.PI * 2; const deg = (a * 180 / Math.PI) % 360;
+      if (deg > 50 && deg < 130) a += Math.PI; const r = 46 + 4 * rnd(i, 50 + k);
+      s += zeichen[Math.floor(rnd(i, 60 + k) * zeichen.length)]((cx + Math.cos(a) * r * 1.5).toFixed(1), (cy + Math.sin(a) * r * .95).toFixed(1)); } });
+  // Wellen im offenen Meer (weg von den Inseln)
+  const nah = (x, y, d) => C.some(([cx, cy]) => Math.hypot((x - cx) / 1.5, (y - cy) / 1.02) < d) || links.some(i => { const a = C[i], b = C[i + 1]; return Math.abs(x - (a[0] + b[0]) / 2) < 90 && y > a[1] && y < b[1]; });
+  let w = "";
+  for (let y = 30; y < H; y += 46) for (let x = -50 + (y / 46 % 2) * 34; x < W + 50; x += 68) {
+    const jx = x + (rnd(x | 0, y | 0) - .5) * 24, jy = y + (rnd(y | 0, x | 0) - .5) * 14;
+    if (nah(jx, jy, 80)) continue;
+    w += `<path class="mapwave" style="animation-delay:${(-rnd(jx | 0, 3) * 4).toFixed(2)}s" d="M${(jx - 12).toFixed(1)} ${jy.toFixed(1)}q6-6 12 0t12 0" fill="none" stroke="${rnd(jx | 0, 7) < .5 ? "var(--wave)" : "var(--wave-dark)"}" stroke-width="2.4" stroke-linecap="round"/>`; }
+  s = `<g>${w}</g>` + s;
+  // Windrose
+  s += `<g transform="translate(${W - 16} ${H - 40})" opacity=".8"><circle r="18" fill="var(--sea-light)" stroke="var(--shore)" stroke-width="1.4"/><path d="M0-15l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="var(--land)" stroke="var(--shore)" stroke-width="1.4"/><path d="M0-15l4 11h-8z" fill="var(--shore)"/></g>`;
+  // Schiff über den Ozean (zwischen zwei Inselreihen) und Auto über eine Brücke
+  const schiffY = C.length > 2 ? (C[1][1] + C[2][1]) / 2 + 10 : H / 2;
+  const schiff = `<g><path d="M-14 0h28l-6 8h-16z" fill="var(--land)" stroke="var(--shore)" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 0v-20" stroke="var(--shore)" stroke-width="1.6"/><path d="M1-19l11 16H1z" fill="var(--bridge)" stroke="var(--shore)" stroke-width="1.4" stroke-linejoin="round"/><path d="M-1-17l-9 14h9z" fill="var(--land-2)" stroke="var(--shore)" stroke-width="1.4" stroke-linejoin="round"/><path d="M-20 10q5-3 10 0t10 0" fill="none" stroke="var(--wave)" stroke-width="1.6"/></g>`;
+  s += `<path id="mapship" d="M${-60} ${schiffY.toFixed(1)}C${W * .3} ${(schiffY - 24).toFixed(1)} ${W * .7} ${(schiffY + 24).toFixed(1)} ${W + 60} ${schiffY.toFixed(1)}" fill="none"/>`;
+  s += still ? `<g transform="translate(${(W * .5).toFixed(1)} ${schiffY.toFixed(1)})">${schiff}</g>` : `<g>${schiff}<animateMotion dur="38s" repeatCount="indefinite"><mpath href="#mapship"/></animateMotion></g>`;
+  const auto = `<g><rect x="-8" y="-5" width="16" height="9" rx="3" fill="var(--bridge)" stroke="var(--shore)" stroke-width="1.4"/><path d="M-4-5l2-4h5l2 4" fill="var(--land-2)" stroke="var(--shore)" stroke-width="1.2"/><circle cx="-4" cy="4.4" r="2.2" fill="var(--shore)"/><circle cx="4" cy="4.4" r="2.2" fill="var(--shore)"/></g>`;
+  if (brücken.length && !still) { const b = brücken[0];
+    s += `<g opacity="0">${auto}<animateMotion dur="12s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="linear"><mpath href="#mapbr${b}"/></animateMotion><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.04;.42;.46;1"/></g>`; }
+  const pad = 70;
+  return `<svg class="land" viewBox="${-pad} 0 ${W + 2 * pad} ${H}" style="left:${-pad}px;width:${W + 2 * pad}px;height:${H}px" aria-hidden="true">${s}</svg>`;
+}
 function renderMap() {
   const p = P();
   document.getElementById("map-title").innerHTML = `${esc(p.name)}<small>${totalSolved(p)} von ${TOTAL} Leveln geschafft</small>`;
@@ -5662,7 +5737,7 @@ function renderMap() {
   const open = shown.map((_, i) => worldOpen(p, i));
   const lastOpen = open.lastIndexOf(true);
   const reveal = lastOpen > 0 && (p.seen || 1) < lastOpen + 1;
-  map.innerHTML = `
+  map.innerHTML = mapLand(pts, H, map.clientWidth || 400) + `
     <svg class="route" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">
       <path d="${d}" fill="none" stroke="var(--edge)" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
       <path d="${d}" fill="none" stroke="var(--card)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
@@ -7605,6 +7680,8 @@ document.getElementById("ed-name").addEventListener("input", (e) => { if (edLeve
 document.getElementById("ed-test").addEventListener("click", () => { save(); testLevel(edLevel, "editor"); });
 document.getElementById("ed-publish").addEventListener("click", () => { save(); publishLevel(edLevel); });
 window.addEventListener("resize", () => { if (screen === "editor" && edLevel) drawEdBoard(); });
+// Weltkarte bei geänderter Breite neu zeichnen (Inseln liegen in Pixeln unter den Welten)
+{ let mw = 0; window.addEventListener("resize", () => { const m = document.getElementById("map"); if (screen === "map" && m && m.clientWidth !== mw) { mw = m.clientWidth; renderMap(); } }); }
 // Kürzeste Lösungen aller Level (klein = laufen, groß = schieben), für das Lösungsbuch im Cheat-Profil
 const LOESUNGEN_N = {"I-44": "R", "I-2": "rddLruulDuullddR", "I-21": "dllUdlUluurDRddlU", "I-31": "DuRurDDrddlluUluR", "I-40": "UdlluRuurrdDuLDuulDD", "I-30": "uluurDldddrrUruuLLulD", "II-10": "dllUdrruLuulldDuRDuurDD", "I-56": "uulLulldRurDrddllURuulD", "I-4": "ullDLdRuurrdLLrrddlUruL", "I-17": "drDullDRddrruLUddlUUddlUU", "I-5": "LuRllDrdRdrruuLLdlUddlluR", "I-52": "ddLruulDlDRllddrUluRddRdrU", "I-7": "uUlluurRDDlUdlddrUdrrUruuL", "II-2": "rdLulldddrrUUruLdddlluuRUrD", "III-91": "luRurrdLulDlddRdrruLULuurrdL", "III-92": "UrDrddlUruLLrddrrruuululullD", "II-14": "rRlddrUrULdlluururDDrdLurruLL", "I-25": "urrdLulluurDldRlddrUrruuLLulD", "II-49": "uruUULulldRDDRddlUrrruuluLuurD", "I-9": "urrDulldRdRluurDrDDlUruLdlUruL", "I-34": "drUdrrURlLuurDldRdllluRluRRurD", "III-90": "luurDrDLrrddlUruLullDlddrURUrrdL", "II-9": "ulllddrRlluurrDrDLuullddddrrUdrU", "III-49": "LULuurDDlLDlluRdddrUrUUrrdLuuulD", "III-68": "dddrruUrUrruullDDDlddrUdllluuuurR", "III-35": "ulLUUrDlllURlluurrDDldRRddrruuLuL", "I-1": "dlUrrrdLullddrUluRuulDrddrruLdlUU", "I-28": "rDulldRddrruLdlUUluurrdDldRuuulDD", "II-25": "ululuurDuurrdLrrddlUddllluurDRddlU", "III-4": "llddrRlluurrDrDLrDDLUddlluRdrdrUUU", "I-51": "rddllulURuLdlluurDldRRurDlddrrruuL", "III-95": "drDDLdRllluRRUruulDDrrdrddlUlUdrruL", "I-24": "ullDDlddrruLuuurrdLulDDDullddrRuulD", "I-32": "ullDullddrUrurrdLLLddrUluRuulDrrrdL", "I-103": "ulLulDrrrddllULrdddlluRdrUlURuUlDDD", "I-15": "DrdddllUUddrruuLuLLLdlluRRRRDrrddllUU", "I-38": "llluuurrrdDuurrrrddllLrrrddlllULLrURR", "I-67": "uurrdDrdLuuullddRRdrrddllUlURuuullddR", "I-53": "lUluuRurrDrddLUUdddlluUURldddrruLdlUU", "III-62": "ruuuLulldRdRRddlUruurrdLulDuLulldRRldR", "III-93": "llLURuulDDrdrruLdlUluurDldlDRllddrUluR", "III-102": "ruuuLulldRdRRddlUruurrdLulDuLulldRRldR", "II-11": "drdrruLruulDLrrddllUlURddrruLLrruulDrdL", "III-67": "urRdRluurDDullldddrrUUddlluuurRurrrddLL", "II-8": "rdLLdddrruLUluRdddlUruuullldRRurDDuurrdL", "II-15": "ulDrdLdlluURlluurDldRddrruruulDLLddrUdrU", "II-17": "ullDDuurrddLdddlluuRlddrruLuUrDuruullDDD", "II-71": "uLdlUUlulDlddrURuulDrrrUruulDDLLuRlulldR", "III-89": "lddrUrUUdLdlluurRuurrdLulDDDrUluurrdLulD", "II-51": "rRRuuuuLDlluRRdrddrrdLulLdlluRRUruLulldRR", "I-3": "ruuLLLulDrrrrddlUruLLLddllluurRDrdLuuurDD", "I-19": "urrDDDlddrUUUUruLLLdRurDDDlddrUUUUlllluRR", "I-26": "drddlUdrddlUUlldRurrddlUruLruuulldRDuurDD", "I-33": "ulLrrddlLUdLuluurDldDrrrruulLLrddlluUrrdL", "II-28": "uLrddlULUlldRRuRDrruLLLdrrddlUUrurruullllD", "III-94": "dlLURdrruulDrdLullluurDldRddlUUruulldRurDD", "III-100": "rruullDurrdddlllluuRDRdrruuullDldldRRluurD", "II-1": "dllUdrruLLUluurDDlDRdrruLdldlUUUrDldRuuuulDD", "I-58": "luluurDRDulldRddrruruuLLLdddrruLUddlUrrruulL", "II-90": "DuulUddldRddrruUdLdlUUUruUlDrrruLuullDDuRurDD"};
 const LOESUNGEN = new Proxy({}, { get: (_, k) => { const [w, l] = String(k).split("-").map(Number), lv = WORLDS[w] && WORLDS[w].levels[l]; return lv ? LOESUNGEN_N[lv.n] : undefined; } });
