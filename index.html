@@ -611,10 +611,10 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .lv-ico { display: block; width: 64px; height: 64px; margin: -40px auto 2px; }
 .lv-ico svg { width: 100%; height: 100%; display: block; }
 /* Weltkarte als Kinder-Landkarte: blau in blau, Ozean mit Wellen, Inseln, Brücken */
-body.mapmode { --sea: #a6c9f0; --sea-light: #c2dbf7; --wave: #e2effc; --wave-dark: #86afe2; --land: #eef5fe; --land-2: #cadff7; --shore: #4f7cc0; --bridge: #f7fbff;
+body.mapmode { --sea: #a6c9f0; --sea-light: #b4d2f4; --wave: #c6ddf8; --wave-dark: #94bbe8; --land: #cfe2f8; --land-2: #bcd5f3; --shore: #86ace0; --bridge: #dbe9fa;
   background: radial-gradient(70% 40% at 20% 10%, #b8d6f6 0%, transparent 70%), radial-gradient(60% 40% at 90% 70%, #98bfec 0%, transparent 70%), var(--sea); background-attachment: fixed; }
 body.mapmode::after { content: ""; position: fixed; inset: -40px; pointer-events: none; z-index: 0; opacity: .5; animation: mapsea 7s ease-in-out infinite alternate;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cpath d='M10 20q6-6 12 0t12 0M70 65q6-6 12 0t12 0' fill='none' stroke='%23e2effc' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M78 22q5-5 10 0M22 70q5-5 10 0' fill='none' stroke='%2386afe2' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cpath d='M10 20q6-6 12 0t12 0M70 65q6-6 12 0t12 0' fill='none' stroke='%23c6ddf8' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M78 22q5-5 10 0M22 70q5-5 10 0' fill='none' stroke='%2394bbe8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .map svg.land { position: absolute; top: 0; overflow: visible; pointer-events: none; }
 .mapwave { transform-box: fill-box; transform-origin: center; animation: mapwave 3.6s ease-in-out infinite alternate; }
 @keyframes mapwave { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
