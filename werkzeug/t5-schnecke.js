@@ -3,7 +3,8 @@
 // weiße Farbwürfel mit farbigen Seiten, Wände aus dem Gemüsebeet.
 const SCHNECKE = (() => {
   const K = `stroke="#3a2a1e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`, K1 = `stroke="#3a2a1e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
-  const FARBEN = { pink: "#e8408a", gruen: "#3aa84a", orange: "#f08a1a", rot: "#d8262e", blau: "#2a5fc8", gelb: "#f5c518" };
+  // kräftig, aber gebrochen: Fuchsia, Moos, Kürbis, Burgund, Petrol, Senf
+  const FARBEN = { pink: "#c2387a", gruen: "#6f7f2e", orange: "#d4711f", rot: "#8e1f30", blau: "#1f6b78", gelb: "#c9a227" };
   const hell = (c, k = 28) => `color-mix(in srgb, ${c} ${100 - k}%, #fff)`, dunkel = (c, k = 32) => `color-mix(in srgb, ${c} ${100 - k}%, #000)`;
   // Umriss der Holzschnecke (Seitenansicht, Kopf rechts)
   const FORM = "M12 80Q6 80 6 74Q6 68 14 68L20 68C16 62 16 56 18 48C22 28 34 18 48 18C64 18 74 30 74 46C74 52 73 56 71 60L76 60L76 36C76 28 80 24 85 24C90 24 94 28 94 36L94 70C94 76 90 80 84 80Z";

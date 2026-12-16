@@ -33,7 +33,7 @@
   // Idas Kinderzimmer: der Bauklotz auf der Weltkarte in Rosa statt Blau
   WORLDS.forEach((W, i) => { if (W.theme !== "familie") return; const T = THEMES.familie, sym = document.getElementById(T.mapIcon || T.box); if (!sym) return;
     document.querySelector("svg defs").insertAdjacentHTML("beforeend", sym.outerHTML.replace(/^<symbol id="[^"]+"/, `<symbol id="i5weltsym-${i}"`)
-      .replace("#05608c", "#c8609a").replace("#078bc9", "#f28dbb"));
+      .replace("#134650", "#c8609a").replace("#1f6b78", "#f28dbb"));
     T.mapIcon = `i5weltsym-${i}`; });
 
   // ---------- Startbild: Ida ----------

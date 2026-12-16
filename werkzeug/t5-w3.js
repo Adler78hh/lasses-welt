@@ -4,7 +4,7 @@
 // Geschoben werden Dino-Eier in acht Farben in die Nester. Ida ist Dino-Forscherin.
 {
   const K = `stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`, K1 = `stroke="${INK}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
-  const PL = ["#e2402f", "#2b5fd9", "#3fae4a", "#ffd23a", "#8b5cf6", "#ff8a1a", "#ff5fa2", "#4fd1c5"];
+  const PL = ["#c2387a", "#1f6b78", "#6f7f2e", "#d4711f", "#6e2a5a", "#8e1f30", "#c9a227", "#4f6d8f"]; // Fuchsia, Petrol, Moos, Kürbis, Brombeere, Burgund, Senf, Taubenblau
   const eye = (x, y, zu) => zu ? `<path d="M${x - 3} ${y}q3 3 6 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>` : `<circle cx="${x}" cy="${y}" r="2.6" fill="${INK}"/><circle cx="${x + .9}" cy="${y - .9}" r=".9" fill="#ffffff"/>`;
 
   // ---------- Triceratops: grün mit orangem Nackenschild, drei Hörner, Schnabel ----------

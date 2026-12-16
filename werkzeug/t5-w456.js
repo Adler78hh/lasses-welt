@@ -1,7 +1,7 @@
 // ---------- Idas Welt, Welten 4–6: Helden, Brettspiele, Prinzessin (Zeichenstil von Lasses Welt) ----------
 {
   const K = `stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`, K1 = `stroke="${INK}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
-  const PL = ["#e2402f", "#2b5fd9", "#3fae4a", "#ffd23a", "#8b5cf6", "#ff8a1a", "#ff5fa2", "#4fd1c5"];
+  const PL = ["#c2387a", "#1f6b78", "#6f7f2e", "#d4711f", "#6e2a5a", "#8e1f30", "#c9a227", "#4f6d8f"]; // Fuchsia, Petrol, Moos, Kürbis, Brombeere, Burgund, Senf, Taubenblau
   const tile = (top, side, s = .92) => (inner) => svgT(`${pad(top, side)}<g transform="translate(${50 - 50 * s} ${48 - 50 * s}) scale(${s})">${inner}</g>`);
   const fz = (fns) => fns.map(f => typeof f === "function" ? f : () => f);
   const boden = (a, b, extra = () => "") => (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? a : b}"/>${extra(x, y)}`);
@@ -109,7 +109,7 @@ const HELI = (() => {
   THEMES.i5w4 = { title: "Helden", worldName: "Helden", emblem: "i5knochen-1", box: "i5knochen-0", rolls: false, squish: true, boxWord: "Knochen", pushWord: "Schübe",
     hint: "Bring jeden Knochen zu einem Napf. Knochen lassen sich nur schieben, nicht ziehen.",
     winTitle: (l) => l < 3 ? "Einsatz erfüllt!" : "Wuff wuff!", winText: (m, p, l) => `${HELDEN[l].name} geschafft! ${m} Schritte, ${p} Schübe.`, confetti: ["#d8202a", "#2f5cc8", "#ffd200", "#6f86a6"],
-    prize: { symbol: "i5knochen-3", title: "Heldenmedaille!", text: (m) => `Welt „Helden“ geschafft! Finale in ${m} Schritten.` },
+    prize: { symbol: "i5knochen-6", title: "Heldenmedaille!", text: (m) => `Welt „Helden“ geschafft! Finale in ${m} Schritten.` },
     pal: { ...IDA5.PAL5, "--bg": "#fbe6dc", "--bg-2": "#fff8f4", "--floor-a": "#cfc8c2", "--floor-b": "#c7c0ba" },
     target: ziel("#8a5a2b", `<ellipse cx="50" cy="62" rx="26" ry="10" fill="#9aa3b1" opacity=".5"/><ellipse cx="50" cy="58" rx="20" ry="6" fill="#c9cdd6" opacity=".6"/>`),
     scenes: HELDEN, levelScenes: HELDEN, levelName: (l) => HELDEN[l].name, levelNames: ["Feuerwehr", "Polizei", "Rettung", "Blaue Hunde", "Blaue Hunde", "Hubschrauber"],
@@ -158,14 +158,14 @@ const HELI = (() => {
   ];
   const SPIELE_L = [1, 0, 2, 3, 4, 5];
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", PL.map((c, i) => symbol(`i5poeppel-${i}`, F.poeppel(c)) + symbol(`i5karte-${i}`, `<ellipse cx="50" cy="90" rx="26" ry="4" fill="#00000024"/><rect x="24" y="12" width="52" height="76" rx="7" fill="#ffffff" ${K1}/><rect x="28" y="16" width="44" height="68" rx="5" fill="${c}"/><ellipse cx="50" cy="50" rx="15" ry="25" fill="#ffffff" transform="rotate(30 50 50)"/><path d="M50 38l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="${c}"/>`) + symbol(`i5meeple-${i}`, F.meeple(c))).join(""));
-  document.querySelector("svg defs").insertAdjacentHTML("beforeend", [...SF, "#8b5cf6", "#4fd1c5"].map((c, i) => symbol(`i5schnecke-${i}`, S5.schnecke(c))).join(""));
+  document.querySelector("svg defs").insertAdjacentHTML("beforeend", [...SF, "#6e2a5a", "#4f6d8f"].map((c, i) => symbol(`i5schnecke-${i}`, S5.schnecke(c))).join(""));
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", KF.PUNKTE.map((c, i) => symbol(`i5kaefer-${i}`, KF.kaefer(i))).join(""));
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", PL.map((c, i) => symbol(`i5geist-${i}`, HB.geist(c))).join(""));
   const boxOf = (l) => ["i5poeppel", "i5schnecke", "i5kaefer", "i5geist", "i5truhe", "i5meeple"][l];
   THEMES.i5w5 = { title: "Brettspiele", worldName: "Brettspiele", emblem: "i5meeple-0", box: "i5poeppel-0", rolls: false, squish: true, boxWord: "Spielsachen", pushWord: "Züge",
     hint: (l) => ["Zieh jeden Pöppel auf ein Spielfeld.", "Tempo, kleine Schnecke! Bring jede Schnecke zu einem Salatkopf.", "Maskenball! Bring jeden Käfer an seinen Platz am gedeckten Blatt.", "Schnappt den Geist! Schieb jeden Geist auf einen Spielchip.", "Schieb jede Truhe in den Zauberkreis. Wer war es?", "Bring jeden Meeple in die Manege."][l] + " Alles lässt sich nur schieben, nicht ziehen.",
     winTitle: (l) => ["Gewonnen!", "Mampf, Salat!", "Auf zum Ball!", "Geschnappt!", "Huhu, geschafft!", "Manege frei!"][l], winText: (m, p, l) => `${SPIELE[SPIELE_L[l]].name} geschafft! ${m} Schritte, ${p} Züge.`, confetti: PL.slice(0, 4),
-    prize: { symbol: "i5meeple-3", title: "Goldener Meeple!", text: (m) => `Welt „Brettspiele“ geschafft! Finale in ${m} Schritten.` },
+    prize: { symbol: "i5meeple-6", title: "Goldener Meeple!", text: (m) => `Welt „Brettspiele“ geschafft! Finale in ${m} Schritten.` },
     pal: { ...IDA5.PAL5, "--bg": "#fbf1dc", "--bg-2": "#fffbf2", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" },
     target: (l) => (l === 2 ? ziel("#3aa84a", `<path d="M22 54q28-22 56 0-28 22-56 0z" fill="#9ad860" opacity=".8"/><path d="M22 54h56" stroke="#5aa83a" stroke-width="1.4"/><ellipse cx="50" cy="52" rx="8" ry="4.4" fill="#ffffff" opacity=".9"/>`)
       : l === 1 ? ziel("#3aa84a", `<g transform="translate(50 54) scale(.62)">${["-14,4,13", "14,4,13", "0,-2,16"].map(t => { const [dx, dy, r] = t.split(",").map(Number); return `<circle cx="${dx}" cy="${dy}" r="${r}" fill="#9ad860" opacity=".75"/>`; }).join("")}</g>`)

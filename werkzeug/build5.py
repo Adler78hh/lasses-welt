@@ -56,6 +56,13 @@ s = s[:a] + s[a:b].replace("#c7d6ee", "#d9bccb").replace("#eef4ff", "#f8e8ef") +
 a = s.index('<symbol id="werkzeugkoffer"'); b = s.index("</symbol>", a)
 s = s[:a] + s[a:b].replace("#e2402f", "#b86b7e").replace("#f2604a", "#c98393") + s[b:]
 
+# Buchstaben-Klötze I, D, A im Kinderzimmer: kräftig, aber gebrochen (Petrol, Fuchsia, Moos, Kürbis)
+a = s.index('<symbol id="klotz-I"'); b = s.index("</symbol>", s.index('<symbol id="klotz-I2"'))
+k = s[a:b]
+for x, y in [("#078bc9", "#1f6b78"), ("#05608c", "#134650"), ("#c870a0", "#c2387a"), ("#8f4a72", "#8a2356"), ("#bbe90b", "#6f7f2e"), ("#86a808", "#4a561c"), ("#ffa70b", "#d4711f"), ("#c27a00", "#9a4f12")]:
+    k = k.replace(x, y)
+s = s[:a] + k + s[b:]
+
 # ---- Level: 10 Welten mit je 6 Leveln, kein Einstiegslevel von Lasse, kein Bonus-Garten ----
 i = s.index("const WORLD_LEVELS = "); j = s.index("\n", i)
 s = s[:i] + "const WORLD_LEVELS = " + json.dumps([[{"n": l["n"], "m": l["m"]} for l in LV[w * 6:w * 6 + 6]] for w in range(10)], ensure_ascii=False) + ";" + s[j:]

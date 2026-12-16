@@ -139,3 +139,9 @@ Welten 7–9 direkt aus Lasses Welt (Themen `lego`, `pokemon`, `familie` werden 
 
 - Download-Seite enthält noch die alte Fassung von Idas Welt (vor Duplo, Monster, Kinderzimmer).
 
+
+### Farbregel Idas Welt (geschobene Gegenstände)
+Kräftig, aber gebrochen, keine reinen Grundfarben. Palette `PL` in t5.js, t5-w12.js, t5-w3.js, t5-w456.js, t5-ohana.js:
+Fuchsia #c2387a, Petrol #1f6b78, Moos #6f7f2e, Kürbis #d4711f, Brombeere #6e2a5a, Burgund #8e1f30, Senf #c9a227, Taubenblau #4f6d8f.
+Ebenso Tempo-Schnecken und ihre Würfel (`SCHNECKE.FARBEN`), Duplo-Steine (`boxColors` in t5-lasse.js) und die Klötze I, D, A (build5.py).
+Ausnahmen mit Absicht: Käfer (rot wie im Spiel), Gespenster (weiß), Taschenmonster-Bälle (Lasses), Hamster (Pastell), Garten (Pink), Weihnachten (Silber/Altrosa).

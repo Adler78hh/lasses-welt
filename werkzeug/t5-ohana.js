@@ -41,7 +41,7 @@ const OHANA = (() => {
   return { alien, hibiskus, lei, palme, surfbrett, wellen, honu, ananas, kokos, tiki, ukulele, luau, ohanaHerz, freunde, ufo, planet, vulkan, sternenhimmel };
 })();
 {
-  const O = OHANA, PL = ["#e2402f", "#2b5fd9", "#3fae4a", "#ffd23a", "#8b5cf6", "#ff8a1a", "#ff5fa2", "#4fd1c5"];
+  const O = OHANA, PL = ["#c2387a", "#1f6b78", "#6f7f2e", "#d4711f", "#6e2a5a", "#8e1f30", "#c9a227", "#4f6d8f"]; // Fuchsia, Petrol, Moos, Kürbis, Brombeere, Burgund, Senf, Taubenblau
   const tile = (top, side) => (inner) => svgT(`${pad(top, side)}<g transform="translate(4 4) scale(.92)">${inner}</g>`);
   const tS = tile("#fff4dc", "#e2c48a"), tH = tile("#f6ead8", "#c9a47a"), tN = tile("#3a3a6a", "#22224a");
   const alienTile = (t, c, o, id) => () => asPerson(t(O.alien(c, o)), id);
@@ -61,11 +61,11 @@ const OHANA = (() => {
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", PL.map((c, i) => `<symbol id="i5hibiskus-${i}" viewBox="0 0 100 100" overflow="visible"><ellipse cx="50" cy="86" rx="26" ry="5" fill="#00000022"/>${O.hibiskus(c, 50, 52, 1.5)}</symbol>`).join(""));
   const ziel = () => `<svg viewBox="0 0 100 100"><ellipse class="glow" cx="50" cy="52" rx="38" ry="34" fill="#fff3b0"/><g opacity=".75">${O.lei(50, 52, 28)}</g><g class="fx" fill="#ffd23a"><path d="M12 8l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><path d="M86 4l2.5 5.5 6 .8-4.3 4 1 6-5.2-3-5.2 3 1-6-4.3-4 6-.8z"/></g></svg>`;
   const L = [0, 0, 1, 1, 2, 2];
-  THEMES.i5w10 = { title: "Ohana", worldName: "Ohana", emblem: "i5hibiskus-6", box: "i5hibiskus-0", rolls: false, squish: true, boxWord: "Blüten", pushWord: "Schübe",
+  THEMES.i5w10 = { title: "Ohana", worldName: "Ohana", emblem: "i5hibiskus-0", box: "i5hibiskus-0", rolls: false, squish: true, boxWord: "Blüten", pushWord: "Schübe",
     hint: "Aloha! Bring jede Hibiskusblüte zu einem Blumenkranz. Blüten lassen sich nur schieben, nicht ziehen.",
     winTitle: (l) => ["Aloha!", "Ohana!", "Mahalo!", "Ohana!", "Aloha!", "Ohana heißt Familie!"][l], winText: (m, p) => `Niemand wird zurückgelassen! ${m} Schritte, ${p} Schübe.`,
     confetti: ["#ff5f8f", "#4f8fe0", "#ffd23a", "#3aa84a"],
-    prize: { symbol: "i5hibiskus-6", title: "Ohana!", text: (m) => `Welt „Ohana“ geschafft! Finale in ${m} Schritten.` },
+    prize: { symbol: "i5hibiskus-0", title: "Ohana!", text: (m) => `Welt „Ohana“ geschafft! Finale in ${m} Schritten.` },
     pal: { ...IDA5.PAL5, "--bg": "#dff4fb", "--bg-2": "#f6fcff", "--floor-a": "#f4dca8", "--floor-b": "#eed49c" }, target: ziel,
     scenes: SZ, levelScenes: L.map(i => SZ[i]), levelName: (l) => SZ[L[l]].name, levelNames: ["Strand", "Strand", "Ohana-Haus", "Ohana-Haus", "Alien-Nacht", "Alien-Nacht"],
     levelBox: () => "i5hibiskus-0", boxCycle: () => PL.map((_, i) => `i5hibiskus-${i}`) };

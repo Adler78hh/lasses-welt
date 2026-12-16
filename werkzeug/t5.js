@@ -64,7 +64,7 @@ const IDA5 = {};
   // ---------- Pastell-Grundfarben im Stil von Lasses Welt ----------
   const PAL5 = { "--ink": "#4a3728", "--muted": "#8a7f8c", "--accent": "#e2557f", "--accent-dark": "#a83a5b", "--soft": "#ffeaf1", "--edge": "#f1d3dd", "--on-bg": "#7a6f86" };
   IDA5.PAL5 = PAL5;
-  const PL = ["#e2402f", "#2b5fd9", "#3fae4a", "#ffd23a", "#8b5cf6", "#ff8a1a", "#ff5fa2", "#4fd1c5"];
+  const PL = ["#c2387a", "#1f6b78", "#6f7f2e", "#d4711f", "#6e2a5a", "#8e1f30", "#c9a227", "#4f6d8f"]; // Fuchsia, Petrol, Moos, Kürbis, Brombeere, Burgund, Senf, Taubenblau
   const O = `stroke="#2d3036" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
   const ITEMS = {
     kiste: (c) => `<rect x="16" y="26" width="68" height="60" rx="4" fill="#d9a774" ${O}/><path d="M16 46h68M16 66h68" stroke="#a8743f" stroke-width="2"/><rect x="38" y="20" width="24" height="70" fill="${c}" ${O}/>`,

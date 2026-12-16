@@ -5,7 +5,7 @@
 {
   const K = `stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`, K1 = `stroke="${INK}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
   const P = (top, side) => (inner) => () => svgT(`${pad(top, side)}${inner}`);
-  const PL = ["#e2402f", "#2b5fd9", "#3fae4a", "#ffd23a", "#8b5cf6", "#ff8a1a", "#ff5fa2", "#4fd1c5"];
+  const PL = ["#c2387a", "#1f6b78", "#6f7f2e", "#d4711f", "#6e2a5a", "#8e1f30", "#c9a227", "#4f6d8f"]; // Fuchsia, Petrol, Moos, Kürbis, Brombeere, Burgund, Senf, Taubenblau
   const baum = (x, y, s = 1, c = "#5fb04a") => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 30V4h6v26z" fill="#8a5a2b" ${K1}/><circle cx="0" cy="-6" r="16" fill="${c}" ${K}/><circle cx="-6" cy="-12" r="5" fill="#ffffff" opacity=".25"/></g>`;
   const welle = (y, c = "#ffffff") => `<path d="M8 ${y}q7-5 14 0t14 0 14 0 14 0 14 0 14 0" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
 
@@ -68,7 +68,7 @@
     szene("Weihnachten zu Haus", "i5_weihnacht", { "--bg": "#f4f3f6", "--bg-2": "#ffffff", "--floor-a": "#e6e3e8", "--floor-b": "#dfdce2" }, (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? "#e6e3e8" : "#dfdce2"}"/><path d="M0 33h100M0 66h100" stroke="#cfccd4" stroke-width="1.6"/><path d="M${20 + pick(x, y, 3, 60)} 0v33M${pick(x, y, 4, 70) + 10} 33v33M${30 + pick(x, y, 5, 50)} 66v34" stroke="#cfccd4" stroke-width="1.4"/>${pick(x, y, 6, 6) === 0 ? WEIHNACHT.glitzer([[30 + pick(x, y, 7, 40), 30 + pick(x, y, 8, 40), 3]]) : ""}`), XMAS, (i) => svgT(`${pad("#fbfbfc", "#d6d6dc")}${i}`)),
     szene("Garten mit Rehen", "i5_garten", { "--bg": "#eef7e2", "--bg-2": "#fbfdf6", "--floor-a": "#a8db86", "--floor-b": "#9fd47c" }, wiese("#a8db86", "#9fd47c"), garten, (i) => svgT(`${pad("#eef8e2", "#8fbf6a")}${i}`), () => birdHTML())
   ];
-  THEMES.i5w1 = { title: "Warnowblick", worldName: "Warnowblick", emblem: "i5topf-6", box: "i5topf-0", rolls: false, squish: true, boxWord: "Blumentöpfe", pushWord: "Schübe",
+  THEMES.i5w1 = { title: "Warnowblick", worldName: "Warnowblick", emblem: "i5topf-0", box: "i5topf-0", rolls: false, squish: true, boxWord: "Blumentöpfe", pushWord: "Schübe",
     hint: (l) => xmas(l) ? "Weihnachten! Schieb jedes Geschenk auf einen Platz unterm Baum. Geschenke lassen sich nur schieben, nicht ziehen." : "Schieb jeden Blumentopf auf ein Beet. Töpfe lassen sich nur schieben, nicht ziehen.",
     winTitle: (l) => xmas(l) ? "Frohe Weihnachten!" : "Wunderschön!", winText: (m, p, l) => xmas(l) ? `Alle Geschenke liegen bereit! ${m} Schritte, ${p} Schübe.` : `Alles blüht an der Warnow! ${m} Schritte, ${p} Schübe.`, confetti: ["#ff8fb1", "#ffd23a", "#3fae4a", "#86bfd9"],
     prize: { symbol: "i5preis", title: "Goldener Stern!", text: (m) => `Welt „Warnowblick“ geschafft! Finale in ${m} Schritten.` },

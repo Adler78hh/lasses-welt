@@ -45,7 +45,7 @@
   const wand = (x, y) => { if (ref !== walls) { ref = walls; planen(); } return plan.get(key(x, y)) || innen(x, y); };
 
   // Ida als Gärtnerin: weißes Shirt, rosa Latzhose, pinke Gummistiefel, Strohhut mit pinkem Band, pinke Gießkanne
-  LASSE.i5_gaertnerin = IDA5.ida("#ffffff", "#f28dbb", "#e0569a",
+  LASSE.i5_gartenida = IDA5.ida("#ffffff", "#f28dbb", "#e0569a",
     `<path d="M36 60h28v16H36z" fill="#f28dbb" stroke="${INK}" stroke-width="2"/><path d="M38 50v10M62 50v10" stroke="#f28dbb" stroke-width="4"/><path d="M50 70c-5-4-5-8-2-8 1 0 2 1 2 1s1-1 2-1c3 0 3 4-2 8z" fill="#ffffff" stroke="${INK}" stroke-width="1"/>
      <g class="pick"><path d="M70 70h16l-2 16H72z" fill="#e0569a" stroke="${INK}" stroke-width="2"/><path d="M86 72l10-10" stroke="#e0569a" stroke-width="4" stroke-linecap="round"/><path d="M72 70q6-10 12 0" fill="none" stroke="${INK}" stroke-width="2"/></g>`,
     `<ellipse cx="50" cy="14" rx="30" ry="7" fill="#f2d27a" stroke="${INK}" stroke-width="2.2"/><path d="M34 14q0-14 16-14t16 14z" fill="#f2d27a" stroke="${INK}" stroke-width="2.2"/><path d="M34 11q16 5 32 0" stroke="#e0569a" stroke-width="4" fill="none"/>${flower(64, 9, "#ff8fb1", 3)}`);
@@ -73,7 +73,7 @@
   });
   const S = G.levelScenes[0];
   Object.assign(S, {
-    name: "Idas Garten", lasse: "i5_gaertnerin", i5own: true, pal: { "--bg": "#fbeef4", "--bg-2": "#fff9fc" },
+    name: "Idas Garten", lasse: "i5_gartenida", i5own: true, pal: { "--bg": "#fbeef4", "--bg-2": "#fff9fc" },
     floor: (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? "#9ed680" : "#a8e08a"}"/>
       ${pick(x, y, 1, 4) === 0 ? flower(30 + pick(x, y, 2, 40), 30 + pick(x, y, 3, 40), ["#ffffff", "#ff8fb1", "#f7c6d9", "#d8c2f2"][pick(x, y, 4, 4)], 4) : ""}
       ${pick(x, y, 5, 4) === 0 ? tufts("#7cc46a") : ""}
