@@ -113,8 +113,9 @@ Welten mit eigenem Thema (Zeichenstil von Lasses Welt, Kacheln mit `pad`):
    blaue Welpen mit dunkelblauen Ohren und gelber Schnauze, eigene runde Form, Garten und Spielzimmer) · Pinker Hubschrauber (Cocker-Spaniel-Welpe mit pinkem Hubschrauber, Ida als
    Pilotin). Knochen zum Napf.
 5. Brettspiele (`t5-w456.js`, Figuren in `t5-figuren.js`, Schnecken in `t5-schnecke.js`): Spieleabend (Pöppel, Würfel, Spielbrett) ·
-   Tempo, kleine Schnecke (Holzschnecken in Pink, Grün, Orange, Rot, Blau, Gelb auf Salatköpfe; Gemüsebeet mit Farbwürfeln) · Kartenrunde
-   (Zahlenkarten wie UNO, ohne Logo, 2 Level) · „Wer war es?“ (Spukschloss, Gespenst, Truhen) · Meeple-Zirkus (Meeple aus Holz als Clown,
+   Tempo, kleine Schnecke (Holzschnecken in Pink, Grün, Orange, Rot, Blau, Gelb auf Salatköpfe; Gemüsebeet mit Farbwürfeln) ·
+   Maskenball der Käfer (`t5-kaefer.js`: rote Holz-Marienkäfer, Punkte je Käfer in eigener Farbe, Ameisen, gedeckter Tisch, Drehpfeil) · Kartenrunde
+   (Zahlenkarten wie UNO, ohne Logo) · „Wer war es?“ (Spukschloss, Gespenst, Truhen) · Meeple-Zirkus (Meeple aus Holz als Clown,
    Dompteur, Jongleur, Seiltänzer, Turm, Einrad)
 6. Prinzessin (`t5-w456.js`): Schlossgarten · Thronsaal · Wolkenreich; Diamanten auf Samtkissen, fliegende Einhörner, Krönchen, Schlösser
 Welt 10 noch schlicht: Sternenschloss (Laternen).

@@ -136,28 +136,38 @@ const HELI = (() => {
     ...[[0, 1, 4], [2, 3, 5], [5, 0, 2], [1, 4, 3], [3, 2, 0], [4, 5, 1]].map(([a, b, c]) => () => tB(S5.wuerfel(SF[a], SF[b], SF[c])))];
   LASSE.i5_gaertnerin = IDA5.ida("#f2c4d0", "#4a6fb3", "#3aa84a", `<path d="M38 58h24v18H38z" fill="#3aa84a" stroke="${INK}" stroke-width="1.6"/><path d="M38 58l-4-8M62 58l4-8" stroke="#3aa84a" stroke-width="3"/><g transform="translate(43 62) scale(.14)">${S5.schnecke(S5.FARBEN.pink)}</g>`,
     `<ellipse cx="50" cy="16" rx="34" ry="7" fill="#f2d37a" stroke="${INK}" stroke-width="2.2"/><path d="M30 15q0-14 20-14t20 14z" fill="#f2d37a" stroke="${INK}" stroke-width="2.2"/><path d="M30 12h40" stroke="#3aa84a" stroke-width="3.4"/>`);
+  // Level 3: „Maskenball der Käfer“ – rote Holz-Marienkäfer (Punkte je Käfer in eigener Farbe) auf gedeckte Blätter
+  const KF = KAEFER;
+  const tW = tile("#e6f4d8", "#8fbf6a");
+  const BALL = [() => tW(KF.tisch()), () => tW(KF.drehpfeil()), () => tW(KF.staebchen()), () => tW(KF.maske("#8b5cf6")), () => tW(KF.maske("#2b6ae0")), () => tW(KF.lampions()), () => tW(KF.pilz()), () => tW(KF.wiese()),
+    () => tW(KF.ameise()), () => tW(KF.ameisenreihe()), () => tW(KF.ameise(50, 56, .8))];
+  LASSE.i5_ballkleid = IDA5.ida("#8b5cf6", "#8b5cf6", "#ffffff", `<path d="M30 66h40l12 16H18z" fill="#b9a0f4" stroke="${INK}" stroke-width="1.8"/>${[[36, 72], [50, 76], [64, 72]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#e0242a"/><circle cx="${x}" cy="${y}" r="1" fill="#2a1e18"/>`).join("")}`,
+    `<g transform="translate(22 22) scale(.56)"><path d="M14 48q4-14 18-12 10 2 18 8 8-6 18-8 14-2 18 12-2 16-16 16-10 0-20-8-10 8-20 8-14 0-16-16z" fill="#8b5cf6" stroke="${INK}" stroke-width="2.4"/><ellipse cx="34" cy="50" rx="8" ry="5" fill="#ffffff" opacity=".35"/><ellipse cx="66" cy="50" rx="8" ry="5" fill="#ffffff" opacity=".35"/><path d="M80 36q10-24 4-30-8 10-6 30" fill="#ff8fc8" stroke="${INK}" stroke-width="1.6"/></g>`);
   const SPIELE = [
     szene("Tempo, kleine Schnecke", "i5_gaertnerin", { "--bg": "#eaf6dc", "--bg-2": "#fafdf4", "--floor-a": "#8a6040", "--floor-b": "#82583a" }, boden("#8a6040", "#82583a", (x, y) => pick(x, y, 2, 4) === 0 ? `<path d="M30 70l3-10M36 72l1-12M64 40l3-9" stroke="#6fb84a" stroke-width="2.4" stroke-linecap="round"/>` : `<circle cx="${20 + pick(x, y, 3, 60)}" cy="${20 + pick(x, y, 4, 60)}" r="2" fill="#6a4428"/>`), BEET, tB),
     szene("Spieleabend", "i5_spiel", { "--bg": "#fbf1dc", "--bg-2": "#fffbf2", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" }, boden("#e3c79c", "#dcbf92"), BRETT, tH),
+    szene("Maskenball der Käfer", "i5_ballkleid", { "--bg": "#eef7e2", "--bg-2": "#fbfdf6", "--floor-a": "#a8db86", "--floor-b": "#9fd47c" }, boden("#a8db86", "#9fd47c", (x, y) => pick(x, y, 2, 5) === 0 ? `<path d="M30 70l3-10M36 72l1-12" stroke="#6fb84a" stroke-width="2.4" stroke-linecap="round"/>` : ""), BALL, tW, () => birdHTML()),
     szene("Kartenrunde", "i5_spiel", { "--bg": "#e2f0e8", "--bg-2": "#f6fbf8", "--floor-a": "#3f8a5a", "--floor-b": "#3a8254" }, boden("#3f8a5a", "#3a8254", (x, y) => pick(x, y, 2, 4) === 0 ? `<path d="M20 20l60 60M80 20L20 80" stroke="#ffffff" stroke-width="1" opacity=".08"/>` : ""), KARTEN, tK),
     szene("Wer war es?", "i5_spuk", { "--bg": "#2a2a52", "--bg-2": "#4a3a6a", "--floor-a": "#5a4a6a", "--floor-b": "#54446a", "--on-bg": "#e6dcff", "--on-bg-strong": "#ffffff" }, boden("#5a4a6a", "#54446a", (x, y) => pick(x, y, 2, 6) === 0 ? `<rect x="10" y="10" width="80" height="80" fill="none" stroke="#7a6a8a" stroke-width="2"/>` : ""), SPUK, tN),
     szene("Meeple-Zirkus", "i5_zirkus", { "--bg": "#fde4e4", "--bg-2": "#fff7f7", "--floor-a": "#e9c98a", "--floor-b": "#e2c080" }, boden("#e9c98a", "#e2c080", (x, y) => pick(x, y, 2, 5) === 0 ? `<circle cx="${20 + pick(x, y, 3, 60)}" cy="${20 + pick(x, y, 4, 60)}" r="2" fill="#c9a060"/>` : ""), ZIRKUS, tM, () => birdHTML())
   ];
-  const SPIELE_L = [1, 0, 2, 2, 3, 4];
+  const SPIELE_L = [1, 0, 2, 3, 4, 5];
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", PL.map((c, i) => symbol(`i5poeppel-${i}`, F.poeppel(c)) + symbol(`i5karte-${i}`, `<ellipse cx="50" cy="90" rx="26" ry="4" fill="#00000024"/><rect x="24" y="12" width="52" height="76" rx="7" fill="#ffffff" ${K1}/><rect x="28" y="16" width="44" height="68" rx="5" fill="${c}"/><ellipse cx="50" cy="50" rx="15" ry="25" fill="#ffffff" transform="rotate(30 50 50)"/><path d="M50 38l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="${c}"/>`) + symbol(`i5meeple-${i}`, F.meeple(c))).join(""));
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", [...SF, "#8b5cf6", "#4fd1c5"].map((c, i) => symbol(`i5schnecke-${i}`, S5.schnecke(c))).join(""));
-  const boxOf = (l) => ["i5poeppel", "i5schnecke", "i5karte", "i5karte", "i5truhe", "i5meeple"][l];
+  document.querySelector("svg defs").insertAdjacentHTML("beforeend", KF.PUNKTE.map((c, i) => symbol(`i5kaefer-${i}`, KF.kaefer(c))).join(""));
+  const boxOf = (l) => ["i5poeppel", "i5schnecke", "i5kaefer", "i5karte", "i5truhe", "i5meeple"][l];
   THEMES.i5w5 = { title: "Brettspiele", worldName: "Brettspiele", emblem: "i5meeple-0", box: "i5poeppel-0", rolls: false, squish: true, boxWord: "Spielsachen", pushWord: "Züge",
-    hint: (l) => ["Zieh jeden Pöppel auf ein Spielfeld.", "Tempo, kleine Schnecke! Bring jede Schnecke zu einem Salatkopf.", "Leg jede Karte auf einen Ablagestapel.", "Leg jede Karte auf einen Ablagestapel.", "Schieb jede Truhe in den Zauberkreis. Wer war es?", "Bring jeden Meeple in die Manege."][l] + " Alles lässt sich nur schieben, nicht ziehen.",
-    winTitle: (l) => ["Gewonnen!", "Mampf, Salat!", "Letzte Karte!", "Letzte Karte!", "Huhu, geschafft!", "Manege frei!"][l], winText: (m, p, l) => `${SPIELE[SPIELE_L[l]].name} geschafft! ${m} Schritte, ${p} Züge.`, confetti: PL.slice(0, 4),
+    hint: (l) => ["Zieh jeden Pöppel auf ein Spielfeld.", "Tempo, kleine Schnecke! Bring jede Schnecke zu einem Salatkopf.", "Maskenball! Bring jeden Käfer an seinen Platz am gedeckten Blatt.", "Leg jede Karte auf einen Ablagestapel.", "Schieb jede Truhe in den Zauberkreis. Wer war es?", "Bring jeden Meeple in die Manege."][l] + " Alles lässt sich nur schieben, nicht ziehen.",
+    winTitle: (l) => ["Gewonnen!", "Mampf, Salat!", "Auf zum Ball!", "Letzte Karte!", "Huhu, geschafft!", "Manege frei!"][l], winText: (m, p, l) => `${SPIELE[SPIELE_L[l]].name} geschafft! ${m} Schritte, ${p} Züge.`, confetti: PL.slice(0, 4),
     prize: { symbol: "i5meeple-3", title: "Goldener Meeple!", text: (m) => `Welt „Brettspiele“ geschafft! Finale in ${m} Schritten.` },
     pal: { ...IDA5.PAL5, "--bg": "#fbf1dc", "--bg-2": "#fffbf2", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" },
-    target: (l) => (l === 1 ? ziel("#3aa84a", `<g transform="translate(50 54) scale(.62)">${["-14,4,13", "14,4,13", "0,-2,16"].map(t => { const [dx, dy, r] = t.split(",").map(Number); return `<circle cx="${dx}" cy="${dy}" r="${r}" fill="#9ad860" opacity=".75"/>`; }).join("")}</g>`)
+    target: (l) => (l === 2 ? ziel("#3aa84a", `<path d="M22 54q28-22 56 0-28 22-56 0z" fill="#9ad860" opacity=".8"/><path d="M22 54h56" stroke="#5aa83a" stroke-width="1.4"/><ellipse cx="50" cy="52" rx="8" ry="4.4" fill="#ffffff" opacity=".9"/>`)
+      : l === 1 ? ziel("#3aa84a", `<g transform="translate(50 54) scale(.62)">${["-14,4,13", "14,4,13", "0,-2,16"].map(t => { const [dx, dy, r] = t.split(",").map(Number); return `<circle cx="${dx}" cy="${dy}" r="${r}" fill="#9ad860" opacity=".75"/>`; }).join("")}</g>`)
       : l === 4 ? ziel("#c9a0ff", `<circle cx="50" cy="52" r="24" fill="none" stroke="#c9a0ff" stroke-width="2"/><path d="M50 30l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#c9a0ff" opacity=".5"/>`)
       : l === 5 ? ziel("#e2402f", `<path d="M50 30l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#ffd23a" opacity=".6"/>`)
       : l >= 2 ? ziel("#ffffff", `<rect x="32" y="26" width="36" height="52" rx="5" fill="#ffffff" opacity=".55" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"/>`)
       : ziel("#3a2a1e", `<circle cx="50" cy="52" r="16" fill="#ffffff" opacity=".6"/>`))(),
-    scenes: SPIELE, levelScenes: SPIELE_L.map(i => SPIELE[i]), levelName: (l) => SPIELE[SPIELE_L[l]].name, levelNames: ["Klassiker", "Schnecken", "Karten", "Karten", "Wer war es?", "Zirkus"],
+    scenes: SPIELE, levelScenes: SPIELE_L.map(i => SPIELE[i]), levelName: (l) => SPIELE[SPIELE_L[l]].name, levelNames: ["Klassiker", "Schnecken", "Käfer", "Karten", "Wer war es?", "Zirkus"],
     levelBox: (l) => `${boxOf(l)}-0`, boxCycle: (l) => PL.map((_, i) => `${boxOf(l)}-${i}`) };
 
   // ===================== Welt 6: Prinzessin =====================
