@@ -31,10 +31,10 @@
   // Blaue Hunde: Eltern, zwei Welpen, Tante (verschiedene Blautöne und Masken)
   const BLAU = [
     H.blau({ band: "#e2402f" }),
-    H.blau({ blau: "#5a6f90", hell: "#8ea2be", dunkel: "#33425a", maske: "links", band: "#3fae4a" }),
-    H.blau({ welpe: true, tuch: "#ff8fb1", zunge: true }),
-    H.blau({ welpe: true, blau: "#7d95b4", hell: "#b2c2d6", maske: "links", tuch: "#ffd23a" }),
-    H.blau({ blau: "#8aa0bc", hell: "#c2cfdf", maske: "keine", band: "#8b5cf6", zunge: true })
+    H.blau({ blau: "#6fa8e6", hell: "#b4d6f6", dunkel: "#2f3866", maske: "links", band: "#3fae4a" }),
+    H.blau({ tuch: "#ff8fb1", zunge: true }),
+    H.blau({ blau: "#9fd0f6", hell: "#d4ecfc", dunkel: "#4a5288", maske: "links", tuch: "#ffd23a" }),
+    H.blau({ blau: "#7cb6ec", hell: "#c0def8", maske: "keine", ohr: "#4a5288", band: "#8b5cf6", zunge: true })
   ];
   const blauDog = (i, t) => () => asPerson(t(BLAU[i]), "blau" + i);
   const tG = tile("#dff0d0", "#8fbf6a", .94), tZ = tile("#f2e6f6", "#b9a2c8", .94), tS = tile("#fbefd2", "#d9b878", .94);

@@ -109,8 +109,8 @@ Welten mit eigenem Thema (Zeichenstil von Lasses Welt, Kacheln mit `pad`):
    Triceratops ist überall (Wände, Begleiter, groß am Rand, Emblem), Ida als Dino-Forscherin
 4. Helden (`t5-w456.js`, Hunde in `t5-hunde.js`, alle als Welpen mit gemeinsamem Welpenkopf): angelehnt an Paw Patrol, Welpen in
    deutschen Uniformen: Feuerwache (Dalmatiner, Feuerwehr) · Polizeiwache (Schäferhund, Polizei) · Rettungsteam (Bulldogge THW,
-   Labrador Wasserrettung, Mischling Stadtreinigung, Cockapoo Luftrettung) · Blaue Hunde (2 Level, angelehnt an Bluey: blaue
-   Australian Cattle Dogs, Garten und Spielzimmer) · Pinker Hubschrauber (Cocker-Spaniel-Welpe mit pinkem Hubschrauber, Ida als
+   Labrador Wasserrettung, Mischling Stadtreinigung, Cockapoo Luftrettung) · Blaue Hunde (2 Level, angelehnt an Bluey: richtig
+   blaue Welpen mit dunkelblauen Ohren und gelber Schnauze, eigene runde Form, Garten und Spielzimmer) · Pinker Hubschrauber (Cocker-Spaniel-Welpe mit pinkem Hubschrauber, Ida als
    Pilotin). Knochen zum Napf.
 5. Brettspiele (`t5-w456.js`, Figuren in `t5-figuren.js`): Spieleabend (Pöppel, Würfel, Spielbrett, 2 Level) · Kartenrunde
    (Zahlenkarten wie UNO, ohne Logo, 2 Level) · „Wer war es?“ (Spukschloss, Gespenst, Truhen) · Meeple-Zirkus (Meeple aus Holz als Clown,

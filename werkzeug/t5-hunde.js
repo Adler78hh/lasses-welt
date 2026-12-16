@@ -121,17 +121,18 @@ const HUND = (() => {
       [0, 1, 2, 3, 4, 5].map(k => `<path d="M${sd < 0 ? 12 + k * 2 : 88 - k * 2} ${38 + k * 7}q${sd < 0 ? -4 : 4} 3 0 6" stroke="#8a5418" stroke-width="1.4" fill="none"/>`).join("")).join(""),
     abzeichen: `<path d="M50 12q-10 0-12 10 6-4 12-4t12 4q-2-10-12-10z" fill="#e8b468"/>`,
     extra: [-1, 1].map(sd => `<path d="M${50 + sd * 26} 30q${sd * 6} 10 ${sd * 2} 22" stroke="#e8b468" stroke-width="2" fill="none" opacity=".6"/>`).join("") }, o);
-  // Blauer Hund (Australian Cattle Dog) als Welpe: blau gesprenkelt, Stehohren, lohfarbene Abzeichen, dunkle Augenflecken
+  // Blauer Hund als Welpe: richtig blau (Himmelblau), dunkelblaue Ohren und Kopffleck, gelbliche Schnauze und Ohrinnenseiten,
+  // helle Augenbrauen-Flecken, heller Bauch. Angelehnt an Zeichentrick-Hunde, aber eigene runde Welpenform.
   function blauerHund(o = {}) {
-    const blau = o.blau || "#6f86a6", dunkel = o.dunkel || "#3e4f6a", loh = o.loh || "#c88848";
-    const flecken = Array.from({ length: 60 }, (_, i) => { const a = i * 2.39996, r = Math.sqrt((i + .5) / 60); return `<circle cx="${(50 + Math.cos(a) * 27 * r).toFixed(1)}" cy="${(40 + Math.sin(a) * 26 * r).toFixed(1)}" r="${(.5 + (i % 3) * .3).toFixed(1)}" fill="${i % 3 ? "#e6ecf4" : dunkel}" opacity=".5"/>`; }).join("");
-    const maske = o.maske === "links" ? `<ellipse cx="38" cy="40" rx="10" ry="9" fill="${dunkel}"/>` : o.maske === "keine" ? "" : `<ellipse cx="38" cy="40" rx="10" ry="9" fill="${dunkel}"/><ellipse cx="62" cy="40" rx="10" ry="9" fill="${dunkel}"/>`;
-    const hals = `<path d="M32 60q-8 24-24 40h84q-16-16-24-40z" fill="${blau}" ${L}/>${Array.from({ length: 34 }, (_, i) => `<circle cx="${(24 + (i * 37) % 52).toFixed(0)}" cy="${(68 + (i * 23) % 30).toFixed(0)}" r=".8" fill="${i % 2 ? "#e6ecf4" : dunkel}" opacity=".6"/>`).join("")}<path d="M40 72q10 10 20 0q2 14-10 24-12-10-10-24z" fill="#e6ecf4" opacity=".55"/>`;
-    return (o.ohneHals ? "" : hals) + welpe({ fell: blau, hell: o.hell || "#a9bad0", schnauze: "#c9d3e0", iris: "#4a2a12", braue: loh,
-      ohrenHinten: stehohr(-1, o.ohr || dunkel, "#e8d2c4") + stehohr(1, o.ohr || dunkel, "#e8d2c4"),
-      abzeichen: flecken + `<path d="M48 14q2 10 2 20" stroke="#f2f4f8" stroke-width="5" opacity=".75" stroke-linecap="round"/>` + maske +
-        `<path d="M24 50q6 12 16 14M76 50q-6 12-16 14" stroke="${loh}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>`,
-      extra: `<path d="M33 34q5-4 9-1M58 33q4-3 9 1" stroke="${loh}" stroke-width="3.6" fill="none" stroke-linecap="round"/>` }, o);
+    const blau = o.blau || "#8cc4f0", hell = o.hell || "#c4e2fa", dunkel = o.dunkel || "#3e4676", gelb = o.gelb || "#f0d084";
+    const fleck = o.maske === "keine" ? "" : o.maske === "links"
+      ? `<path d="M20 30q4-18 30-18-12 8-14 24-8 4-16-6z" fill="${dunkel}"/>`
+      : `<path d="M20 30q4-18 30-18t30 18q-8-6-16-4-4-6-14-6t-14 6q-8-2-16 4z" fill="${dunkel}"/>`;
+    const hals = `<path d="M32 60q-8 24-24 40h84q-16-16-24-40z" fill="${blau}" ${L}/><path d="M38 72q12 8 24 0q4 16-12 28-16-12-12-28z" fill="${hell}"/>`;
+    return (o.ohneHals ? "" : hals) + welpe({ fell: blau, hell: blau, schnauze: gelb, iris: "#2a2030", braue: dunkel,
+      ohrenHinten: stehohr(-1, o.ohr || dunkel, gelb, 6) + stehohr(1, o.ohr || dunkel, gelb, 6),
+      abzeichen: fleck + `<path d="M40 50q10-6 20 0" stroke="${hell}" stroke-width="3" fill="none" opacity=".8"/>`,
+      extra: `<ellipse cx="38" cy="32" rx="6" ry="3.4" fill="${hell}" stroke="#4a7fb8" stroke-width="1"/><ellipse cx="62" cy="32" rx="6" ry="3.4" fill="${hell}" stroke="#4a7fb8" stroke-width="1"/>` }, o);
   }
   const RASSEN = { dalmatiner, schaeferhund, bulldogge, labrador, mischling, cockapoo, cocker, blauerHund };
   // Held: Rasse + Uniform + Kopfbedeckung
