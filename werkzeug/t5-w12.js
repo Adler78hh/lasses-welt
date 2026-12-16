@@ -1,7 +1,7 @@
 // ---------- Idas Welt, Welt 1 „Warnowblick“ und Welt 2 „Bützow“ (Zeichenstil von Lasses Welt) ----------
 // Welt 1: an der Warnow, Weihnachten zu Haus (t5-weihnacht.js), im Garten mit Rehen (je zwei Level). Blumentöpfe auf Beete, zu Weihnachten Geschenke.
 // Welt 2: Level 1–3 Bützower Altstadt (Stiftskirche, Rathaus, Krummes Haus und Schloss), Backsteine auf Bauplätze;
-//         Level 4–6 Schulkind in Bützow (Klassenzimmer, Schulhof, Schulweg), Schulranzen an die Haken.
+//         Level 4–5 Schulkind in Bützow (Klassenzimmer, Schulhof), Schulranzen an die Haken; Level 6 Miniaturstadt (Modellhäuser).
 {
   const K = `stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`, K1 = `stroke="${INK}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"`;
   const P = (top, side) => (inner) => () => svgT(`${pad(top, side)}${inner}`);
@@ -127,15 +127,11 @@
     pB(`${[24, 44, 64].map(x => `<circle cx="${x}" cy="66" r="12" fill="none" stroke="#4a4a52" stroke-width="3"/><circle cx="${x + 14}" cy="66" r="12" fill="none" stroke="#4a4a52" stroke-width="3"/><path d="M${x} 66l7-14h7l-7 14" fill="none" stroke="${PL[x % 7]}" stroke-width="3"/>`).join("")}`),
     pG(`<path d="M30 88V28h40v60" fill="none" stroke="#8a5a2b" stroke-width="5"/><path d="M30 28h40" stroke="#8a5a2b" stroke-width="6"/><path d="M42 28v34M58 28v34" stroke="${INK}" stroke-width="1.4"/><rect x="38" y="60" width="24" height="6" rx="2" fill="#2b5fd9" ${K1}/><path class="bob" d="M18 60q6-10 12 0" fill="none" stroke="#ffd23a" stroke-width="3"/>`)
   ];
-  const weg = [
-    pS(`<rect x="40" y="14" width="20" height="50" rx="6" fill="#2d3036" ${K}/><circle cx="50" cy="26" r="6" fill="#e2402f"/><circle cx="50" cy="40" r="6" fill="#5a4a2a"/><circle cx="50" cy="54" r="6" fill="#3fbf5a"/><path d="M50 64v24" stroke="#4a4a52" stroke-width="5"/>`),
-    pS(`<circle cx="50" cy="38" r="22" fill="#ffffff" stroke="#e2402f" stroke-width="6"/><path d="M42 50l4-14 6 2 4 12M52 38l6-6" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="46" cy="30" r="3" fill="${INK}"/><circle cx="56" cy="28" r="2.4" fill="${INK}"/><path d="M50 60v28" stroke="#4a4a52" stroke-width="5"/>`),
-    pT(`<rect x="12" y="34" width="76" height="40" rx="8" fill="#ffd23a" ${K}/>${[20, 36, 52].map(x => `<rect x="${x}" y="40" width="12" height="12" rx="2" fill="#86c8ef" ${K1}/>`).join("")}<rect x="70" y="40" width="12" height="22" rx="2" fill="#86c8ef" ${K1}/><circle cx="28" cy="76" r="7" fill="#2d3036" ${K1}/><circle cx="72" cy="76" r="7" fill="#2d3036" ${K1}/><path d="M12 60h58" stroke="#2d3036" stroke-width="2"/>`),
-    pS(`${backstein(14, 30, 72, 56, "#b5533c")}<path d="M8 32L50 10l42 22z" fill="#5a4a5a" ${K}/>${[22, 42, 62].map(x => `<rect x="${x}" y="42" width="14" height="14" rx="2" fill="#ffe9a8" ${K1}/>`).join("")}<path d="M42 86V68q8-8 16 0v18" fill="#2b5fd9" ${K1}/><path d="M74 12v-8l10 4z" fill="#e2402f" ${K1}/>`),
-    pS(`<path d="M30 86h40l-4-30H34z" fill="#ffffff" ${K}/>${[[36, 46, "#e2402f"], [50, 40, "#ffd23a"], [64, 46, "#2b5fd9"]].map(([x, y, c]) => `<path d="M${x} ${y}l-6-24h12z" fill="${c}" ${K1}/>`).join("")}<path d="M24 56h52" stroke="#ff5fa2" stroke-width="4"/>`),
-    pG(`${baum(50, 50, 1.6)}`),
-    pS(`<path d="M20 86V44h60v42" fill="#f4ead2" ${K}/><path d="M14 46L50 18l36 28z" fill="#c46a4e" ${K}/>${[28, 56].map(x => `<rect x="${x}" y="54" width="16" height="14" fill="#86c8ef" ${K1}/>`).join("")}<rect x="44" y="70" width="12" height="16" fill="#8a5a2b" ${K1}/>`)
-  ];
+  // Level 6: Miniaturstadt Bützow (t5-mini.js) – Modellhäuser, Kirche, Rathaus, Mühle, Leuchtturm, Bahn, Zypressen-Labyrinth, Spielplatz
+  const MI = MINISTADT;
+  const miniTile = (i) => svgT(`${pad("#eef6e6", "#9cbf7a")}<g transform="translate(4 4) scale(.92)">${i}</g>`);
+  const miniWand = [MI.fachwerkReihe(), MI.kirche(), MI.rathaus(), MI.muehle(), MI.leuchtturm(), MI.bahn(), MI.labyrinth(), MI.zypresse(), MI.spielplatz(), MI.wegweiser(), MI.fachwerkReihe()].map(x => () => miniTile(x));
+  document.querySelector("svg defs").insertAdjacentHTML("beforeend", PL.map((c, i) => `<symbol id="i5minihaus-${i}" viewBox="0 0 100 100" overflow="visible">${MI.haus(c)}</symbol>`).join(""));
   const pflaster = (a, b) => (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? a : b}"/>${[0, 1, 2, 3].map(r => `<path d="M0 ${r * 25 + 25}h100" stroke="#00000014" stroke-width="2"/>${[0, 1, 2, 3].map(c => `<path d="M${c * 25 + (r % 2 ? 12 : 0)} ${r * 25}v25" stroke="#00000014" stroke-width="2"/>`).join("")}`).join("")}`);
   const parkett = (a, b) => (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? a : b}"/><path d="M0 33h100M0 66h100" stroke="#00000014" stroke-width="2"/>`);
   const asphalt = (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? "#b9b4bd" : "#c2bdc6"}"/>${pick(x, y, 9, 6) === 0 ? `<rect x="20" y="20" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="3"/><rect x="54" y="54" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="3"/>` : ""}`);
@@ -146,15 +142,15 @@
     szene("Krummes Haus", "i5_stadt", { "--bg": "#e6f0f4", "--bg-2": "#f7fbfc", "--floor-a": "#d8d4cc", "--floor-b": "#d0cbc2" }, pflaster("#d8d4cc", "#d0cbc2"), [altstadt[6], altstadt[7], altstadt[9], altstadt[11], altstadt[10], altstadt[8]], stadtTile, () => birdHTML()),
     szene("Klassenzimmer", "i5_schule", { "--bg": "#fff3e2", "--bg-2": "#fffbf4", "--floor-a": "#e3c79c", "--floor-b": "#dcbf92" }, parkett("#e3c79c", "#dcbf92"), klasse, (i) => svgT(`${pad("#f3e7cf", "#cfb68a")}${i}`)),
     szene("Schulhof", "i5_schule", { "--bg": "#e8f2fb", "--bg-2": "#f7fbff", "--floor-a": "#bdb8c1", "--floor-b": "#bdb8c1" }, asphalt, hof, (i) => svgT(`${pad("#eef8e2", "#8fbf6a")}${i}`), () => birdHTML()),
-    szene("Schulweg", "i5_schule", { "--bg": "#ede9f0", "--bg-2": "#faf8fb", "--floor-a": "#d6d0d8", "--floor-b": "#cec7d0" }, pflaster("#d6d0d8", "#cec7d0"), weg, stadtTile, () => birdHTML())
+    szene("Miniaturstadt", "i5_stadt", { "--bg": "#eef6e6", "--bg-2": "#fbfdf7", "--floor-a": "#d8d4cc", "--floor-b": "#d0cbc2" }, (x, y) => svgT(`<rect width="100" height="100" fill="${(x + y) % 2 ? "#d8d4cc" : "#d0cbc2"}"/>${[0, 1, 2, 3].map(rr => `<path d="M0 ${rr * 25 + 25}h100" stroke="#00000012" stroke-width="2"/>`).join("")}${pick(x, y, 2, 5) === 0 ? `<path d="M30 70l3-8M36 72l1-9" stroke="#6fb84a" stroke-width="2" stroke-linecap="round"/>` : ""}`), miniWand, miniTile, () => birdHTML())
   ];
-  const schule = (l) => l >= 3;
+  const schule = (l) => l === 3 || l === 4, mini = (l) => l === 5;
   THEMES.i5w2 = { title: "Bützow", worldName: "Bützow", emblem: "i5ziegel-0", box: "i5ziegel-0", rolls: false, squish: false, boxWord: "Steine", pushWord: "Schübe",
-    hint: (l) => schule(l) ? "Bring jeden Schulranzen an seinen Platz. Ranzen lassen sich nur schieben, nicht ziehen." : "Schieb jeden Backstein auf einen Bauplatz. Steine lassen sich nur schieben, nicht ziehen.",
-    winTitle: (l) => schule(l) ? "Schule aus!" : "Schön gebaut!", winText: (m, p, l) => `${buez[l].name} geschafft! ${m} Schritte, ${p} Schübe.`, confetti: ["#b5533c", "#6e0f4c", "#ffd23a", "#86c8ef"],
+    hint: (l) => mini(l) ? "Miniaturstadt! Stell jedes Modellhaus auf einen freien Bauplatz. Häuser lassen sich nur schieben, nicht ziehen." : schule(l) ? "Bring jeden Schulranzen an seinen Platz. Ranzen lassen sich nur schieben, nicht ziehen." : "Schieb jeden Backstein auf einen Bauplatz. Steine lassen sich nur schieben, nicht ziehen.",
+    winTitle: (l) => mini(l) ? "Ganz schön klein!" : schule(l) ? "Schule aus!" : "Schön gebaut!", winText: (m, p, l) => `${buez[l].name} geschafft! ${m} Schritte, ${p} Schübe.`, confetti: ["#b5533c", "#6e0f4c", "#ffd23a", "#86c8ef"],
     prize: { symbol: "i5preis", title: "Goldener Stern!", text: (m) => `Welt „Bützow“ geschafft! Finale in ${m} Schritten.` },
     pal: { ...IDA5.PAL5, "--bg": "#f1e6e8", "--bg-2": "#fbf7f8", "--floor-a": "#d9cfc6", "--floor-b": "#d1c6bc" },
-    target: (l) => (schule(l) ? zielPlatz("#6e0f4c") : zielPlatz("#8a4a2a"))(),
-    scenes: buez, levelScenes: buez, levelName: (l) => buez[l].name, levelNames: ["Kirche", "Rathaus", "Schloss", "Klasse", "Schulhof", "Schulweg"],
-    levelBox: (l) => schule(l) ? "i5ranzen-0" : "i5ziegel-0", boxCycle: (l) => PL.map((_, i) => `${schule(l) ? "i5ranzen" : "i5ziegel"}-${i}`) };
+    target: (l) => (mini(l) ? zielPlatz("#3f8a32") : schule(l) ? zielPlatz("#6e0f4c") : zielPlatz("#8a4a2a"))(),
+    scenes: buez, levelScenes: buez, levelName: (l) => buez[l].name, levelNames: ["Kirche", "Rathaus", "Schloss", "Klasse", "Schulhof", "Miniatur"],
+    levelBox: (l) => `${mini(l) ? "i5minihaus" : schule(l) ? "i5ranzen" : "i5ziegel"}-0`, boxCycle: (l) => PL.map((_, i) => `${mini(l) ? "i5minihaus" : schule(l) ? "i5ranzen" : "i5ziegel"}-${i}`) };
 }

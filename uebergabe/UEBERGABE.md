@@ -106,7 +106,8 @@ Welten mit eigenem Thema (Zeichenstil von Lasses Welt, Kacheln mit `pad`):
 1. Warnowblick (`t5-w12.js`): An der Warnow · Weihnachten zu Haus (`t5-weihnacht.js`: Idas weiß-graues Zuhause, Fellkissen,
    Kamin unter dem Fernseher, silberner Hirsch, Adventskranz, Baum mit Kugeln in Silber und Altrosa, Federn, Geschenke, Weihnachtsmann;
    Geschenke unter den Baum) · Garten mit Rehen (je 2 Level), sonst Blumentöpfe auf Beete
-2. Bützow (`t5-w12.js`): Stiftskirche · Rathaus am Markt · Krummes Haus (Backsteine), dann Schulkind in Bützow: Klassenzimmer · Schulhof · Schulweg (Schulranzen)
+2. Bützow (`t5-w12.js`): Stiftskirche · Rathaus am Markt · Krummes Haus (Backsteine), dann Schulkind in Bützow: Klassenzimmer · Schulhof (Schulranzen); zuletzt Miniaturstadt
+   (`t5-mini.js`, global `MINISTADT`: Modellhäuser, Kirche, Rathaus, Mühle, Leuchtturm, Bahn, Zypressen-Labyrinth, Spielplatz; Modellhäuschen auf Bauplätze)
 3. Dinosaurier (`t5-w3.js`): Pflanzenfresser · Flugsaurier · Fleischfresser (je 2 Level), Dino-Eier in Nester; Idas Lieblingsdino
    Triceratops ist überall (Wände, Begleiter, groß am Rand, Emblem), Ida als Dino-Forscherin
 4. Helden (`t5-w456.js`, Hunde in `t5-hunde.js`, alle als Welpen mit gemeinsamem Welpenkopf): angelehnt an Paw Patrol, Welpen in
