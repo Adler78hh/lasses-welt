@@ -42,10 +42,10 @@ body[class=""] .world button, body.mapmode .world button { box-shadow: 0 6px 0 #
 body[class=""] .world .wname, body.mapmode .world .wname { color: #430630; }
 body[class=""] .world.current button::after, body.mapmode .world.current button::after { border-color: #c2187a; }
 body[class=""] .topbar h2, body.mapmode .topbar h2 { color: #6e0f4c; }
-/* Weltkarte als Landkarte in Idas Farben: graues Meer, rosa-weiße Inseln, dunkles Fuchsia an den Küsten */
-body.mapmode { --sea: #dcd6db; --sea-light: #ebe5ea; --wave: #f7f3f6; --wave-dark: #c2b6bf; --land: #fbf4f8; --land-2: #f2d3e2; --shore: #6e0f4c; --bridge: #ffffff;
+/* Weltkarte als Landkarte in Idas Farben, Ton in Ton: graues Meer, zart rosa Inseln, gedämpftes Altrosa an den Küsten */
+body.mapmode { --sea: #dcd6db; --sea-light: #e4dde2; --wave: #ebe5e9; --wave-dark: #cac0c7; --land: #ecdfe6; --land-2: #e2cdd8; --shore: #c49ab2; --bridge: #f2e9ee;
   background: radial-gradient(60% 40% at 12% 4%, #efd2e0 0%, transparent 70%), radial-gradient(55% 40% at 95% 60%, #e9e5e9 0%, transparent 70%), var(--sea); background-attachment: fixed; }
-body.mapmode::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cpath d='M10 20q6-6 12 0t12 0M70 65q6-6 12 0t12 0' fill='none' stroke='%23f7f3f6' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M78 22q5-5 10 0M22 70q5-5 10 0' fill='none' stroke='%23c2b6bf' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+body.mapmode::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Cpath d='M10 20q6-6 12 0t12 0M70 65q6-6 12 0t12 0' fill='none' stroke='%23ebe5e9' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M78 22q5-5 10 0M22 70q5-5 10 0' fill='none' stroke='%23cac0c7' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
 """ + s[k:]
 
 # Wolken auf der Weltkarte: rosa-graue Kontur statt Hellblau
