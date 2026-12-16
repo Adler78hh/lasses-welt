@@ -136,7 +136,7 @@ const HELI = (() => {
     ...[[0, 1, 4], [2, 3, 5], [5, 0, 2], [1, 4, 3], [3, 2, 0], [4, 5, 1]].map(([a, b, c]) => () => tB(S5.wuerfel(SF[a], SF[b], SF[c])))];
   LASSE.i5_gaertnerin = IDA5.ida("#f2c4d0", "#4a6fb3", "#3aa84a", `<path d="M38 58h24v18H38z" fill="#3aa84a" stroke="${INK}" stroke-width="1.6"/><path d="M38 58l-4-8M62 58l4-8" stroke="#3aa84a" stroke-width="3"/><g transform="translate(43 62) scale(.14)">${S5.schnecke(S5.FARBEN.pink)}</g>`,
     `<ellipse cx="50" cy="16" rx="34" ry="7" fill="#f2d37a" stroke="${INK}" stroke-width="2.2"/><path d="M30 15q0-14 20-14t20 14z" fill="#f2d37a" stroke="${INK}" stroke-width="2.2"/><path d="M30 12h40" stroke="#3aa84a" stroke-width="3.4"/>`);
-  // Level 3: „Maskenball der Käfer“ – rote Holz-Marienkäfer (Punkte je Käfer in eigener Farbe) auf gedeckte Blätter
+  // Level 3: „Maskenball der Käfer“ – runde rote Holz-Marienkäfer mit bunten Stiften (je Käfer eigene Mischung) auf gedeckte Blätter
   const KF = KAEFER;
   const tW = tile("#e6f4d8", "#8fbf6a");
   const BALL = [() => tW(KF.tisch()), () => tW(KF.drehpfeil()), () => tW(KF.staebchen()), () => tW(KF.maske("#8b5cf6")), () => tW(KF.maske("#2b6ae0")), () => tW(KF.lampions()), () => tW(KF.pilz()), () => tW(KF.wiese()),
@@ -154,7 +154,7 @@ const HELI = (() => {
   const SPIELE_L = [1, 0, 2, 3, 4, 5];
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", PL.map((c, i) => symbol(`i5poeppel-${i}`, F.poeppel(c)) + symbol(`i5karte-${i}`, `<ellipse cx="50" cy="90" rx="26" ry="4" fill="#00000024"/><rect x="24" y="12" width="52" height="76" rx="7" fill="#ffffff" ${K1}/><rect x="28" y="16" width="44" height="68" rx="5" fill="${c}"/><ellipse cx="50" cy="50" rx="15" ry="25" fill="#ffffff" transform="rotate(30 50 50)"/><path d="M50 38l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="${c}"/>`) + symbol(`i5meeple-${i}`, F.meeple(c))).join(""));
   document.querySelector("svg defs").insertAdjacentHTML("beforeend", [...SF, "#8b5cf6", "#4fd1c5"].map((c, i) => symbol(`i5schnecke-${i}`, S5.schnecke(c))).join(""));
-  document.querySelector("svg defs").insertAdjacentHTML("beforeend", KF.PUNKTE.map((c, i) => symbol(`i5kaefer-${i}`, KF.kaefer(c))).join(""));
+  document.querySelector("svg defs").insertAdjacentHTML("beforeend", KF.PUNKTE.map((c, i) => symbol(`i5kaefer-${i}`, KF.kaefer(i))).join(""));
   const boxOf = (l) => ["i5poeppel", "i5schnecke", "i5kaefer", "i5karte", "i5truhe", "i5meeple"][l];
   THEMES.i5w5 = { title: "Brettspiele", worldName: "Brettspiele", emblem: "i5meeple-0", box: "i5poeppel-0", rolls: false, squish: true, boxWord: "Spielsachen", pushWord: "Züge",
     hint: (l) => ["Zieh jeden Pöppel auf ein Spielfeld.", "Tempo, kleine Schnecke! Bring jede Schnecke zu einem Salatkopf.", "Maskenball! Bring jeden Käfer an seinen Platz am gedeckten Blatt.", "Leg jede Karte auf einen Ablagestapel.", "Schieb jede Truhe in den Zauberkreis. Wer war es?", "Bring jeden Meeple in die Manege."][l] + " Alles lässt sich nur schieben, nicht ziehen.",

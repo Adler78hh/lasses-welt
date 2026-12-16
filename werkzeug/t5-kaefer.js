@@ -1,19 +1,23 @@
 // ---------- Idas Welt, Brettspiele Level 3: „Maskenball der Käfer“ ----------
-// Rote Holz-Marienkäfer (alle rot, Punkte je Käfer in einer eigenen Farbe), Ameisen, gedeckter Tisch, Spielplan mit Drehpfeil,
+// Rote Holz-Marienkäfer (kreisrunde Kuppeln, fünf bunte Stifte, jeder Käfer mit eigener Farbmischung), Ameisen, gedeckter Tisch, Spielplan mit Drehpfeil,
 // bunte Punkt-Stäbchen, Ballmasken, Lampions, Wiese als Ballsaal.
 const KAEFER = (() => {
   const K = `stroke="#2a1e18" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`, K1 = `stroke="#2a1e18" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
   const PUNKTE = ["#ffd23a", "#2b6ae0", "#3aa84a", "#ffffff", "#8b5cf6", "#ff8a1a", "#ff8fc8", "#4fd1c5"];
-  // Marienkäfer von oben, Kopf oben
-  const kaefer = (p = "#ffd23a", s = 1, x = 0, y = 0, dreh = 0) => `<g transform="translate(${x} ${y}) rotate(${dreh} 50 52) translate(50 52) scale(${s}) translate(-50 -52)">
-    <ellipse cx="51" cy="88" rx="26" ry="4" fill="#00000026"/>
-    <path d="M40 18q-6-10-12-10M60 18q6-10 12-10" stroke="#2a1e18" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="28" cy="8" r="2.6" fill="#2a1e18"/><circle cx="72" cy="8" r="2.6" fill="#2a1e18"/>
-    ${[[24, 44], [20, 58], [24, 72], [76, 44], [80, 58], [76, 72]].map(([lx, ly]) => `<path d="M${lx < 50 ? lx + 8 : lx - 8} ${ly}L${lx} ${ly + 4}" stroke="#2a1e18" stroke-width="3" stroke-linecap="round"/>`).join("")}
-    <ellipse cx="50" cy="56" rx="28" ry="31" fill="#b8161c" ${K}/><ellipse cx="50" cy="54" rx="27" ry="30" fill="#e0242a"/>
-    <path d="M50 26v58" stroke="#2a1e18" stroke-width="2.2"/>
-    <path d="M32 18q18-14 36 0l-2 10H34z" fill="#2a1e18" ${K1}/><circle cx="42" cy="21" r="3" fill="#ffffff"/><circle cx="58" cy="21" r="3" fill="#ffffff"/><circle cx="42" cy="21.6" r="1.4" fill="#2a1e18"/><circle cx="58" cy="21.6" r="1.4" fill="#2a1e18"/>
-    ${[[37, 40, 6], [63, 40, 6], [34, 60, 5.4], [66, 60, 5.4], [40, 76, 4.6], [60, 76, 4.6]].map(([px, py, r]) => `<circle cx="${px}" cy="${py}" r="${r}" fill="${p}" ${K1}/><circle cx="${px - r * .3}" cy="${py - r * .35}" r="${r * .3}" fill="#ffffff" opacity=".55"/>`).join("")}
-    <path d="M30 36q4-10 14-12" stroke="#ffffff" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/></g>`;
+  // Marienkäfer wie im Spiel: von oben kreisrunde rote Holzkuppel, vorn schwarzes Gesicht mit zwei weißen Augen,
+  // keine Fühler und Beine, fünf bunte Holzstifte als Punkte (jeder Käfer mit eigener Farbmischung)
+  const MISCHUNG = [[0, 1, 2, 5, 6], [1, 3, 4, 0, 2], [2, 5, 7, 6, 1], [3, 0, 6, 7, 4], [4, 2, 1, 3, 7], [5, 6, 0, 4, 3], [6, 7, 3, 1, 5], [7, 4, 5, 2, 0]];
+  const kaefer = (n = 0, s = 1, x = 0, y = 0) => { const m = MISCHUNG[n % MISCHUNG.length];
+    return `<g transform="translate(${x} ${y}) translate(50 50) scale(${s}) translate(-50 -50)">
+    <ellipse cx="52" cy="86" rx="32" ry="5" fill="#00000026"/>
+    <circle cx="51" cy="53" r="35" fill="#a81218" ${K}/><circle cx="50" cy="50" r="35" fill="#e0242a" ${K}/>
+    <circle cx="50" cy="50" r="35" fill="url(#kfglanz)"/>
+    <path d="M22 70a35 35 0 0 0 56 0q-28 10-56 0z" fill="#1d1416" ${K1}/>
+    <ellipse cx="40" cy="74" rx="5" ry="3.6" fill="#ffffff"/><ellipse cx="60" cy="74" rx="5" ry="3.6" fill="#ffffff"/><circle cx="41" cy="74.6" r="2" fill="#1d1416"/><circle cx="59" cy="74.6" r="2" fill="#1d1416"/>
+    ${[[36, 34], [64, 34], [50, 46], [34, 56], [66, 56]].map(([px, py], i) => { const c = PUNKTE[m[i]];
+      return `<circle cx="${px + 1}" cy="${py + 2.4}" r="6.4" fill="#00000040"/><circle cx="${px}" cy="${py + 1.6}" r="6" fill="color-mix(in srgb, ${c} 70%, #000)" ${K1}/><circle cx="${px}" cy="${py - .6}" r="6" fill="${c}" ${K1}/><circle cx="${px - 2}" cy="${py - 2.6}" r="1.8" fill="#ffffff" opacity=".6"/>`; }).join("")}
+    <path d="M26 36q6-16 22-20" stroke="#ffffff" stroke-width="4" fill="none" opacity=".4" stroke-linecap="round"/></g>`; };
+  document.querySelector("svg defs").insertAdjacentHTML("beforeend", `<radialGradient id="kfglanz" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".18"/></radialGradient>`);
   // Ameise von der Seite (läuft nach rechts)
   const ameise = (x = 50, y = 56, s = 1) => `<g transform="translate(${x} ${y}) scale(${s}) translate(-50 -56)">
     ${[34, 46, 56].map((lx, i) => `<path d="M${lx + 4} 58l${-6 + i * 2} 14M${lx + 4} 58l${4 + i * 2} 14" stroke="#2a1e18" stroke-width="2" stroke-linecap="round"/>`).join("")}

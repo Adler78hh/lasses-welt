@@ -114,7 +114,7 @@ Welten mit eigenem Thema (Zeichenstil von Lasses Welt, Kacheln mit `pad`):
    Pilotin). Knochen zum Napf.
 5. Brettspiele (`t5-w456.js`, Figuren in `t5-figuren.js`, Schnecken in `t5-schnecke.js`): Spieleabend (Pöppel, Würfel, Spielbrett) ·
    Tempo, kleine Schnecke (Holzschnecken in Pink, Grün, Orange, Rot, Blau, Gelb auf Salatköpfe; Gemüsebeet mit Farbwürfeln) ·
-   Maskenball der Käfer (`t5-kaefer.js`: rote Holz-Marienkäfer, Punkte je Käfer in eigener Farbe, Ameisen, gedeckter Tisch, Drehpfeil) · Kartenrunde
+   Maskenball der Käfer (`t5-kaefer.js`: runde rote Holz-Marienkäfer ohne Fühler, fünf bunte Stifte je Käfer, Ameisen, gedeckter Tisch, Drehpfeil) · Kartenrunde
    (Zahlenkarten wie UNO, ohne Logo) · „Wer war es?“ (Spukschloss, Gespenst, Truhen) · Meeple-Zirkus (Meeple aus Holz als Clown,
    Dompteur, Jongleur, Seiltänzer, Turm, Einrad)
 6. Prinzessin (`t5-w456.js`): Schlossgarten · Thronsaal · Wolkenreich; Diamanten auf Samtkissen, fliegende Einhörner, Krönchen, Schlösser
