@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>Die 108 – Quelle</title>
+<style>@font-face{font-family:Mali;font-weight:500;src:url(mali-500.woff2)}@font-face{font-family:Mali;font-weight:700;src:url(mali-700.woff2)}
+html,body{margin:0;background:#2a2024}canvas{display:block;width:100vw;height:auto}</style>
+<canvas id="c"></canvas><script src="film.js"></script>
+<script>FILM.bereit=Promise.all(["500 20px Mali","700 20px Mali"].map(f=>document.fonts.load(f)));
+if(!location.hash)FILM.bereit.then(()=>{const a=performance.now();(function f(){FILM.male((performance.now()-a)/1000%FILM.DAUER);requestAnimationFrame(f)})()});</script></html>
