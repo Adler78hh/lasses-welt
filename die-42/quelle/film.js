@@ -62,14 +62,15 @@ function kreuz(x, y, s, p) { if (p <= 0) return; mit(x, y, s * feder(p), 0, () =
 /* ---------- Zahlenfiguren ---------- */
 const bog = (cx, cy, a, b, w0, w1, n = 9) => Array.from({ length: n }, (_, i) => { const w = (w0 + (w1 - w0) * i / (n - 1)) * Math.PI / 180; return [cx + Math.cos(w) * a, cy + Math.sin(w) * b]; });
 const ZIFFER = {
+  6: [[...bog(.46, .62, .4, .58, -70, -172), ...bog(.32, .7, .26, .26, 180, -165, 16)], true],
   4: [[[.45, 1], [.45, .04], [.03, .68], [.64, .68]], false],
   2: [[...bog(.3, .28, .25, .24, -165, 38, 24), [.06, .96], [.6, .96]], false],
   1: [[[.1, .24], [.34, .04], [.34, 1]], false], 
   7: [[[.02, .04], [.6, .04], [.24, 1]], false],
   3: [[...bog(.29, .27, .25, .23, -160, 85), ...bog(.27, .74, .31, .26, -80, 155)], true],
 };
-const GESICHT = { 4: [.42, .2], 2: [.31, .07], 1: [.34, .17], 7: [.33, .06], 3: [.32, .07] };
-const FARBE = { 4: "#4f9fb5", 2: "#ee8a4a", 7: "#e9694f", 3: "#f2b23e", 1: "#5a9fb8" };
+const GESICHT = { 6: [.33, .47], 4: [.42, .2], 2: [.31, .07], 1: [.34, .17], 7: [.33, .06], 3: [.32, .07] };
+const FARBE = { 6: "#9a7bc8", 4: "#4f9fb5", 2: "#ee8a4a", 7: "#e9694f", 3: "#f2b23e", 1: "#5a9fb8" };
 function figurZiffer(z, x, y, h, t, o = {}) {
   /* x = Mitte, y = Boden */
   const bein = h * .2, k = h - bein, ph = (o.geh ? t * 9 : 0) + (o.ph || 0), c = o.farbe || FARBE[z];
@@ -84,8 +85,8 @@ function figurZiffer(z, x, y, h, t, o = {}) {
   });
   // Arme
   const arm = (s, hoch) => {
-    const ax = X + (z === 4 ? (s < 0 ? .1 : .62) : s < 0 ? (z === 7 ? .4 : z === 1 ? .3 : .1) : z === 7 ? .44 : z === 1 ? .38 : .52) * k, ay = Y + k * (z === 4 ? .66 : z === 7 ? .5 : z === 2 ? .44 : .52);
-    const w = hoch ? Math.sin(t * 9) * .12 : Math.sin(t * 2.4) * .03, ex = ax + s * h * .22, ey = ay + (hoch ? -h * (.2 + w) : h * (.12 + w));
+    const ax = X + (z === 6 ? (s < 0 ? .08 : .56) : z === 4 ? (s < 0 ? .1 : .62) : s < 0 ? (z === 7 ? .4 : z === 1 ? .3 : .1) : z === 7 ? .44 : z === 1 ? .38 : .52) * k, ay = Y + k * (z === 6 ? .72 : z === 4 ? .66 : z === 7 ? .5 : z === 2 ? .44 : .52);
+    const w = hoch ? Math.sin(t * 9) * .12 : Math.sin(t * 2.4) * .03, ex = ax + s * h * .22, ey = ay + (o.wiegen ? s * Math.sin(t * 6.8) * h * .11 - h * .03 : hoch ? -h * (.2 + w) : h * (.12 + w));
     strich([[ax, ay], [ax + s * h * .13, ay + (hoch ? h * .02 : h * .02)], [ex, ey]], TINTE, h * .024);
     kreis(ex, ey, h * .032, h * .032, "#fbe3c4", { lw: 3, flecken: 0, amp: .6 });
   };
@@ -246,17 +247,23 @@ S.push({ d: 23, texte: [[0, "Eine Treppe mit 1 + 2 + 3 + 4 + 5 + 6 Klötzen:", "
   figur("42", 1625, 805, 270, t, { links: da ? 2 : 1, rechts: da ? 2 : 1, blick: [-1, u > 0 && !da ? -.7 : 0], mund: u > .4 && !da ? "oh" : "", sprung: (i) => da ? Math.abs(Math.sin((t - DREHT - 4.7) * 4.5 + i * .5)) * 30 * (1 - an(t, DREHT + 7, .8)) : 0 });
 } });
 
-/* 7 Lost */
-const LOST = [4, 8, 15, 16, 23, 42]; LOST.forEach((_, i) => ton(1.6 + i * .6, i === 5 ? "tusch" : "plopp", i)); ton(8, "tusch");
-function palme(x, y, s) { mit(x, y, s, 0, () => { farbe([[-14, 0], [2, -130], [34, -250], [52, -246], [26, -125], [18, 0]], "#b08555", { still: true, seed: 3 }); [[-150, -20], [-105, -95], [20, -125], [130, -80], [150, 10]].forEach(([a, b], i) => farbe([[43, -250], [43 + a * .5, -262 + b * .75], [43 + a, -250 + b * .6 + 34], [43 + a * .45, -238 + b * .45]], i % 2 ? "#6fa858" : "#8bbf62", { rund: true, still: true, seed: i, flecken: 3 })); kreis(36, -238, 12, 12, "#7a5236", { still: true }); kreis(56, -236, 12, 12, "#7a5236", { still: true }); }); }
-S.push({ d: 13.5, texte: [[0, "In der Serie „Lost“ ist die 42 die letzte", "der geheimnisvollen Zahlen."], [7, "4 + 8 + 15 + 16 + 23 + 42:", "Zusammen ergeben sie 108."]], bg() {
-  himmel("#7fc4d8", "#fdebc0", 51); wolke(420, 160, 1.2); wolke(1350, 130, 1); kreis(1680, 170, 66, 66, "#ffdf7a", { still: true }); 
-  farbe([[-40, 520], [960, 516], [1960, 520], [1960, 950], [-40, 950]], "#5fb0c4", { still: true, seed: 12, flecken: 14 }); for (let i = 0; i < 14; i++) { const x = 120 + i * 135, y = 550 + (i * 41) % 60; strich([[x, y], [x + 20, y - 8], [x + 40, y], [x + 60, y - 8]], "rgba(255,255,255,.6)", 5); }
-  farbe([[-40, 690], [200, 640], [700, 620], [1200, 625], [1700, 640], [1960, 680], [1960, 950], [-40, 950]], "#efd59a", { rund: true, still: true, seed: 8, flecken: 14 }); palme(140, 720, 1.5); palme(1760, 720, 1.4);
+/* 7 Six, seven! */
+const SECHS7 = [.9, 2.75, 4.6]; SECHS7.forEach((t) => { ton(t, "plopp", 1); ton(t + .6, "plopp", 5); }); ton(7.4, "glocke", 3); ton(8, "glocke", 5); ton(8.8, "tusch");
+function blase(x, y, txt, c, p) { if (p <= 0) return; mit(x, y, p, 0, () => { farbe([[-150, 0], [-125, -62], [0, -84], [125, -62], [150, 0], [120, 58], [30, 76], [4, 122], [-22, 78], [-120, 58]], "#fffaf0", { rund: true, seed: 6 }); wort(txt, 0, 26, 76, c); }); }
+S.push({ d: 13.5, texte: [[0, "„Six, seven!“ Das rufen Kinder überall,", "seit das Meme im Internet bekannt wurde."], [6.8, "Und 6 mal 7 ist 42!", "So wurde auch die 42 berühmt."]], bg() {
+  himmel("#8ccbdc", "#fdebc4", 51); wolke(240, 170, 1.1); wolke(1690, 160, 1.2); huegel(640, 24, "#b3cc7c", 52);
+  // Schule
+  kasten(560, 330, 800, 350, "#e9b58d", { still: true, seed: 5, flecken: 12 }); farbe([[520, 335], [640, 215], [1280, 215], [1400, 335]], "#b5533f", { still: true, seed: 6 }); kasten(880, 130, 160, 90, "#f3d9a4", { still: true }); farbe([[860, 134], [960, 66], [1060, 134]], "#b5533f", { still: true }); kreis(960, 176, 30, 30, "#fffaf0", { still: true }); strich([[960, 176], [960, 156]], TINTE, 4); strich([[960, 176], [975, 182]], TINTE, 4);
+  for (const x of [600, 730, 1100, 1230]) kasten(x, 400, 88, 110, "#bfe0e4", { still: true, seed: x }); kasten(890, 470, 140, 210, "#9a6b45", { still: true }); wort("Schule", 960, 298, 56, "#fff3d6");
+  farbe([[-40, 690], [960, 678], [1960, 690], [1960, 950], [-40, 950]], "#d9c08f", { rund: true, still: true, seed: 8, flecken: 14 }); baum(170, 720, 1.4); baum(1790, 720, 1.3, "#86ad58", 7);
 }, draw(t) {
-  LOST.forEach((n, i) => { const p = an(t, 1.6 + i * .6, .7), x = 370 + i * 172; if (p > 0) mit(x, 690, feder(p), 0, () => { kasten(-74, -140, 148, 140, i === 5 ? "#f2b23e" : "#c99a68", { seed: i + 3 }); strich([[-68, -112], [68, -112]], "rgba(90,55,35,.45)", 4); strich([[-68, -26], [68, -26]], "rgba(90,55,35,.45)", 4); wort(n, 0, -42, 84, i === 5 ? "#a02f1f" : "#4a2a1a"); }); if (i < 5) plopp("+", x + 86, 528, 60, t, 7.2 + i * .08, TINTE, RAND); });
-  plopp("= 108", 800, 400, 150, t, 8, "#c9452f", RAND);
-  figur("42", 1535, 800, 280, t, { links: t > 4.6 ? 2 : 1, blick: [-1, -.3] });
+  const da = t > 8.8, w = t < 7;
+  const hop = (t0) => () => da ? Math.abs(Math.sin((t - 8.8) * 5)) * 30 * (1 - an(t, 11.2, .7)) : SECHS7.reduce((m, q) => m + Math.sin(an(t, q + t0, .4) * Math.PI) * 26, 0);
+  figur("6", 440, 810, 370, t, { wiegen: w, blick: [w ? 0 : 1, 0], rechts: da ? 2 : 1, links: da ? 2 : 1, sprung: hop(0) });
+  figur("7", 850, 810, 370, t, { wiegen: w, blick: [w ? 0 : 1, 0], rechts: da ? 2 : 1, links: da ? 2 : 1, ph0: 1.1, sprung: hop(.6) });
+  SECHS7.forEach((q) => { const zu = 1 - an(t, q + 1.6, .2); blase(440, 270, "Six!", "#7a55b0", feder(an(t, q, .5)) * zu); blase(850, 270, "Seven!", "#c9452f", feder(an(t, q + .6, .5)) * zu); });
+  const o = { rand: "#fff8e6", rb: 30 }; plopp("·", 650, 670, 200, t, 7.4, TINTE, o); plopp("=", 1105, 680, 170, t, 8, TINTE, o);
+  const p = weich(an(t, 8.1, .8)); if (p > 0) figur("42", misch(2150, 1450, p), 810, 370, t, { geh: p < 1, links: da ? 2 : 1, rechts: da ? 2 : 1, blick: [da ? 0 : -1, 0], sprung: (i) => p < 1 ? 0 : hop(0)() });
 } });
 
 /* 8 Ziffernschloss */
