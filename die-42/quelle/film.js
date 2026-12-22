@@ -250,7 +250,7 @@ S.push({ d: 23, texte: [[0, "Eine Treppe mit 1 + 2 + 3 + 4 + 5 + 6 Klötzen:", "
 /* 7 Six, seven! */
 const SECHS7 = [.9, 2.75, 4.6]; SECHS7.forEach((t) => { ton(t, "plopp", 1); ton(t + .6, "plopp", 5); }); ton(7.4, "glocke", 3); ton(8, "glocke", 5); ton(8.8, "tusch");
 function blase(x, y, txt, c, p) { if (p <= 0) return; mit(x, y, p, 0, () => { farbe([[-150, 0], [-125, -62], [0, -84], [125, -62], [150, 0], [120, 58], [30, 76], [4, 122], [-22, 78], [-120, 58]], "#fffaf0", { rund: true, seed: 6 }); wort(txt, 0, 26, 76, c); }); }
-S.push({ d: 13.5, texte: [[0, "„Six, seven!“ Das rufen Kinder überall,", "seit das Meme im Internet bekannt wurde."], [6.8, "Und 6 mal 7 ist 42!", "So wurde auch die 42 berühmt."]], bg() {
+S.push({ d: 13.5, texte: [[0, "„Six, seven!“ Das rufen Kinder überall,", "seit das Meme im Internet bekannt wurde."], [6.8, "Und 6 mal 7 ist 42!", "So wurde die 42 noch berühmter."]], bg() {
   himmel("#8ccbdc", "#fdebc4", 51); wolke(240, 170, 1.1); wolke(1690, 160, 1.2); huegel(640, 24, "#b3cc7c", 52);
   // Schule
   kasten(560, 330, 800, 350, "#e9b58d", { still: true, seed: 5, flecken: 12 }); farbe([[520, 335], [640, 215], [1280, 215], [1400, 335]], "#b5533f", { still: true, seed: 6 }); kasten(880, 130, 160, 90, "#f3d9a4", { still: true }); farbe([[860, 134], [960, 66], [1060, 134]], "#b5533f", { still: true }); kreis(960, 176, 30, 30, "#fffaf0", { still: true }); strich([[960, 176], [960, 156]], TINTE, 4); strich([[960, 176], [975, 182]], TINTE, 4);
