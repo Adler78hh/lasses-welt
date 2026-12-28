@@ -169,4 +169,4 @@ Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet wei
   Lasse wirft den Gegenstand des Levels hoch. Siegkarte kommt nach 1,5 s (gilt auch für Idas Welt).
 - Idas Welt überspringt den Block (`typeof IDA5`), sie hat eigene Reaktionen (t5-anim.js). Teil 2 unverändert.
 - Startbildschirm Teil 1: gestalteter Schriftzug `<h1 class="logo">` (Buchstaben einzeln, dicke dunkelblaue Kontur mit 3D-Kante,
-  blau/gelb bzw. weiß/gelb im Wechsel, La-Ola-Welle, Fußball über dem t, funkelnde Sterne). build5.py ersetzt ihn für Ida durch `<h1>Idas Welt</h1>`.
+  Regenbogen: jeder der 10 Buchstaben eigener Farbton (Regeln span[style="--i:N"]), La-Ola-Welle, Fußball über dem t, funkelnde Sterne). build5.py ersetzt ihn für Ida durch `<h1>Idas Welt</h1>`.

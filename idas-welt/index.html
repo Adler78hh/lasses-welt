@@ -80,15 +80,23 @@ button:disabled { cursor: default; }
 .title { text-align: center; display: grid; gap: 6px; justify-items: center; padding-block: 8px 4px; }
 .title h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(38px, 11vw, 60px); line-height: 1; color: var(--accent); letter-spacing: .01em; }
 .title p { margin: 0; color: var(--muted); font-weight: 700; }
-/* Schriftzug „Lasses Welt“: dicke Buchstaben mit Kontur und 3D-Kante, „Lasses“ blau, „Welt“ weiß; La-Ola-Welle, Sterne, Fußball auf dem t */
+/* Schriftzug „Lasses Welt“: dicke Buchstaben mit Kontur und 3D-Kante in Regenbogenfarben; La-Ola-Welle, Sterne, Fußball auf dem t */
 .title h1.logo { position: relative; display: inline-flex; max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 0 .26em; padding: .12em .3em .2em; font-size: clamp(46px, 13.5vw, 76px); letter-spacing: .01em; color: #2a6ae0; }
 h1.logo .lw { display: inline-flex; position: relative; }
 h1.logo .lw span { position: relative; display: inline-block; z-index: 0; transform-origin: 50% 85%; animation: logowelle 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .11s); }
 h1.logo .lw span { color: #17306e; -webkit-text-stroke: .17em #17306e; text-shadow: 0 .07em 0 #17306e, 0 .15em .05em #17306e30; }
-h1.logo .lw span::after { content: attr(data-c); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; text-shadow: none; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; background-image: linear-gradient(#64a2f7 0 47%, #2a6ae0 47% 100%); }
-h1.logo .lw1 span:nth-child(even)::after { background-image: linear-gradient(#ffd54a 0 47%, #f2a900 47% 100%); }
-h1.logo .lw2 span::after { background-image: linear-gradient(#ffffff 0 50%, #dbe7fa 50% 100%); }
-h1.logo .lw2 span:nth-child(even)::after { background-image: linear-gradient(#ffd54a 0 47%, #f2a900 47% 100%); }
+/* Regenbogen: jeder der 10 Buchstaben ein eigener Farbton, oben ein heller Glanzstreifen */
+h1.logo .lw span::after { content: attr(data-c); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; text-shadow: none; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; background-image: linear-gradient(var(--a) 0 47%, var(--b) 47% 100%); }
+h1.logo .lw span[style="--i:0"] { --a: #ef7175; --b: #e8343a; }
+h1.logo .lw span[style="--i:1"] { --a: #f6936a; --b: #f2652a; }
+h1.logo .lw span[style="--i:2"] { --a: #f9b862; --b: #f79a1e; }
+h1.logo .lw span[style="--i:3"] { --a: #f8d65d; --b: #f5c518; }
+h1.logo .lw span[style="--i:4"] { --a: #aed779; --b: #8cc63f; }
+h1.logo .lw span[style="--i:5"] { --a: #6dca8c; --b: #2fb35a; }
+h1.logo .lw span[style="--i:6"] { --a: #62cbc8; --b: #1fb5b0; }
+h1.logo .lw span[style="--i:7"] { --a: #6aade9; --b: #2a8ae0; }
+h1.logo .lw span[style="--i:8"] { --a: #828fe2; --b: #4d5fd6; }
+h1.logo .lw span[style="--i:9"] { --a: #ad84d9; --b: #8a4fc9; }
 h1.logo .lw span:nth-child(odd) { rotate: -3deg; } h1.logo .lw span:nth-child(even) { rotate: 3deg; }
 @keyframes logowelle { 0%, 70%, 100% { transform: translateY(0) scale(1); } 80% { transform: translateY(-.14em) scale(1.06, .96); } 90% { transform: translateY(.02em) scale(.98, 1.02); } }
 h1.logo .logo-ball { position: absolute; right: -.02em; top: -.3em; width: .34em; height: .34em; animation: logoball 1.6s cubic-bezier(.4, 0, .6, 1) infinite; }
