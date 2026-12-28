@@ -80,6 +80,23 @@ button:disabled { cursor: default; }
 .title { text-align: center; display: grid; gap: 6px; justify-items: center; padding-block: 8px 4px; }
 .title h1 { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(38px, 11vw, 60px); line-height: 1; color: var(--accent); letter-spacing: .01em; }
 .title p { margin: 0; color: var(--muted); font-weight: 700; }
+/* Schriftzug „Lasses Welt“: dicke Buchstaben mit Kontur und 3D-Kante, „Lasses“ blau, „Welt“ weiß; La-Ola-Welle, Sterne, Fußball auf dem t */
+.title h1.logo { position: relative; display: inline-flex; max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 0 .26em; padding: .12em .3em .2em; font-size: clamp(46px, 13.5vw, 76px); letter-spacing: .01em; color: #2a6ae0; }
+h1.logo .lw { display: inline-flex; position: relative; }
+h1.logo .lw span { position: relative; display: inline-block; z-index: 0; transform-origin: 50% 85%; animation: logowelle 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .11s); }
+h1.logo .lw span { color: #17306e; -webkit-text-stroke: .17em #17306e; text-shadow: 0 .07em 0 #17306e, 0 .15em .05em #17306e30; }
+h1.logo .lw span::after { content: attr(data-c); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; text-shadow: none; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; background-image: linear-gradient(#64a2f7 0 47%, #2a6ae0 47% 100%); }
+h1.logo .lw1 span:nth-child(even)::after { background-image: linear-gradient(#ffd54a 0 47%, #f2a900 47% 100%); }
+h1.logo .lw2 span::after { background-image: linear-gradient(#ffffff 0 50%, #dbe7fa 50% 100%); }
+h1.logo .lw2 span:nth-child(even)::after { background-image: linear-gradient(#ffd54a 0 47%, #f2a900 47% 100%); }
+h1.logo .lw span:nth-child(odd) { rotate: -3deg; } h1.logo .lw span:nth-child(even) { rotate: 3deg; }
+@keyframes logowelle { 0%, 70%, 100% { transform: translateY(0) scale(1); } 80% { transform: translateY(-.14em) scale(1.06, .96); } 90% { transform: translateY(.02em) scale(.98, 1.02); } }
+h1.logo .logo-ball { position: absolute; right: -.02em; top: -.3em; width: .34em; height: .34em; animation: logoball 1.6s cubic-bezier(.4, 0, .6, 1) infinite; }
+@keyframes logoball { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-.3em) rotate(180deg); } }
+h1.logo .logo-stern { position: absolute; width: .3em; height: .3em; animation: logostern 2.4s ease-in-out infinite; }
+h1.logo .s1 { left: -.1em; top: .05em; } h1.logo .s2 { right: -.16em; bottom: .1em; width: .22em; height: .22em; animation-delay: -.8s; } h1.logo .s3 { left: 44%; top: -.22em; width: .18em; height: .18em; animation-delay: -1.6s; }
+@keyframes logostern { 0%, 100% { transform: scale(.7) rotate(0); opacity: .6; } 50% { transform: scale(1.1) rotate(20deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { h1.logo .lw span, h1.logo .logo-ball, h1.logo .logo-stern { animation: none !important; } }
 .title .hero { width: 120px; height: 120px; }
 .title .hero .body { transform-origin: 50% 92%; transform-box: view-box; animation: idle 1.6s ease-in-out infinite; }
 .title .hero.family { width: min(560px, 100%); height: auto; aspect-ratio: 506 / 270; position: relative; }

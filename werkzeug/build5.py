@@ -19,7 +19,9 @@ rep('<meta name="apple-mobile-web-app-title" content="Lasses Welt">', '<meta nam
 rep('<link rel="apple-touch-icon" href="icon-192.png">', '<link rel="apple-touch-icon" href="icon-192.png?v=2">')
 rep('<link rel="icon" href="icon-192.png">', '<link rel="icon" href="icon-192.png?v=2">')
 rep("<title>Lasses Welt</title>", "<title>Idas Welt</title>")
-rep("<h1>Lasses Welt</h1>", "<h1>Idas Welt</h1>")
+import re as _re
+_h1 = _re.search(r'<h1 class="logo".*?</h1>', s).group(0)  # Lasses gestalteter Schriftzug -> Idas schlichte Überschrift
+rep(_h1, "<h1>Idas Welt</h1>")
 rep('<h2 id="map-title">Lasse<small>', '<h2 id="map-title">Ida<small>')
 rep("Level: Microban von David W. Skinner, frei weitergegeben mit Nennung des Autors.", "Level: Microban I, II und III von David W. Skinner, frei weitergegeben mit Nennung des Autors.")
 rep('const STORE = "lasses-welt-v1";', 'const STORE = "idas-welt-v1";')
