@@ -494,6 +494,27 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .lvl.locked { grid-template-rows: 1fr; }
 
 /* Teil 1: weiche Effekte */
+/* Lasses Gesichter: lachend bei Treffer und Sieg, staunend beim Anstoßen (sonst überall ausgeblendet) */
+.l1f-froh, .l1f-oops { display: none; }
+#lasse.l1-jubel.m-happy .l1f-n, #lasse.l1-jubel.cheer .l1f-n { display: none; }
+#lasse.l1-jubel.m-happy .l1f-froh, #lasse.l1-jubel.cheer .l1f-froh { display: inline; }
+#lasse.l1-jubel.m-oops:not(.cheer):not(.m-happy) .l1f-n { display: none; }
+#lasse.l1-jubel.m-oops:not(.cheer):not(.m-happy) .l1f-oops { display: inline; }
+/* Jubel beim Sieg: Tanz je Welt, Lasse wirft den Gegenstand des Levels hoch */
+#lasse.cheer.l1j-dreh .body { animation: l1dreh 1.1s ease-in-out infinite; }
+#lasse.cheer.l1j-huepf .body { animation: l1huepf .5s cubic-bezier(.3, 1.4, .5, 1) infinite; }
+#lasse.cheer.l1j-trommel .body { animation: l1trommel .26s ease-in-out infinite alternate; }
+@keyframes l1dreh { 0% { transform: scaleX(1) translateY(0); } 25% { transform: scaleX(0) translateY(-10%); } 50% { transform: scaleX(-1) translateY(-14%); } 75% { transform: scaleX(0) translateY(-10%); } 100% { transform: scaleX(1) translateY(0); } }
+@keyframes l1huepf { 0%, 100% { transform: translateY(0) scale(1.06, .94); } 45% { transform: translateY(-24%) scale(.95, 1.06); } }
+@keyframes l1trommel { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-8%) rotate(4deg); } }
+.l1prop { position: absolute; left: calc(var(--x) * var(--t)); top: calc(var(--y) * var(--t)); width: var(--t); height: var(--t); pointer-events: none; z-index: 6; }
+.l1prop svg { width: 62%; height: 62%; margin: 0 19%; display: block; overflow: visible; animation: l1wurf 1.4s cubic-bezier(.3, .9, .5, 1) forwards, l1schweb 1.6s ease-in-out 1.4s infinite alternate; }
+@keyframes l1wurf { 0% { transform: translateY(20%) scale(.4) rotate(0); opacity: 0; } 15% { opacity: 1; } 55% { transform: translateY(-140%) scale(1) rotate(320deg); } 100% { transform: translateY(-78%) scale(.9) rotate(360deg); opacity: 1; } }
+@keyframes l1schweb { from { transform: translateY(-78%) scale(.9) rotate(360deg); } to { transform: translateY(-92%) scale(.9) rotate(372deg); } }
+.l1stern { position: absolute; left: calc((var(--x) + .5) * var(--t)); top: calc(var(--y) * var(--t)); width: calc(var(--t) * .3); height: calc(var(--t) * .3); pointer-events: none; z-index: 6; opacity: 0; animation: l1steig 1.2s ease-out var(--d) forwards; }
+@keyframes l1steig { 0% { transform: translate(-50%, 0) scale(.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), -170%) scale(1) rotate(90deg); opacity: 0; } }
+.sprite.companion.l1hops svg { animation: jubelhop .2s ease-out 2 alternate; }
+@media (prefers-reduced-motion: reduce) { #lasse.cheer.l1j-dreh .body, #lasse.cheer.l1j-huepf .body, #lasse.cheer.l1j-trommel .body, .l1prop svg, .sprite.companion.l1hops svg { animation: none !important; } .l1stern { display: none; } }
 .fx1 { position: absolute; left: calc(var(--x) * var(--t)); top: calc(var(--y) * var(--t)); width: var(--t); height: var(--t); pointer-events: none; z-index: 5; }
 .fx1 svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .fx1-dust svg { animation: f1dust 450ms ease-out forwards; }
@@ -1212,14 +1233,20 @@ WORLD_LEVELS.length = 0;
 for (let w = 0; w < 10; w++) WORLD_LEVELS.push(ALL_SORTED.slice(w * 6, w * 6 + 6));
 // Welt 1, Level 1 (Bolzplatz im Park): eigenes Einstiegslevel – zweimal nach links schieben, oben herumlaufen, ins Tor schieben
 // (kein eigenes Einstiegslevel) WORLD_LEVELS[0][0] = { n: "Lasse 1", m: ["#####", "#  ##", "#  ##", "#  $@#", "#.####", "######"] };
+// Lasses Gesicht mit drei Ausdrücken: normal (l1f-n), lachend bei Treffer und Sieg (l1f-froh), staunend beim Anstoßen (l1f-oops);
+// umgeschaltet per CSS (Jubel-Block am Ende). Gilt für alle Lasse-Figuren, nur die Spielfigur im Level wechselt den Ausdruck.
 const FACE = `
-  <g class="eyes">
+  <g class="l1f-n"><g class="eyes">
     <ellipse cx="41" cy="36" rx="4" ry="5" fill="#4a3728"/><ellipse cx="59" cy="36" rx="4" ry="5" fill="#4a3728"/>
     <circle cx="42.4" cy="34" r="1.6" fill="#ffffff"/><circle cx="60.4" cy="34" r="1.6" fill="#ffffff"/>
-  </g>
+  </g></g>
   <ellipse cx="34" cy="43" rx="4.5" ry="3" fill="#ff8f8f" opacity=".55"/>
   <ellipse cx="66" cy="43" rx="4.5" ry="3" fill="#ff8f8f" opacity=".55"/>
-  <path d="M45 44q5 5 10 0" fill="none" stroke="#4a3728" stroke-width="2.4" stroke-linecap="round"/>`;
+  <path class="l1f-n" d="M45 44q5 5 10 0" fill="none" stroke="#4a3728" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="l1f-froh"><path d="M36.5 37.5q4.5-6 9 0M54.5 37.5q4.5-6 9 0" stroke="#4a3728" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M42.5 43h15q-1 10-7.5 10t-7.5-10z" fill="#9a3a4c" stroke="#4a3728" stroke-width="2.2" stroke-linejoin="round"/><path d="M44 43.4h12v2.6H44z" fill="#ffffff"/><path d="M46 50q4-3 8 0q-2 2.4-4 2.4t-4-2.4z" fill="#ff8f8f"/></g>
+  <g class="l1f-oops"><circle cx="41" cy="36" r="4.6" fill="#4a3728"/><circle cx="59" cy="36" r="4.6" fill="#4a3728"/><circle cx="42.6" cy="34.4" r="1.6" fill="#ffffff"/><circle cx="60.6" cy="34.4" r="1.6" fill="#ffffff"/>
+    <ellipse cx="50" cy="47" rx="3.4" ry="4.2" fill="#9a3a4c" stroke="#4a3728" stroke-width="2"/></g>`;
 const SKIN = "#ffd9bf", INK = "#4a3728", HAIR = "#ffd54a";
 
 const LASSE = {
@@ -8711,6 +8738,39 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
   const win = document.getElementById("win");
   new MutationObserver(() => { if (!win.hidden && S && S.winTitle) document.getElementById("win-title").textContent = S.winTitle; })
     .observe(win, { attributes: true, attributeFilter: ["hidden"] });
+})();
+// ===== Teil 1: kleine Jubel-Animationen =====
+// Lasse lacht beim Treffer (dazu steigen drei Sternchen auf, der Begleiter hüpft mit), staunt beim Anstoßen
+// und jubelt beim Sieg je Welt: Hüpfen, Drehen oder Trommel-Wackeln; dabei wirft er den Gegenstand des Levels hoch.
+// Idas Welt (aus dieser Datei gebaut) hat eigene Reaktionen und lässt diesen Block aus.
+(() => {
+  if (typeof IDA5 !== "undefined") return;
+  const TANZ = { reiten: "dreh", steine: "dreh", schlagzeug: "trommel", tennis: "dreh", garten: "dreh" };
+  const STERN = ["#ffcc33", "#ff8fb1", "#7ad6ff"];
+  const brett = () => document.getElementById("board");
+  const ruhig = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const aufraeumen = () => { document.querySelectorAll(".l1prop").forEach(e => e.remove()); if (lasseEl) lasseEl.classList.remove("l1j-dreh", "l1j-huepf", "l1j-trommel"); };
+  const wurf = () => { const T = THEMES[L.theme] || {}, id = T.levelBox ? T.levelBox(curLevel) : T.box, c = T.boxColors && T.boxColors[0];
+    return id && document.getElementById(id) ? `<use href="#${id}" width="100" height="100" style="${c ? `--c1:${c[0]};--c2:${c[1]}` : ""}"/>` : ""; };
+  const basePlace = FX.place, baseWin = FX.win;
+  FX.place = function (x, y, ...r) {
+    basePlace.call(this, x, y, ...r);
+    if (ruhig()) return;
+    for (let i = 0; i < 3; i++) { const e = document.createElement("div"); e.className = "l1stern"; e.style.cssText = `--x:${x};--y:${y};--d:${i * 110}ms;--dx:${(i - 1) * 70}%`;
+      e.innerHTML = `<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible"><path d="M50 6l12 30 32 2-25 20 8 32-27-18-27 18 8-32L6 38l32-2z" fill="${STERN[i]}" stroke="#4a3728" stroke-width="6" stroke-linejoin="round"/></svg>`;
+      brett().appendChild(e); setTimeout(() => e.remove(), 1500); }
+    const c = brett().querySelector(".sprite.companion"); if (c) { c.classList.remove("l1hops"); void c.offsetWidth; c.classList.add("l1hops"); setTimeout(() => c.classList.remove("l1hops"), 500); }
+  };
+  FX.win = function (...a) {
+    baseWin.apply(this, a);
+    if (!L || L.custom || !player || !lasseEl) return;
+    aufraeumen(); lasseEl.classList.add("l1j-" + (TANZ[L.theme] || "huepf"));
+    const inner = wurf(); if (!inner) return;
+    const d = document.createElement("div"); d.className = "l1prop"; d.style.cssText = `--x:${player[0]};--y:${player[1]}`;
+    d.innerHTML = `<svg viewBox="0 0 100 100">${inner}</svg>`; brett().appendChild(d);
+  };
+  const baseRender = render;
+  render = function (...a) { const r = baseRender(...a); if (lasseEl) { lasseEl.classList.add("l1-jubel"); if (!lasseEl.classList.contains("cheer")) aufraeumen(); } return r; };
 })();
 
 // ===================== Idas Welt, Teil B (am Ende, nach Lasses Taschenmonster-Einbau) =====================

@@ -67,8 +67,7 @@ s = s[:a] + k + s[b:]
 rep('.mapfig[data-who="ANNA"] { pointer-events: auto;', '.mapfig[data-who="ARNE"] { pointer-events: auto;')
 rep('''const t = e.target.closest('[data-who="ANNA"], .lb-spot');''', '''const t = e.target.closest('[data-who="ARNE"], .lb-spot');''')
 
-# Siegkarte erst nach 1,5 s, damit man Idas Jubel sieht
-rep('winEl.hidden = false; confetti(); } }, 450);', 'winEl.hidden = false; confetti(); } }, 1500);')
+# (Siegkarte nach 1,5 s kommt seit dem Jubel-Einbau direkt aus Lasses Welt)
 # Duplo-Stein: ohne eigene Farbe Fuchsia statt Knallrot (Kopfzeile, Siegkarte)
 a = s.index('<symbol id="duplostein"'); b = s.index("</symbol>", a)
 s = s[:a] + s[a:b].replace("var(--c1, #e3000b)", "var(--c1, #c2387a)").replace("var(--c2, #9a0b0c)", "var(--c2, #8a2356)") + s[b:]

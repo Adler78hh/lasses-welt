@@ -161,3 +161,10 @@ Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet wei
 - Level-Hintergrund je Schauplatz: Schnee, Blüten, Blätter, Seifenblasen, Herzen, Glitzer, Glühwürmchen, Konfetti, Schmetterlinge (nicht Taschenmonster).
 - Weltkarte: kleine Szenen je Insel (Boot, Schwan, schlüpfendes Ei, pinker Hubschrauber, Würfel, Glitzer, Duplo-Turm, Fangball, Wimpelkette, Ufo, Schmetterlinge).
 - Alles respektiert „Bewegung reduzieren“. Duplo-Stein und Duplo-Zeichen ohne eigene Farbe jetzt Fuchsia statt Rot.
+
+### Lasses Welt (Teil 1): kleine Jubel-Animationen (Block „Teil 1: kleine Jubel-Animationen“ am Ende von index.html)
+- `FACE` hat drei Ausdrücke (l1f-n / l1f-froh / l1f-oops); nur die Spielfigur mit Klasse `l1-jubel` wechselt, sonst überall normal.
+- Treffer: Lasse lacht, drei Sternchen steigen auf, der Begleiter hüpft mit. Anstoßen: Lasse staunt.
+- Sieg: Tanz je Welt (Drehen bei Reiten, Edelsteine, Tennis, Garten; Trommel-Wackeln beim Schlagzeug; sonst Hüpfen),
+  Lasse wirft den Gegenstand des Levels hoch. Siegkarte kommt nach 1,5 s (gilt auch für Idas Welt).
+- Idas Welt überspringt den Block (`typeof IDA5`), sie hat eigene Reaktionen (t5-anim.js). Teil 2 unverändert.
