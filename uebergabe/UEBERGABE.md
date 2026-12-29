@@ -177,3 +177,7 @@ Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet wei
   „Herzlichen Glückwunsch! Bist du bereit für den zweiten Teil?“, über die Arne und Matze schauen.
 - Vollbild-Knopf oben rechts auf dem Startbildschirm, nur im Browser (nicht als installierte App).
 - Regenbogen-Buchstaben: Klasse `.rb` nutzt dieselben Regeln wie `h1.logo`. Idas Welt überspringt den Block.
+- Garten-Finale (Block „Teil 1: Garten-Finale“): freies Pflanzloch mit goldenen Leuchtringen und wippendem Pfeil; beim Einpflanzen
+  sprießen nacheinander sieben Blumen aus dem Topf, Blütenblätter fliegen, Lasse tanzt (Klasse `l1j-garten`), die Kamera zoomt auf
+  Loch und Lasse. Siegkarte im Garten erst nach 5 s (`THEMES.garten.winDelay`; allgemein `T.winDelay || 1500`). Idas Welt ohne.
+- Welt 4 Level 4 heißt „Polizeizug“ (früher Gefängnisinsel/Insel).

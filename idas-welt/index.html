@@ -565,6 +565,28 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .l1-vollbild { position: fixed; right: 12px; top: 12px; z-index: 40; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; padding: 8px 14px; }
 .l1-vollbild svg { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: reduce) { .l1-ueber, .l1-karte, .l1-gucker svg { animation: none !important; } .l1-konfetti { display: none; } }
+/* Teil 1: Garten-Finale – Leuchtring und Pfeil am freien Pflanzloch, Blumenstrauß aus dem Topf, Gartentanz */
+.l1ziel { position: absolute; left: calc(var(--x) * var(--t)); top: calc(var(--y) * var(--t)); width: var(--t); height: var(--t); pointer-events: none; z-index: 5; }
+.l1ziel .ring { position: absolute; inset: 4%; border-radius: 50%; border: calc(var(--t) * .07) solid #ffcc33; box-shadow: 0 0 calc(var(--t) * .2) calc(var(--t) * .05) #ffe27a; animation: l1ring 1.4s ease-out infinite; }
+.l1ziel .ring + .ring { animation-delay: .7s; }
+@keyframes l1ring { 0% { transform: scale(.7); opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+.l1ziel svg { position: absolute; left: 28%; width: 44%; top: -66%; overflow: visible; animation: l1pfeil .7s ease-in-out infinite alternate; }
+@keyframes l1pfeil { to { transform: translateY(20%); } }
+.l1strauss { position: absolute; left: calc(var(--x) * var(--t)); top: calc(var(--y) * var(--t)); width: var(--t); height: var(--t); pointer-events: none; z-index: 6; }
+.l1strauss svg { position: absolute; left: 50%; bottom: 30%; width: calc(var(--t) * 1.25); height: calc(var(--t) * 2.2); margin-left: calc(var(--t) * -.625); overflow: visible;
+  transform-origin: 50% 100%; transform: rotate(var(--w)) scale(0); animation: l1spriess .9s cubic-bezier(.3, 1.5, .5, 1) var(--d) forwards, l1wiege 2.2s ease-in-out calc(var(--d) + .9s) infinite alternate; }
+@keyframes l1spriess { 0% { transform: rotate(var(--w)) scale(0, .1); } 60% { transform: rotate(var(--w)) scale(.7, 1.1); } 100% { transform: rotate(var(--w)) scale(1); } }
+@keyframes l1wiege { from { transform: rotate(var(--w)) scale(1); } to { transform: rotate(calc(var(--w) + 6deg)) scale(1); } }
+.l1strauss i { position: absolute; left: 50%; top: 10%; width: calc(var(--t) * .16); height: calc(var(--t) * .2); border-radius: 50% 0 50% 50%; opacity: 0;
+  animation: l1blatt 2.6s ease-out var(--d) forwards; }
+@keyframes l1blatt { 0% { transform: translate(-50%, 0) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), var(--dy)) rotate(var(--r)); opacity: 0; } }
+#lasse.cheer.l1j-garten .body { animation: l1gartentanz 2.8s ease-in-out infinite; }
+@keyframes l1gartentanz {
+  0% { transform: translateY(0) rotate(0) scaleX(1); } 10% { transform: translateY(-22%) rotate(0) scaleX(1); } 20% { transform: translateY(0) rotate(0) scaleX(1); }
+  30% { transform: translateY(-8%) rotate(0) scaleX(0); } 40% { transform: translateY(-12%) rotate(0) scaleX(-1); } 50% { transform: translateY(-8%) rotate(0) scaleX(0); } 60% { transform: translateY(0) rotate(0) scaleX(1); }
+  68% { transform: translateY(0) rotate(-12deg) scaleX(1); } 76% { transform: translateY(0) rotate(12deg) scaleX(1); } 84% { transform: translateY(0) rotate(-12deg) scaleX(1); }
+  92% { transform: translateY(-16%) rotate(0) scaleX(1); } 100% { transform: translateY(0) rotate(0) scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .l1ziel .ring, .l1ziel svg, #lasse.cheer.l1j-garten .body { animation: none !important; } .l1strauss svg { animation: none !important; transform: rotate(var(--w)); } .l1strauss i { display: none; } }
 .fx1 { position: absolute; left: calc(var(--x) * var(--t)); top: calc(var(--y) * var(--t)); width: var(--t); height: var(--t); pointer-events: none; z-index: 5; }
 .fx1 svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .fx1-dust svg { animation: f1dust 450ms ease-out forwards; }
@@ -6193,7 +6215,7 @@ function render() {
     document.querySelectorAll(".side svg").forEach(s => s.classList.add("jubel"));
     if (S && S.winSound && SND[S.winSound]) SND[S.winSound](); else SND.applause();
     if (typeof FX !== "undefined" && FX.win) FX.win();
-    setTimeout(() => { if (w === curWorld && l === curLevel && lasseEl.classList.contains("cheer")) { winEl.hidden = false; confetti(); } }, 1500);
+    setTimeout(() => { if (w === curWorld && l === curLevel && lasseEl.classList.contains("cheer")) { winEl.hidden = false; confetti(); } }, (T && T.winDelay) || 1500);
   } else if (!won) { winEl.hidden = true; lasseEl.classList.remove("cheer"); document.querySelectorAll(".side svg.jubel").forEach(s => s.classList.remove("jubel")); }
 }
 
@@ -8838,13 +8860,60 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
     zeig(); document.getElementById("scr-players").appendChild(b);
   }
 })();
+// ===== Teil 1: Garten-Finale =====
+// Freies Pflanzloch: goldene Leuchtringe und ein wippender Pfeil. Beim Einpflanzen der letzten Pflanze sprießen
+// nacheinander sieben Blumen aus dem Topf, Blütenblätter fliegen, Lasse führt einen Gartentanz auf (Hüpfen, Drehen, Wackeln).
+// Die Siegkarte kommt im Garten erst nach 5 s. Idas Welt lässt den Block aus.
+(() => {
+  if (typeof IDA5 !== "undefined") return;
+  THEMES.garten.winDelay = 5000;
+  const FARBEN = [["#ff5c8a", "#ffcc33"], ["#ffcc33", "#ef6c3a"], ["#8b5cf6", "#ffcc33"], ["#2a6ae0", "#ffffff"], ["#ef4b4b", "#ffcc33"], ["#ffffff", "#ffcc33"], ["#ff8fb1", "#ffffff"]];
+  const WINKEL = [0, -24, 24, -46, 46, -12, 12], HOEHE = [1, .86, .86, .7, .7, .94, .94];
+  const brett = () => document.getElementById("board");
+  const blume = (c1, c2, h) => { const y = 160 - 120 * h;
+    return `<path d="M50 160Q${44 + 12 * h} ${110 - 20 * h} 50 ${y + 14}" fill="none" stroke="#3f9e4a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M50 ${130 - 20 * h}q-22 2-28-14 20-4 28 14zM50 ${118 - 24 * h}q20-6 26-22-20 0-26 22z" fill="#5fbf4a" stroke="#4a3728" stroke-width="2.4" stroke-linejoin="round"/>
+      <g transform="translate(50 ${y})">${[0, 72, 144, 216, 288].map(a => `<circle cx="${(Math.sin(a * Math.PI / 180) * 15).toFixed(1)}" cy="${(-Math.cos(a * Math.PI / 180) * 15).toFixed(1)}" r="13" fill="${c1}" stroke="#4a3728" stroke-width="2.4"/>`).join("")}
+      <circle r="10" fill="${c2}" stroke="#4a3728" stroke-width="2.4"/><circle cx="-3" cy="-1" r="1.6" fill="#4a3728"/><circle cx="3.5" cy="-1" r="1.6" fill="#4a3728"/><path d="M-4 3.5q4 3.5 8 0" fill="none" stroke="#4a3728" stroke-width="1.6" stroke-linecap="round"/></g>`; };
+  let frei = null;
+  const ringe = () => {
+    document.querySelectorAll(".l1ziel").forEach(e => e.remove());
+    if (!L || L.theme !== "garten" || (lasseEl && lasseEl.classList.contains("cheer"))) return;
+    const besetzt = new Set(boxes.map(b => key(b.x, b.y)));
+    [...goals].filter(k => !besetzt.has(k)).forEach(k => { const [x, y] = k.split(",").map(Number); frei = [x, y];
+      const d = document.createElement("div"); d.className = "l1ziel"; d.style.cssText = `--x:${x};--y:${y}`;
+      d.innerHTML = `<div class="ring"></div><div class="ring"></div><svg viewBox="0 0 40 50"><path d="M12 2h16v22h10L20 48 2 24h10z" fill="#ffcc33" stroke="#4a3728" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
+      brett().appendChild(d); });
+  };
+  const baseRender = render;
+  // Kamera: beim Finale langsam auf Pflanzloch und Lasse zoomen (auf kleinen Bildschirmen sind die Kacheln im Garten winzig)
+  const zoomAus = () => { const b = brett(); if (b && b.dataset.l1zoom) { b.style.transform = b.style.transformOrigin = b.style.transition = ""; delete b.dataset.l1zoom; const st = b.closest(".stage"); if (st) st.style.overflow = ""; } };
+  const zoomAn = () => { const b = brett(), st = b.closest(".stage"), t = b.getBoundingClientRect().width / W;
+    const k = Math.max(1, Math.min(6, 96 / t)); if (k < 1.15) return;
+    const cx = (frei[0] + (player ? player[0] : frei[0]) + 1) / 2, cy = (frei[1] + (player ? player[1] : frei[1]) + 1) / 2 - .7;
+    const bw = W * t, bh = H * t, dx = bw / 2 - k * cx * t, dy = bh / 2 - k * cy * t;
+    if (st) st.style.overflow = "hidden"; b.dataset.l1zoom = "1"; b.style.transformOrigin = "0 0";
+    b.style.transition = ruhig() ? "none" : "transform 1.6s cubic-bezier(.4, 0, .2, 1)"; requestAnimationFrame(() => { b.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${k.toFixed(2)})`; }); };
+  const ruhig = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  render = function (...a) { const r = baseRender(...a); if (!lasseEl || !lasseEl.classList.contains("cheer")) { document.querySelectorAll(".l1strauss").forEach(e => e.remove()); zoomAus(); } ringe(); return r; };
+  const baseWin = FX.win;
+  FX.win = function (...a) {
+    baseWin.apply(this, a);
+    document.querySelectorAll(".l1ziel").forEach(e => e.remove());
+    if (!L || L.theme !== "garten" || !frei) return;
+    const d = document.createElement("div"); d.className = "l1strauss"; d.style.cssText = `--x:${frei[0]};--y:${frei[1]}`;
+    d.innerHTML = WINKEL.map((w, i) => `<svg viewBox="0 0 100 160" style="--w:${w}deg;--d:${(.15 + i * .38).toFixed(2)}s;z-index:${10 - Math.abs(w) / 10 | 0}">${blume(FARBEN[i][0], FARBEN[i][1], HOEHE[i])}</svg>`).join("")
+      + Array.from({ length: 14 }, (_, i) => `<i style="background:${FARBEN[i % 7][0]};--d:${(.8 + i * .2).toFixed(2)}s;--dx:${(Math.random() - .5) * 360}%;--dy:${-80 - Math.random() * 220}%;--r:${(Math.random() - .5) * 720}deg"></i>`).join("");
+    brett().appendChild(d); zoomAn();
+  };
+})();
 // ===== Teil 1: kleine Jubel-Animationen =====
 // Lasse lacht beim Treffer (dazu steigen drei Sternchen auf, der Begleiter hüpft mit), staunt beim Anstoßen
 // und jubelt beim Sieg je Welt: Hüpfen, Drehen oder Trommel-Wackeln; dabei wirft er den Gegenstand des Levels hoch.
 // Idas Welt (aus dieser Datei gebaut) hat eigene Reaktionen und lässt diesen Block aus.
 (() => {
   if (typeof IDA5 !== "undefined") return;
-  const TANZ = { reiten: "dreh", steine: "dreh", schlagzeug: "trommel", tennis: "dreh", garten: "dreh" };
+  const TANZ = { reiten: "dreh", steine: "dreh", schlagzeug: "trommel", tennis: "dreh", garten: "garten" };
   const STERN = ["#ffcc33", "#ff8fb1", "#7ad6ff"];
   const brett = () => document.getElementById("board");
   const ruhig = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -8864,6 +8933,7 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
     baseWin.apply(this, a);
     if (!L || L.custom || !player || !lasseEl) return;
     aufraeumen(); lasseEl.classList.add("l1j-" + (TANZ[L.theme] || "huepf"));
+    if (L.theme === "garten") return; // im Garten sprießen stattdessen Blumen (Garten-Finale)
     const inner = wurf(); if (!inner) return;
     const d = document.createElement("div"); d.className = "l1prop"; d.style.cssText = `--x:${player[0]};--y:${player[1]}`;
     d.innerHTML = `<svg viewBox="0 0 100 100">${inner}</svg>`; brett().appendChild(d);
