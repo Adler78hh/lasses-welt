@@ -600,7 +600,7 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 @keyframes lg-nod { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(12deg); } 80% { transform: rotate(-4deg); } 90% { transform: rotate(8deg); } }
 .lg-launch { animation: lg-launch 6s ease-in infinite; }
 @keyframes lg-launch { 0%, 55% { transform: translateY(0); opacity: 1; } 85% { transform: translateY(-70px); opacity: 0; } 86% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
-/* Gefängnisinsel: der Zug fährt ab und zu über das Gleis (unter Lasse und den Steinen) */
+/* Polizeizug (früher Gefängnisinsel): der Zug fährt ab und zu über das Gleis (unter Lasse und den Steinen) */
 .lg-train { position: absolute; left: 0; top: calc(var(--my) * var(--t)); width: calc(4 * var(--t)); height: var(--t); pointer-events: none;
   animation: lg-train 16s linear infinite; animation-delay: 3s; transform: translateX(calc(-4.2 * var(--t))); }
 .lg-train svg { width: 100%; height: 100%; display: block; }
@@ -2411,7 +2411,7 @@ LASSE.forscher = lasseBase(EXP_O, EXP_N, "#16181f",
       floor: bauFloor, wall: limited(pickFrom(BAU_WALLS)), deco: () => "", extras: () => birdHTML() },
     { name: "Lego City", lasse: "feuerwehr", sound: "tatue", words: ["Tatü!", "Klick!"],
       pal: oCity.pal, floor: oCity.floor, wall: limited(pickFrom(CITY_WALLS)), deco: oCity.deco, extras: oCity.extras },
-    { name: "Gefängnisinsel", lasse: "polizist", sound: "tuut",
+    { name: "Polizeizug", lasse: "polizist", sound: "tuut",
       boardExtras: (ctx, W) => `<div class="lg-train" style="--my:${ctx.midY};--bw:${W}">${LG_TRAIN}</div>`, words: ["Tuut!", "Erwischt!"],
       pal: { "--bg": "#dceefa", "--bg-2": "#f2f9fe", "--floor-a": "#a0a5a9", "--floor-b": "#a0a5a9" },
       floor: bhFloor, wall: limited(bhInselWall, 2), deco: () => "", extras: () => birdHTML() },
@@ -2422,7 +2422,7 @@ LASSE.forscher = lasseBase(EXP_O, EXP_N, "#16181f",
       pal: oSpace.pal, floor: oSpace.floor, deco: oSpace.deco, extras: oSpace.extras,
       wall: limited((x, y) => pick(x, y, 11, 7) === 0 ? [sShuttle, sRoboter][pick(x, y, 12, 2)] : oSpace.wall(x, y)) }
   ];
-  T.levelNames = ["Zoo", "Baustelle", "City", "Insel", "Expedition", "Weltall"];
+  T.levelNames = ["Zoo", "Baustelle", "City", "Polizeizug", "Expedition", "Weltall"];
   T.levelBox = (l) => (T.levelScenes[l] && T.levelScenes[l].box) || T.box;
   delete T.scenes;
 }
