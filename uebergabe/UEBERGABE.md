@@ -181,3 +181,6 @@ Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet wei
   sprießen nacheinander sieben Blumen aus dem Topf, Blütenblätter fliegen, Lasse tanzt (Klasse `l1j-garten`), die Kamera zoomt auf
   Loch und Lasse. Siegkarte im Garten erst nach 5 s (`THEMES.garten.winDelay`; allgemein `T.winDelay || 1500`). Idas Welt ohne.
 - Welt 4 Level 4 heißt „Polizeizug“ (früher Gefängnisinsel/Insel).
+- Block „Teil 1: Stickerheft, Abspann nach dem Garten, Welt-Fanfare“: Knopf „Stickerheft“ auf der Weltkarte (Preis je Welt als Sticker,
+  goldene Sterne); Abspann einmal je Spieler (`abspann`) nach Klick auf „Nochmal“/„Fertig!“ der Garten-Siegkarte, endet mit „Zu Teil 2“;
+  beim Aufdecken einer Welt (`.world.reveal`) Fanfare (respektiert „lasse-ton“) und Wolken-Puff. Grußkarte Welt 10: „Ja!“ öffnet grosse-welt/, „Später“ schließt.
