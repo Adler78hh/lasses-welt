@@ -82,29 +82,29 @@ button:disabled { cursor: default; }
 .title p { margin: 0; color: var(--muted); font-weight: 700; }
 /* Schriftzug „Lasses Welt“: dicke Buchstaben mit Kontur und 3D-Kante in Regenbogenfarben; La-Ola-Welle, Sterne, Fußball auf dem t */
 .title h1.logo { position: relative; display: inline-flex; max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 0 .26em; padding: .12em .3em .2em; font-size: clamp(46px, 13.5vw, 76px); letter-spacing: .01em; color: #2a6ae0; }
-h1.logo .lw { display: inline-flex; position: relative; }
-h1.logo .lw span { position: relative; display: inline-block; z-index: 0; transform-origin: 50% 85%; animation: logowelle 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .11s); }
-h1.logo .lw span { color: #17306e; -webkit-text-stroke: .17em #17306e; text-shadow: 0 .07em 0 #17306e, 0 .15em .05em #17306e30; }
+:is(h1.logo, .rb) .lw { display: inline-flex; position: relative; }
+:is(h1.logo, .rb) .lw span { position: relative; display: inline-block; z-index: 0; transform-origin: 50% 85%; animation: logowelle 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .11s); }
+:is(h1.logo, .rb) .lw span { color: #17306e; -webkit-text-stroke: .17em #17306e; text-shadow: 0 .07em 0 #17306e, 0 .15em .05em #17306e30; }
 /* Regenbogen: jeder der 10 Buchstaben ein eigener Farbton, oben ein heller Glanzstreifen */
-h1.logo .lw span::after { content: attr(data-c); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; text-shadow: none; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; background-image: linear-gradient(var(--a) 0 47%, var(--b) 47% 100%); }
-h1.logo .lw span[style="--i:0"] { --a: #ef7175; --b: #e8343a; }
-h1.logo .lw span[style="--i:1"] { --a: #f6936a; --b: #f2652a; }
-h1.logo .lw span[style="--i:2"] { --a: #f9b862; --b: #f79a1e; }
-h1.logo .lw span[style="--i:3"] { --a: #f8d65d; --b: #f5c518; }
-h1.logo .lw span[style="--i:4"] { --a: #aed779; --b: #8cc63f; }
-h1.logo .lw span[style="--i:5"] { --a: #6dca8c; --b: #2fb35a; }
-h1.logo .lw span[style="--i:6"] { --a: #62cbc8; --b: #1fb5b0; }
-h1.logo .lw span[style="--i:7"] { --a: #6aade9; --b: #2a8ae0; }
-h1.logo .lw span[style="--i:8"] { --a: #828fe2; --b: #4d5fd6; }
-h1.logo .lw span[style="--i:9"] { --a: #ad84d9; --b: #8a4fc9; }
-h1.logo .lw span:nth-child(odd) { rotate: -3deg; } h1.logo .lw span:nth-child(even) { rotate: 3deg; }
+:is(h1.logo, .rb) .lw span::after { content: attr(data-c); position: absolute; left: 0; top: 0; -webkit-text-stroke: 0; text-shadow: none; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; background-image: linear-gradient(var(--a) 0 47%, var(--b) 47% 100%); }
+:is(h1.logo, .rb) .lw span[style="--i:0"] { --a: #ef7175; --b: #e8343a; }
+:is(h1.logo, .rb) .lw span[style="--i:1"] { --a: #f6936a; --b: #f2652a; }
+:is(h1.logo, .rb) .lw span[style="--i:2"] { --a: #f9b862; --b: #f79a1e; }
+:is(h1.logo, .rb) .lw span[style="--i:3"] { --a: #f8d65d; --b: #f5c518; }
+:is(h1.logo, .rb) .lw span[style="--i:4"] { --a: #aed779; --b: #8cc63f; }
+:is(h1.logo, .rb) .lw span[style="--i:5"] { --a: #6dca8c; --b: #2fb35a; }
+:is(h1.logo, .rb) .lw span[style="--i:6"] { --a: #62cbc8; --b: #1fb5b0; }
+:is(h1.logo, .rb) .lw span[style="--i:7"] { --a: #6aade9; --b: #2a8ae0; }
+:is(h1.logo, .rb) .lw span[style="--i:8"] { --a: #828fe2; --b: #4d5fd6; }
+:is(h1.logo, .rb) .lw span[style="--i:9"] { --a: #ad84d9; --b: #8a4fc9; }
+:is(h1.logo, .rb) .lw span:nth-child(odd) { rotate: -3deg; } :is(h1.logo, .rb) .lw span:nth-child(even) { rotate: 3deg; }
 @keyframes logowelle { 0%, 70%, 100% { transform: translateY(0) scale(1); } 80% { transform: translateY(-.14em) scale(1.06, .96); } 90% { transform: translateY(.02em) scale(.98, 1.02); } }
 h1.logo .logo-ball { position: absolute; right: -.02em; top: -.3em; width: .34em; height: .34em; animation: logoball 1.6s cubic-bezier(.4, 0, .6, 1) infinite; }
 @keyframes logoball { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-.3em) rotate(180deg); } }
 h1.logo .logo-stern { position: absolute; width: .3em; height: .3em; animation: logostern 2.4s ease-in-out infinite; }
 h1.logo .s1 { left: -.1em; top: .05em; } h1.logo .s2 { right: -.16em; bottom: .1em; width: .22em; height: .22em; animation-delay: -.8s; } h1.logo .s3 { left: 44%; top: -.22em; width: .18em; height: .18em; animation-delay: -1.6s; }
 @keyframes logostern { 0%, 100% { transform: scale(.7) rotate(0); opacity: .6; } 50% { transform: scale(1.1) rotate(20deg); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { h1.logo .lw span, h1.logo .logo-ball, h1.logo .logo-stern { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { :is(h1.logo, .rb) .lw span, h1.logo .logo-ball, h1.logo .logo-stern { animation: none !important; } }
 .title .hero { width: 120px; height: 120px; }
 .title .hero .body { transform-origin: 50% 92%; transform-box: view-box; animation: idle 1.6s ease-in-out infinite; }
 .title .hero.family { width: min(560px, 100%); height: auto; aspect-ratio: 506 / 270; position: relative; }
@@ -540,6 +540,31 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 @keyframes l1steig { 0% { transform: translate(-50%, 0) scale(.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), -170%) scale(1) rotate(90deg); opacity: 0; } }
 .sprite.companion.l1hops svg { animation: jubelhop .2s ease-out 2 alternate; }
 @media (prefers-reduced-motion: reduce) { #lasse.cheer.l1j-dreh .body, #lasse.cheer.l1j-huepf .body, #lasse.cheer.l1j-trommel .body, .l1prop svg, .sprite.companion.l1hops svg { animation: none !important; } .l1stern { display: none; } }
+/* Teil 1: Geburtstagsgruß (31.12.), Grußkarte nach Welt 10, Vollbild-Knopf */
+.l1-ueber { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: #17306e66; animation: l1ein .35s ease-out; }
+@keyframes l1ein { from { opacity: 0; } }
+.l1-karte { position: relative; box-sizing: border-box; width: min(420px, 100%); padding: 26px 22px 22px; border-radius: 26px; background: #fffdf6; text-align: center;
+  border: 4px solid #17306e; box-shadow: 0 8px 0 #17306e, 0 18px 40px #17306e55; rotate: -1.5deg; animation: l1karte .6s cubic-bezier(.3, 1.5, .5, 1); }
+.l1-karte::before { content: ""; position: absolute; inset: 9px; border-radius: 18px; pointer-events: none;
+  border: 3px dashed transparent; background: linear-gradient(#fffdf6, #fffdf6) padding-box, linear-gradient(90deg, #e8343a, #f79a1e, #f5c518, #2fb35a, #1fb5b0, #2a8ae0, #8a4fc9) border-box; z-index: 0; }
+.l1-karte > * { position: relative; z-index: 1; }
+@keyframes l1karte { from { transform: translateY(40px) scale(.7); opacity: 0; } }
+.l1-karte .rb { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .24em; margin: 4px 0 8px; font-family: var(--display); font-weight: 700; font-size: clamp(30px, 8.5vw, 42px); line-height: 1.1; }
+.l1-karte p { margin: 0 0 16px; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 5vw, 24px); color: #17306e; }
+.l1-karte button { font-size: 20px; padding: 10px 34px; }
+.l1-karte .l1-torte { width: 120px; height: 120px; display: block; margin: -4px auto 2px; }
+.l1-karte.mit-gucker { margin-top: 110px; }
+.l1-gucker { position: absolute; top: -108px; width: 96px; height: 112px; overflow: hidden; z-index: 0 !important; pointer-events: none; }
+.l1-gucker.a { left: 18%; rotate: -6deg; } .l1-gucker.m { right: 18%; rotate: 5deg; }
+.l1-gucker svg { width: 96px; height: 192px; display: block; margin-top: 4px; animation: l1guck 2.4s ease-in-out infinite; }
+.l1-gucker.m svg { animation-delay: -1.2s; }
+@keyframes l1guck { 0%, 100% { transform: translateY(6px); } 50% { transform: translateY(-2px); } }
+.l1-konfetti { position: fixed; inset: 0; pointer-events: none; z-index: 61; overflow: hidden; }
+.l1-konfetti i { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 3px; animation: l1fall var(--t) linear var(--d) forwards; }
+@keyframes l1fall { to { transform: translate(var(--dx), 110vh) rotate(var(--r)); } }
+.l1-vollbild { position: fixed; right: 12px; top: 12px; z-index: 40; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; padding: 8px 14px; }
+.l1-vollbild svg { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .l1-ueber, .l1-karte, .l1-gucker svg { animation: none !important; } .l1-konfetti { display: none; } }
 .fx1 { position: absolute; left: calc(var(--x) * var(--t)); top: calc(var(--y) * var(--t)); width: var(--t); height: var(--t); pointer-events: none; z-index: 5; }
 .fx1 svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .fx1-dust svg { animation: f1dust 450ms ease-out forwards; }
@@ -8763,6 +8788,55 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
   const win = document.getElementById("win");
   new MutationObserver(() => { if (!win.hidden && S && S.winTitle) document.getElementById("win-title").textContent = S.winTitle; })
     .observe(win, { attributes: true, attributeFilter: ["hidden"] });
+})();
+// ===== Teil 1: Geburtstagsgruß, Grußkarte nach Welt 10, Vollbild-Knopf =====
+// Am 31.12. erscheint beim Start einmal am Tag ein Geburtstagsgruß mit Torte und Konfetti.
+// Nach dem letzten Level von Welt 10 (vor dem Garten) kommt einmal je Spieler eine Grußkarte, über die Arne und Matze schauen.
+// Der Vollbild-Knopf erscheint, wenn das Spiel im Browser läuft (nicht als installierte App) und Vollbild möglich ist.
+// Idas Welt (aus dieser Datei gebaut) lässt den Block aus.
+(() => {
+  if (typeof IDA5 !== "undefined") return;
+  const ruhig = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const RB = ["#e8343a","#f2652a","#f79a1e","#f5c518","#8cc63f","#2fb35a","#1fb5b0","#2a8ae0","#4d5fd6","#8a4fc9"];
+  const regenbogen = t => { let i = 0; return t.split(" ").map(w => `<span class="lw">${[...w].map(c => `<span style="--i:${i++ % 10}" data-c="${c}">${c}</span>`).join("")}</span>`).join(""); };
+  const konfetti = () => { if (ruhig()) return; const k = document.createElement("div"); k.className = "l1-konfetti";
+    k.innerHTML = Array.from({ length: 70 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${RB[i % 10]};--t:${2.2 + Math.random() * 1.6}s;--d:${Math.random() * .8}s;--dx:${(Math.random() - .5) * 160}px;--r:${(Math.random() - .5) * 1080}deg"></i>`).join("");
+    document.body.appendChild(k); setTimeout(() => k.remove(), 4800); };
+  const karte = (inner, knopf, extra = "") => { const o = document.createElement("div"); o.className = "l1-ueber"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+    o.innerHTML = `<div class="l1-karte${extra}">${inner}<button type="button" class="primary">${knopf}</button></div>`;
+    document.body.appendChild(o); const b = o.querySelector("button"); b.focus();
+    const zu = () => o.remove(); b.addEventListener("click", zu); o.addEventListener("click", e => { if (e.target === o) zu(); });
+    konfetti(); return o; };
+  // 1) Geburtstag am 31.12.
+  const heute = new Date();
+  if (heute.getDate() === 31 && heute.getMonth() === 11) {
+    const key = "lw-geburtstag:" + heute.getFullYear();
+    let gesehen = false; try { gesehen = localStorage.getItem(key) === "1"; localStorage.setItem(key, "1"); } catch (e) {}
+    if (!gesehen) setTimeout(() => karte(`<svg class="l1-torte" viewBox="0 0 100 100" aria-hidden="true"><use href="#torte"/></svg>
+      <h2 class="rb" aria-label="Alles Gute zum Geburtstag, Lasse!">${regenbogen("Alles Gute zum Geburtstag, Lasse!")}</h2>`, "Danke!"), 700);
+  }
+  // 2) Grußkarte nach Welt 10 (letztes Level), vor dem Garten
+  const W10 = WORLDS.findIndex(w => w.theme === "familie");
+  const win = document.getElementById("win");
+  new MutationObserver(() => {
+    if (win.hidden || curWorld !== W10 || curLevel !== NL(W10) - 1) return;
+    const pl = P(); if (!pl || pl.gruss10) return; pl.gruss10 = 1; save();
+    setTimeout(() => karte(`<div class="l1-gucker a" aria-hidden="true">${ARNE_FULL}</div><div class="l1-gucker m" aria-hidden="true">${MATZE_FULL}</div>
+      <h2 class="rb" aria-label="Herzlichen Glückwunsch!">${regenbogen("Herzlichen Glückwunsch!")}</h2>
+      <p>Bist du bereit für den zweiten Teil?</p>`, "Ja!", " mit-gucker"), 1400);
+  }).observe(win, { attributes: true, attributeFilter: ["hidden"] });
+  // 3) Vollbild-Knopf auf dem Startbildschirm
+  const de = document.documentElement, geht = de.requestFullscreen || de.webkitRequestFullscreen;
+  const app = matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches || navigator.standalone;
+  if (geht && !app && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "l1-vollbild";
+    const voll = () => document.fullscreenElement || document.webkitFullscreenElement;
+    const zeig = () => { b.innerHTML = voll() ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/></svg>Vollbild aus`
+      : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>Vollbild`; };
+    b.addEventListener("click", () => { try { if (voll()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else geht.call(de); } catch (e) {} });
+    document.addEventListener("fullscreenchange", zeig); document.addEventListener("webkitfullscreenchange", zeig);
+    zeig(); document.getElementById("scr-players").appendChild(b);
+  }
 })();
 // ===== Teil 1: kleine Jubel-Animationen =====
 // Lasse lacht beim Treffer (dazu steigen drei Sternchen auf, der Begleiter hüpft mit), staunt beim Anstoßen

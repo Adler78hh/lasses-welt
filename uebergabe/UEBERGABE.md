@@ -170,3 +170,10 @@ Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet wei
 - Idas Welt überspringt den Block (`typeof IDA5`), sie hat eigene Reaktionen (t5-anim.js). Teil 2 unverändert.
 - Startbildschirm Teil 1: gestalteter Schriftzug `<h1 class="logo">` (Buchstaben einzeln, dicke dunkelblaue Kontur mit 3D-Kante,
   Regenbogen: jeder der 10 Buchstaben eigener Farbton (Regeln span[style="--i:N"]), La-Ola-Welle, Fußball über dem t, funkelnde Sterne). build5.py ersetzt ihn für Ida durch `<h1>Idas Welt</h1>`.
+
+### Lasses Welt (Teil 1): Geschenk-Extras (Block „Teil 1: Geburtstagsgruß, Grußkarte nach Welt 10, Vollbild-Knopf“)
+- Am 31.12. kommt beim Start einmal je Tag und Gerät ein Geburtstagsgruß („Alles Gute zum Geburtstag, Lasse!“, Torte, Konfetti); Schlüssel `lw-geburtstag:<Jahr>`.
+- Nach dem letzten Level von Welt 10 (Familie, vor dem Garten) einmal je Spieler (`gruss10`) eine Grußkarte
+  „Herzlichen Glückwunsch! Bist du bereit für den zweiten Teil?“, über die Arne und Matze schauen.
+- Vollbild-Knopf oben rechts auf dem Startbildschirm, nur im Browser (nicht als installierte App).
+- Regenbogen-Buchstaben: Klasse `.rb` nutzt dieselben Regeln wie `h1.logo`. Idas Welt überspringt den Block.
