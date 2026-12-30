@@ -629,6 +629,8 @@ body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-i
 .l1-puff b { position: absolute; left: -60px; width: 120px; top: -90px; font-family: var(--display); font-size: 34px; color: #fff; -webkit-text-stroke: 6px #17306e; paint-order: stroke fill; animation: l1pufftext 1.4s cubic-bezier(.3, 1.6, .5, 1) forwards; }
 @keyframes l1pufftext { 0% { transform: scale(0); opacity: 0; } 25% { transform: scale(1.2); opacity: 1; } 70% { transform: scale(1); opacity: 1; } 100% { transform: scale(1) translateY(-20px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .l1-st.voll .bild, .l1-abspann .himmel i { animation: none !important; } .l1-abspann .rolle { display: none; } .l1-abspann .ende { opacity: 1; pointer-events: auto; } .l1-puff { display: none; } }
+.box .squash:has(> .l1-schatten) { position: relative; }
+.box .l1-schatten { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .fx1 { position: absolute; left: calc(var(--x) * var(--t)); top: calc(var(--y) * var(--t)); width: var(--t); height: var(--t); pointer-events: none; z-index: 5; }
 .fx1 svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .fx1-dust svg { animation: f1dust 450ms ease-out forwards; }
@@ -9055,6 +9057,29 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
   if (typeof IDA5 !== "undefined" || typeof FX === "undefined") return;
   const base = FX.step;
   FX.step = function (from, dx, dy, pushed) { if (!pushed) SND.tok(); return base.apply(this, arguments); };
+})();
+// ===== Teil 1: Bei rollenden Bällen bleibt der Schatten unten (nur der Ball dreht sich, nicht sein Schatten) =====
+(() => {
+  if (typeof IDA5 !== "undefined") return;
+  const NS = "http://www.w3.org/2000/svg", fertig = new Map();
+  const istSchatten = (e) => /^#0000/i.test(e.getAttribute("fill") || "") && +(e.getAttribute("cy") || 0) >= 80;
+  // Aus einem Symbol zwei machen: „…-ohneschatten“ (dreht sich) und „…-schatten“ (bleibt stehen)
+  const teile = (id) => { if (fertig.has(id)) return fertig.get(id);
+    const sym = document.getElementById(id); let r = null;
+    const sh = sym ? [...sym.querySelectorAll("ellipse")].filter(istSchatten) : [];
+    if (sh.length) { const ohne = sym.cloneNode(true), nur = document.createElementNS(NS, "symbol");
+      ohne.id = id + "-ohneschatten"; [...ohne.querySelectorAll("ellipse")].filter(istSchatten).forEach(e => e.remove());
+      nur.id = id + "-schatten"; nur.setAttribute("viewBox", sym.getAttribute("viewBox") || "0 0 100 100"); sh.forEach(e => nur.appendChild(e.cloneNode(true)));
+      sym.parentNode.append(ohne, nur); r = { ohne: ohne.id, nur: nur.id }; }
+    fertig.set(id, r); return r; };
+  const rollt = (b) => T.rollsBox ? T.rollsBox(b) : typeof T.rolls === "function" ? T.rolls(curLevel) : T.rolls;
+  const base = loadLevel;
+  loadLevel = function (...a) { const r = base.apply(this, a);
+    boxes.forEach((b, i) => { const el = boxEls[i], u = el && el.querySelector(".spin use"); if (!u || !rollt(b)) return;
+      const t = teile(u.getAttribute("href").slice(1)); if (!t) return;
+      u.setAttribute("href", "#" + t.ohne);
+      el.querySelector(".squash").insertAdjacentHTML("afterbegin", `<svg class="l1-schatten" viewBox="0 0 100 100"><use href="#${t.nur}"/></svg>`); });
+    return r; };
 })();
 // ===== Teil 1: kleine Jubel-Animationen =====
 // Lasse lacht beim Treffer (dazu steigen drei Sternchen auf, der Begleiter hüpft mit), staunt beim Anstoßen
