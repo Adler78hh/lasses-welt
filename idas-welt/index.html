@@ -9024,7 +9024,8 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
     d.innerHTML = Array.from({ length: 9 }, (_, k) => { const a = k / 9 * Math.PI * 2; return `<svg viewBox="0 0 170 120" style="--dx:${(Math.cos(a) * 110).toFixed(0)}px;--dy:${(Math.sin(a) * 80).toFixed(0)}px"><use href="#wolke"/></svg>`; }).join("") + "<b>Puff!</b>";
     m.appendChild(d); setTimeout(() => d.remove(), 1600); };
   const baseMap = renderMap;
-  renderMap = function (...a) { const r = baseMap.apply(this, a); const w = document.querySelector("#map .world.reveal");
+  renderMap = function (...a) { const r = baseMap.apply(this, a); document.querySelector("#map-title small")?.remove(); // kein „x von 60 Leveln geschafft“
+    const w = document.querySelector("#map .world.reveal");
     if (w && !w.dataset.l1puff) { w.dataset.l1puff = "1"; fanfare(); if (!ruhig()) setTimeout(() => puff(w), 250); } return r; };
 })();
 // ===== Teil 1: kleine Jubel-Animationen =====
