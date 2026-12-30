@@ -137,7 +137,7 @@ Welten 7–9 direkt aus Lasses Welt (Themen `lego`, `pokemon`, `familie` werden 
 
 ## Offene Punkte
 
-- Download-Seite enthält noch die alte Fassung von Idas Welt (vor Duplo, Monster, Kinderzimmer).
+- Download-Seite: alle fünf Spiele am 30.12.2026 auf den aktuellen Stand gebracht (HTML und Web-App-ZIP, LIESMICH aus dem alten ZIP übernommen).
 
 
 ### Farbregel Idas Welt (geschobene Gegenstände)
@@ -184,3 +184,8 @@ Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet wei
 - Block „Teil 1: Stickerheft, Abspann nach dem Garten, Welt-Fanfare“: Knopf „Stickerheft“ auf der Weltkarte (Preis je Welt als Sticker,
   goldene Sterne); Abspann einmal je Spieler (`abspann`) nach Klick auf „Nochmal“/„Fertig!“ der Garten-Siegkarte, endet mit „Zu Teil 2“;
   beim Aufdecken einer Welt (`.world.reveal`) Fanfare (respektiert „lasse-ton“) und Wolken-Puff. Grußkarte Welt 10: „Ja!“ öffnet grosse-welt/, „Später“ schließt.
+
+**Lasses Welt (Teil 1), Töne und Schatten (30.12.2026):** `SND.tok` bei jedem Schritt ohne Schieben, `SND.bonk` beim Gegenlaufen
+(beides über Wrapper um `FX.step`/`FX.bump`, nur Lasse). Rollende Bälle (Taschenmonster, Tennis 1–4): Schatten-Ellipsen werden zur
+Laufzeit aus dem Symbol gelöst (`…-ohneschatten` dreht sich, `…-schatten` bleibt stehen, Wrapper um `loadLevel`). Idas Welt hat
+denselben Schattenfehler noch in Dinosaurier und Duplo. Kinderlachen beim Applaus wurde ausprobiert und auf Wunsch wieder entfernt.
