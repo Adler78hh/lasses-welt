@@ -7571,14 +7571,15 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
     o.innerHTML = html; document.body.appendChild(o); o.addEventListener("click", e => { if (e.target === o || e.target.closest(".l1-zu")) o.remove(); }); return o; };
   // ---- Stickerheft ----
   const heft = () => { const p = P(); if (!p) return; let st = 0, gold = 0, alle = 0;
-    const karten = welten().map(([w, i], k) => { const th = THEMES[w.theme], n = solvedIn(p, i), voll = n === NL(i), offen = worldOpen(p, i);
+    const sichtbar = welten().filter(([w, i]) => !w.bonus || worldOpen(p, i)); // Bonus-Sticker erst, wenn der Garten sichtbar ist
+    const karten = sichtbar.map(([w, i], k) => { const th = THEMES[w.theme], n = solvedIn(p, i), voll = n === NL(i), offen = worldOpen(p, i);
       const g = Array.from({ length: NL(i) }, (_, l) => isGold(p, i, l)); gold += g.filter(Boolean).length; alle += NL(i); if (voll) st++;
       const sym = th.prize ? th.prize.symbol : th.emblem, vb = sym === "schleife" ? "0 0 100 128" : "0 0 100 100";
       const name = offen ? (w.bonus ? w.name : `${i + 1} · ${w.name}`) : (w.bonus ? "Bonus" : `Welt ${i + 1}`);
       return `<div class="l1-st ${voll ? "voll" : offen ? "offen" : ""}" style="--dreh:${((k * 37) % 13 - 6)}deg;--d:${k * 60}ms">
         <div class="bild">${offen ? `<svg viewBox="${vb}" aria-hidden="true"><use href="#${sym}"/></svg>` : "<b>?</b>"}</div>
         <span class="name">${esc(name)}</span>${offen ? `<span class="sterne" aria-label="${g.filter(Boolean).length} goldene Sterne">${g.map(STERN).join("")}</span>` : ""}</div>`; }).join("");
-    const o = ueber(`<div class="l1-heft"><button type="button" class="l1-zu l1-x" aria-label="Stickerheft schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Lasses Stickerheft</h2><p class="l1-summe">${st} von ${welten().length} Stickern · ${gold} von ${alle} goldenen Sternen</p>
+    const o = ueber(`<div class="l1-heft"><button type="button" class="l1-zu l1-x" aria-label="Stickerheft schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2>Lasses Stickerheft</h2><p class="l1-summe">${st} von ${sichtbar.length} Stickern · ${gold} von ${alle} goldenen Sternen</p>
       <div class="l1-sticker">${karten}</div><button type="button" class="primary l1-zu">Zuklappen</button></div>`);
     o.querySelector(".l1-x").focus({ preventScroll: true }); o.querySelector(".l1-heft").scrollTop = 0; };
   const topbar = document.querySelector("#scr-map .topbar");
