@@ -194,3 +194,9 @@
       return html;
     }; }
 }
+
+// Weltkarte: kein „x von 60 Leveln geschafft“ unter Idas Namen (wie in Lasses Welt)
+(() => {
+  const base = renderMap;
+  renderMap = function (...a) { const r = base.apply(this, a); document.querySelector("#map-title small")?.remove(); return r; };
+})();
