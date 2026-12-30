@@ -193,3 +193,8 @@ denselben Schattenfix in `werkzeug/t5-anim.js` (betroffen: Dinosaurier, Taschenm
 **Alle fünf Spiele (30.12.2026):** Tok beim Gehen und Bonk beim Gegenlaufen gibt es jetzt überall (Methoden `SND.tok`/`SND.bonk`,
 Wrapper um `FX.step`/`FX.bump`; in Idas Welt über `werkzeug/t5-anim.js`). Lasses große Welt hat den Schattenfix für rollende Bälle
 (Fußball, Taschenmonster, Tennis) als eigenen Block am Ende des Skripts; Schatten dort mit Alpha-Hex-Farbe (`#0003`, `#2d303626`).
+
+**Updates aufs Handy (alle fünf Spiele, 30.12.2026):** `sw.js` lädt beim Installieren mit `cache: "reload"` (nie aus dem
+HTTP-Zwischenspeicher). Die Service-Worker-Zeile in `index.html` lädt die Seite bei `controllerchange` einmal neu, aber nie im Level
+(erst beim nächsten Tippen außerhalb). Die Zeile muss einzeilig bleiben (Vorschau-Dateien entfernen alle Zeilen mit „serviceWorker“) und
+mit `<script>if ("serviceWorker" in navigator)` beginnen (`build5.py` sucht danach). Eigene Zusatzblöcke nie in dieses Skript schreiben.

@@ -6849,7 +6849,7 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
 })();
 </script>
 
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+<script>
 // ===== Bei rollenden Bällen bleibt der Schatten unten (nur der Ball dreht sich, nicht sein Schatten) =====
 (() => {
   const NS = "http://www.w3.org/2000/svg", fertig = new Map();
@@ -6882,5 +6882,6 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
   if (FX.bump) { const bu = FX.bump; FX.bump = function () { SND.bonk(); return bu.apply(this, arguments); }; }
 })();
 </script>
+<script>if ("serviceWorker" in navigator) { /* bei neuer Fassung einmal neu laden (nicht mitten im Level) */ navigator.serviceWorker.register("sw.js").catch(() => {}); if (navigator.serviceWorker.controller) { let neu = false; const laden = () => { if (neu && (typeof screen !== "string" || screen !== "game")) location.reload(); }; navigator.serviceWorker.addEventListener("controllerchange", () => { neu = true; laden(); }); document.addEventListener("click", () => setTimeout(laden, 50)); } }</script>
 </body>
 </html>

@@ -7461,7 +7461,7 @@ const LOESUNGEN = new Proxy({}, { get: (_, k) => { const [w, l] = String(k).spli
 })();
 </script>
 
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+<script>
 // ===== Töne: kurzes „Tok“ bei jedem Schritt ohne Schieben, dumpfes „Bonk“ beim Gegenlaufen =====
 (() => {
   if (typeof FX === "undefined" || !SND.tok) return;
@@ -7469,5 +7469,6 @@ const LOESUNGEN = new Proxy({}, { get: (_, k) => { const [w, l] = String(k).spli
   if (FX.bump) { const bu = FX.bump; FX.bump = function () { SND.bonk(); return bu.apply(this, arguments); }; }
 })();
 </script>
+<script>if ("serviceWorker" in navigator) { /* bei neuer Fassung einmal neu laden (nicht mitten im Level) */ navigator.serviceWorker.register("sw.js").catch(() => {}); if (navigator.serviceWorker.controller) { let neu = false; const laden = () => { if (neu && (typeof screen !== "string" || screen !== "game")) location.reload(); }; navigator.serviceWorker.addEventListener("controllerchange", () => { neu = true; laden(); }); document.addEventListener("click", () => setTimeout(laden, 50)); } }</script>
 </body>
 </html>
