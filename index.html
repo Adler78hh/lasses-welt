@@ -5347,7 +5347,13 @@ const SND = (() => {
     // Applaus: viele kurze Klatscher über zwei Sekunden
     applause() { const c = ac(); if (!c) return; const t0 = c.currentTime + .05;
       for (let i = 0; i < 70; i++) { const t = t0 + Math.random() * 2.2 * Math.sqrt(Math.random()), s = noise(c, .04), f = c.createBiquadFilter(), g = c.createGain();
-        f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 1.2; env(g, t, .002, .035, .12 + Math.random() * .12); s.connect(f).connect(g).connect(c.destination); s.start(t); } }
+        f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 1.2; env(g, t, .002, .035, .12 + Math.random() * .12); s.connect(f).connect(g).connect(c.destination); s.start(t); } },
+    // Schritt: kurzes, hölzernes „Tok“ (wie ein Holzblock), jedes Mal minimal anders
+    tok(cc) { const c = cc || ac(); if (!c) return; const t = c.currentTime + .005, f0 = 820 * (1 + (Math.random() - .5) * .1);
+      [[f0, .2, "sine"], [f0 * 2.7, .05, "triangle"]].forEach(([f, v, typ]) => { const o = c.createOscillator(), g = c.createGain(); o.type = typ;
+        o.frequency.setValueAtTime(f * 1.06, t); o.frequency.exponentialRampToValueAtTime(f, t + .012); env(g, t, .002, .055, v); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .07); });
+      const k = noise(c, .015), kf = c.createBiquadFilter(), kg = c.createGain(); kf.type = "bandpass"; kf.frequency.value = 2500; kf.Q.value = 1.2;
+      env(kg, t, .001, .012, .05); k.connect(kf).connect(kg).connect(c.destination); k.start(t); }
   };
 })();
 // ===== Teil 1: weiche Effekte – Sternchen und ein Wort am Ziel, Staubwölkchen, Lasse freut sich, wackelt und jubelt =====
@@ -7645,6 +7651,12 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
   renderMap = function (...a) { const r = baseMap.apply(this, a); document.querySelector("#map-title small")?.remove(); // kein „x von 60 Leveln geschafft“
     const w = document.querySelector("#map .world.reveal");
     if (w && !w.dataset.l1puff) { w.dataset.l1puff = "1"; fanfare(); if (!ruhig()) setTimeout(() => puff(w), 250); } return r; };
+})();
+// ===== Teil 1: „Tok“ bei jedem Schritt ohne Schieben (nur Lasses Welt) =====
+(() => {
+  if (typeof IDA5 !== "undefined" || typeof FX === "undefined") return;
+  const base = FX.step;
+  FX.step = function (from, dx, dy, pushed) { if (!pushed) SND.tok(); return base.apply(this, arguments); };
 })();
 // ===== Teil 1: kleine Jubel-Animationen =====
 // Lasse lacht beim Treffer (dazu steigen drei Sternchen auf, der Begleiter hüpft mit), staunt beim Anstoßen
