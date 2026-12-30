@@ -9377,6 +9377,29 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
   const base = renderMap;
   renderMap = function (...a) { const r = base.apply(this, a); document.querySelector("#map-title small")?.remove(); return r; };
 })();
+
+// Idas Welt: bei rollenden Gegenständen (Dinosaurier, Duplo) bleibt der Schatten unten (nur der Ball dreht sich, nicht sein Schatten) =====
+(() => {
+  const NS = "http://www.w3.org/2000/svg", fertig = new Map();
+  const istSchatten = (e) => /^#0000/i.test(e.getAttribute("fill") || "") && +(e.getAttribute("cy") || 0) >= 80;
+  // Aus einem Symbol zwei machen: „…-ohneschatten“ (dreht sich) und „…-schatten“ (bleibt stehen)
+  const teile = (id) => { if (fertig.has(id)) return fertig.get(id);
+    const sym = document.getElementById(id); let r = null;
+    const sh = sym ? [...sym.querySelectorAll("ellipse")].filter(istSchatten) : [];
+    if (sh.length) { const ohne = sym.cloneNode(true), nur = document.createElementNS(NS, "symbol");
+      ohne.id = id + "-ohneschatten"; [...ohne.querySelectorAll("ellipse")].filter(istSchatten).forEach(e => e.remove());
+      nur.id = id + "-schatten"; nur.setAttribute("viewBox", sym.getAttribute("viewBox") || "0 0 100 100"); sh.forEach(e => nur.appendChild(e.cloneNode(true)));
+      sym.parentNode.append(ohne, nur); r = { ohne: ohne.id, nur: nur.id }; }
+    fertig.set(id, r); return r; };
+  const rollt = (b) => T.rollsBox ? T.rollsBox(b) : typeof T.rolls === "function" ? T.rolls(curLevel) : T.rolls;
+  const base = loadLevel;
+  loadLevel = function (...a) { const r = base.apply(this, a);
+    boxes.forEach((b, i) => { const el = boxEls[i], u = el && el.querySelector(".spin use"); if (!u || !rollt(b)) return;
+      const t = teile(u.getAttribute("href").slice(1)); if (!t) return;
+      u.setAttribute("href", "#" + t.ohne);
+      el.querySelector(".squash").insertAdjacentHTML("afterbegin", `<svg class="l1-schatten" viewBox="0 0 100 100"><use href="#${t.nur}"/></svg>`); });
+    return r; };
+})();
 </script>
 
 <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>

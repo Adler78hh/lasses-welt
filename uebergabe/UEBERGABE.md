@@ -188,4 +188,4 @@ Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet wei
 **Lasses Welt (Teil 1), Töne und Schatten (30.12.2026):** `SND.tok` bei jedem Schritt ohne Schieben, `SND.bonk` beim Gegenlaufen
 (beides über Wrapper um `FX.step`/`FX.bump`, nur Lasse). Rollende Bälle (Taschenmonster, Tennis 1–4): Schatten-Ellipsen werden zur
 Laufzeit aus dem Symbol gelöst (`…-ohneschatten` dreht sich, `…-schatten` bleibt stehen, Wrapper um `loadLevel`). Idas Welt hat
-denselben Schattenfehler noch in Dinosaurier und Duplo. Kinderlachen beim Applaus wurde ausprobiert und auf Wunsch wieder entfernt.
+denselben Schattenfix in `werkzeug/t5-anim.js` (betroffen: Dinosaurier, Taschenmonster). Kinderlachen beim Applaus wurde ausprobiert und auf Wunsch wieder entfernt.
