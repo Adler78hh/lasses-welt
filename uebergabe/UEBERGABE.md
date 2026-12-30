@@ -189,3 +189,7 @@ Idas Welt Arne (Arne und Matze bei Welt 2). Cheat-Profil `bock3112` schaltet wei
 (beides über Wrapper um `FX.step`/`FX.bump`, nur Lasse). Rollende Bälle (Taschenmonster, Tennis 1–4): Schatten-Ellipsen werden zur
 Laufzeit aus dem Symbol gelöst (`…-ohneschatten` dreht sich, `…-schatten` bleibt stehen, Wrapper um `loadLevel`). Idas Welt hat
 denselben Schattenfix in `werkzeug/t5-anim.js` (betroffen: Dinosaurier, Taschenmonster). Kinderlachen beim Applaus wurde ausprobiert und auf Wunsch wieder entfernt.
+
+**Alle fünf Spiele (30.12.2026):** Tok beim Gehen und Bonk beim Gegenlaufen gibt es jetzt überall (Methoden `SND.tok`/`SND.bonk`,
+Wrapper um `FX.step`/`FX.bump`; in Idas Welt über `werkzeug/t5-anim.js`). Lasses große Welt hat den Schattenfix für rollende Bälle
+(Fußball, Taschenmonster, Tennis) als eigenen Block am Ende des Skripts; Schatten dort mit Alpha-Hex-Farbe (`#0003`, `#2d303626`).

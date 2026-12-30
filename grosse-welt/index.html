@@ -5059,7 +5059,18 @@ const SND = (() => {
     // Applaus: viele kurze Klatscher über zwei Sekunden
     applause() { const c = ac(); if (!c) return; const t0 = c.currentTime + .05;
       for (let i = 0; i < 70; i++) { const t = t0 + Math.random() * 2.2 * Math.sqrt(Math.random()), s = noise(c, .04), f = c.createBiquadFilter(), g = c.createGain();
-        f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 1.2; env(g, t, .002, .035, .12 + Math.random() * .12); s.connect(f).connect(g).connect(c.destination); s.start(t); } }
+        f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 1.2; env(g, t, .002, .035, .12 + Math.random() * .12); s.connect(f).connect(g).connect(c.destination); s.start(t); } },
+    // Gegen Wand oder festen Gegenstand gelaufen: dumpfes, weiches „Bonk“
+    bonk(cc) { const c = cc || ac(); if (!c) return; const t = c.currentTime + .005, o = c.createOscillator(), g = c.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(70, t + .16); env(g, t, .004, .18, .6); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .2);
+      const k = noise(c, .08), kf = c.createBiquadFilter(), kg = c.createGain(); kf.type = "lowpass"; kf.frequency.value = 420;
+      env(kg, t, .002, .07, .35); k.connect(kf).connect(kg).connect(c.destination); k.start(t); },
+    // Schritt: kurzes, hölzernes „Tok“ (wie ein Holzblock), jedes Mal minimal anders
+    tok(cc) { const c = cc || ac(); if (!c) return; const t = c.currentTime + .005, f0 = 820 * (1 + (Math.random() - .5) * .1);
+      [[f0, .55, "triangle"], [f0 * 2.7, .12, "triangle"], [f0 / 2, .25, "sine"]].forEach(([f, v, typ]) => { const o = c.createOscillator(), g = c.createGain(); o.type = typ;
+        o.frequency.setValueAtTime(f * 1.06, t); o.frequency.exponentialRampToValueAtTime(f, t + .012); env(g, t, .002, .08, v); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .1); });
+      const k = noise(c, .015), kf = c.createBiquadFilter(), kg = c.createGain(); kf.type = "bandpass"; kf.frequency.value = 2500; kf.Q.value = 1.2;
+      env(kg, t, .001, .015, .14); k.connect(kf).connect(kg).connect(c.destination); k.start(t); }
   };
 })();
 
@@ -6838,6 +6849,38 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
 })();
 </script>
 
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// ===== Bei rollenden Bällen bleibt der Schatten unten (nur der Ball dreht sich, nicht sein Schatten) =====
+(() => {
+  const NS = "http://www.w3.org/2000/svg", fertig = new Map();
+  const istSchatten = (e) => /^#([0-9a-f]{4}|[0-9a-f]{8})$/i.test(e.getAttribute("fill") || "") && +(e.getAttribute("cy") || 0) >= 80;
+  const teile = (id) => { if (fertig.has(id)) return fertig.get(id);
+    const sym = document.getElementById(id); let r = null;
+    const sh = sym ? [...sym.querySelectorAll("ellipse")].filter(istSchatten) : [];
+    if (sh.length) { const ohne = sym.cloneNode(true), nur = document.createElementNS(NS, "symbol");
+      ohne.id = id + "-ohneschatten"; [...ohne.querySelectorAll("ellipse")].filter(istSchatten).forEach(e => e.remove());
+      nur.id = id + "-schatten"; nur.setAttribute("viewBox", sym.getAttribute("viewBox") || "0 0 100 100"); nur.setAttribute("overflow", "visible"); sh.forEach(e => nur.appendChild(e.cloneNode(true)));
+      sym.parentNode.append(ohne, nur); r = { ohne: ohne.id, nur: nur.id }; }
+    fertig.set(id, r); return r; };
+  const rollt = (b) => T.rollsBox ? T.rollsBox(b) : typeof T.rolls === "function" ? T.rolls(curLevel) : T.rolls;
+  const base = loadLevel;
+  loadLevel = function (...a) { const r = base.apply(this, a);
+    boxes.forEach((b, i) => { const el = boxEls[i], u = el && el.querySelector(".spin use"); if (!u || !rollt(b)) return;
+      const t = teile(u.getAttribute("href").slice(1)); if (!t) return;
+      u.setAttribute("href", "#" + t.ohne);
+      el.querySelector(".spin").insertAdjacentHTML("beforebegin", `<svg class="schatten-fest" viewBox="0 0 100 100" overflow="visible"><use href="#${t.nur}"/></svg>`); });
+    return r; };
+  const st = document.createElement("style");
+  st.textContent = ".box .squash:has(> .schatten-fest) { position: relative; } .box .schatten-fest { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transform: scale(1.12); }";
+  document.head.appendChild(st);
+})();
+
+// ===== Töne: kurzes „Tok“ bei jedem Schritt ohne Schieben, dumpfes „Bonk“ beim Gegenlaufen =====
+(() => {
+  if (typeof FX === "undefined" || !SND.tok) return;
+  const st = FX.step; FX.step = function (from, dx, dy, pushed) { if (!pushed) SND.tok(); return st.apply(this, arguments); };
+  if (FX.bump) { const bu = FX.bump; FX.bump = function () { SND.bonk(); return bu.apply(this, arguments); }; }
+})();
+</script>
 </body>
 </html>

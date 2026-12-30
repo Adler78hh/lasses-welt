@@ -223,3 +223,10 @@
       el.querySelector(".squash").insertAdjacentHTML("afterbegin", `<svg class="l1-schatten" viewBox="0 0 100 100"><use href="#${t.nur}"/></svg>`); });
     return r; };
 })();
+
+// Idas Welt, Töne: kurzes „Tok“ bei jedem Schritt ohne Schieben, dumpfes „Bonk“ beim Gegenlaufen =====
+(() => {
+  if (typeof FX === "undefined" || !SND.tok) return;
+  const st = FX.step; FX.step = function (from, dx, dy, pushed) { if (!pushed) SND.tok(); return st.apply(this, arguments); };
+  if (FX.bump) { const bu = FX.bump; FX.bump = function () { SND.bonk(); return bu.apply(this, arguments); }; }
+})();
