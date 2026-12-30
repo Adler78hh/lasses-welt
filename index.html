@@ -5350,6 +5350,11 @@ const SND = (() => {
     applause() { const c = ac(); if (!c) return; const t0 = c.currentTime + .05;
       for (let i = 0; i < 70; i++) { const t = t0 + Math.random() * 2.2 * Math.sqrt(Math.random()), s = noise(c, .04), f = c.createBiquadFilter(), g = c.createGain();
         f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 1.2; env(g, t, .002, .035, .12 + Math.random() * .12); s.connect(f).connect(g).connect(c.destination); s.start(t); } },
+    // Gegen Wand oder festen Gegenstand gelaufen: dumpfes, weiches „Bonk“
+    bonk(cc) { const c = cc || ac(); if (!c) return; const t = c.currentTime + .005, o = c.createOscillator(), g = c.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(70, t + .16); env(g, t, .004, .18, .6); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .2);
+      const k = noise(c, .08), kf = c.createBiquadFilter(), kg = c.createGain(); kf.type = "lowpass"; kf.frequency.value = 420;
+      env(kg, t, .002, .07, .35); k.connect(kf).connect(kg).connect(c.destination); k.start(t); },
     // Schritt: kurzes, hölzernes „Tok“ (wie ein Holzblock), jedes Mal minimal anders
     tok(cc) { const c = cc || ac(); if (!c) return; const t = c.currentTime + .005, f0 = 820 * (1 + (Math.random() - .5) * .1);
       [[f0, .55, "triangle"], [f0 * 2.7, .12, "triangle"], [f0 / 2, .25, "sine"]].forEach(([f, v, typ]) => { const o = c.createOscillator(), g = c.createGain(); o.type = typ;
@@ -7659,6 +7664,7 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
   if (typeof IDA5 !== "undefined" || typeof FX === "undefined") return;
   const base = FX.step;
   FX.step = function (from, dx, dy, pushed) { if (!pushed) SND.tok(); return base.apply(this, arguments); };
+  if (FX.bump) { const baseBump = FX.bump; FX.bump = function () { SND.bonk(); return baseBump.apply(this, arguments); }; }
 })();
 // ===== Teil 1: Bei rollenden Bällen bleibt der Schatten unten (nur der Ball dreht sich, nicht sein Schatten) =====
 (() => {
