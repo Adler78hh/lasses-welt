@@ -5347,7 +5347,25 @@ const SND = (() => {
     // Applaus: viele kurze Klatscher über zwei Sekunden
     applause() { const c = ac(); if (!c) return; const t0 = c.currentTime + .05;
       for (let i = 0; i < 70; i++) { const t = t0 + Math.random() * 2.2 * Math.sqrt(Math.random()), s = noise(c, .04), f = c.createBiquadFilter(), g = c.createGain();
-        f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 1.2; env(g, t, .002, .035, .12 + Math.random() * .12); s.connect(f).connect(g).connect(c.destination); s.start(t); } }
+        f.type = "bandpass"; f.frequency.value = 900 + Math.random() * 1800; f.Q.value = 1.2; env(g, t, .002, .035, .12 + Math.random() * .12); s.connect(f).connect(g).connect(c.destination); s.start(t); } },
+    // Kinderlachen: zwei Kinder kichern „hihihi“ und „hahaha“ (Stimme aus Sägezahn mit zwei Formanten, davor ein Hauch)
+    lachen(cc) { const c = cc || ac(); if (!c) return; const t0 = c.currentTime + .25, out = c.createGain(); out.gain.value = .9; out.connect(c.destination);
+      const kind = (start, f0, F1, F2, n, gap, pan) => { const p = c.createStereoPanner ? c.createStereoPanner() : null; if (p) { p.pan.value = pan; p.connect(out); }
+        for (let i = 0; i < n; i++) { const t = start + i * gap * (1 + i * .04), d = gap * .62, hoch = f0 * (1.12 - i * .035) * (1 + (Math.random() - .5) * .05);
+          const o = c.createOscillator(), vib = c.createOscillator(), vg = c.createGain(), g = c.createGain(); o.type = "sawtooth";
+          o.frequency.setValueAtTime(hoch * 1.08, t); o.frequency.exponentialRampToValueAtTime(hoch * .86, t + d);
+          vib.frequency.value = 24; vg.gain.value = hoch * .03; vib.connect(vg).connect(o.frequency);
+          const lauf = (i < n - 1 ? 1 : .7) * (.55 + .45 * Math.sin(Math.PI * (i + 1) / (n + 1)));
+          g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16 * lauf, t + .025); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+          [[F1, 6, 1], [F2, 9, .55], [F2 * 1.6, 10, .2]].forEach(([fq, q, v]) => { const f = c.createBiquadFilter(), fg = c.createGain(); f.type = "bandpass"; f.frequency.value = fq; f.Q.value = q; fg.gain.value = v * 4;
+            o.connect(f).connect(fg).connect(g); });
+          g.connect(p || out); o.start(t); o.stop(t + d + .03); vib.start(t); vib.stop(t + d + .03);
+          const h = noise(c, .07), hf = c.createBiquadFilter(), hg = c.createGain(); hf.type = "bandpass"; hf.frequency.value = F2; hf.Q.value = 1.5;
+          hg.gain.setValueAtTime(.0001, t - .045); hg.gain.exponentialRampToValueAtTime(.05 * lauf, t - .015); hg.gain.exponentialRampToValueAtTime(.0001, t + .02);
+          h.connect(hf).connect(hg).connect(p || out); h.start(t - .05); } };
+      kind(t0, 470, 1050, 1900, 7, .17, -.35);           // „hahaha“
+      kind(t0 + .42, 560, 420, 2900, 8, .135, .4);        // „hihihi“ (höher, schneller)
+      kind(t0 + 1.5, 500, 900, 2200, 4, .16, -.1); }       // noch ein kleines Nachkichern
   };
 })();
 // ===== Teil 1: weiche Effekte – Sternchen und ein Wort am Ziel, Staubwölkchen, Lasse freut sich, wackelt und jubelt =====
@@ -7645,6 +7663,12 @@ for (const T of [THEMES.pokemon, THEMES.pokemon2]) for (const S of T.scenes) {
   renderMap = function (...a) { const r = baseMap.apply(this, a); document.querySelector("#map-title small")?.remove(); // kein „x von 60 Leveln geschafft“
     const w = document.querySelector("#map .world.reveal");
     if (w && !w.dataset.l1puff) { w.dataset.l1puff = "1"; fanfare(); if (!ruhig()) setTimeout(() => puff(w), 250); } return r; };
+})();
+// ===== Teil 1: Kinderlachen zum Applaus (nur Lasses Welt) =====
+(() => {
+  if (typeof IDA5 !== "undefined") return;
+  const base = SND.applause;
+  SND.applause = function () { base.call(SND); SND.lachen(); };
 })();
 // ===== Teil 1: kleine Jubel-Animationen =====
 // Lasse lacht beim Treffer (dazu steigen drei Sternchen auf, der Begleiter hüpft mit), staunt beim Anstoßen
