@@ -203,5 +203,5 @@ mit `<script>if ("serviceWorker" in navigator)` beginnen (`build5.py` sucht dana
 Paillettenkleid (Helfer `idaKleid`), pinke Strumpfhose, längere Haare und hat oben keine Schneidezähne. Idas Welt wurde dafür
 **nicht** neu gebaut (noch offen, ob sie es auch bekommen soll). Achtung: Beim nächsten `build5.py` übernimmt Idas Welt die neue Ida.
 
-**Festlicher Lasse auf dem Titel (31.12.2026):** `LASSE_FEST` (weißes Hemd, schwarze Weste, goldene Glitzerfliege) steht jedes Jahr
+**Festlicher Lasse auf dem Titel (31.12.2026):** `LASSE_FEST` (weißes Hemd, schwarze Weste, goldene Glitzerfliege, goldener Glitzer-Partyhut `LASSE_FEST_HUT`) steht jedes Jahr
 am 31.12. (Geburtstag) und 1.1. auf dem Titelbild (`lasseFesttag()`), sonst der Fußballer. Nur Lasses Welt; Idas Welt nicht neu gebaut.
