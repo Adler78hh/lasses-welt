@@ -208,3 +208,4 @@ am 31.12. (Geburtstag) und 1.1. auf dem Titelbild (`lasseFesttag()`), sonst der 
 Am 31.12. und 1.1. tragen auf dem Titelbild auch Anna (`ANNA_FEST`: goldenes Paillettenkleid, schwarze Strumpfhose, silberner Glitzerhut)
 und Sören (`SOEREN_FEST`: weißes Hemd, schwarze Glitzerfliege, schwarze Hosenträger, blauer Glitzerhut) Festliches (`heroFig`, `glitzerHut`).
 Opa trägt dann `OPA_FEST`: dunkelblauen Pullover mit Tannenbäumen und roten Kugeln (`HERO_FEST`).
+Oma Ilse trägt dann `ILSE_FEST`: hellrosa T-Shirt mit Tannenbaum und goldenen Kugeln, fuchsiafarbene Jacke, rote Hose.

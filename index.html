@@ -3504,6 +3504,20 @@ const ILSE_FULL = `<svg viewBox="0 0 100 200">
   <rect x="45" y="56" width="10" height="11" rx="4" fill="#f2cdb0" ${IK}/>
   ${ilseHead(50, 36)}
 </svg>`;
+// Oma Ilse an Silvester/Neujahr: hellrosa T-Shirt mit Tannenbaum und goldenen Kugeln, fuchsiafarbene Jacke, rote Hose
+const ILSE_FEST = `<svg viewBox="0 0 100 200">
+  <ellipse cx="50" cy="196" rx="28" ry="4" fill="#00000018"/>
+  <path d="M36 120l-1 70h13l2-50 2 50h13l-1-70z" fill="#d6262b" ${IK}/>
+  <ellipse cx="41" cy="193" rx="9" ry="4.4" fill="#6b4a3a" ${IK}/><ellipse cx="59" cy="193" rx="9" ry="4.4" fill="#6b4a3a" ${IK}/>
+  <path d="M31 72q-7 22-5 46M69 72q7 22 5 46" stroke="#4a3728" stroke-width="12.6" stroke-linecap="round" fill="none"/><path d="M31 72q-7 22-5 46M69 72q7 22 5 46" stroke="#d6247e" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <circle cx="26" cy="122" r="5.4" fill="#f2cdb0" ${IK}/><circle cx="74" cy="122" r="5.4" fill="#f2cdb0" ${IK}/>
+  <path d="M31 126V80q0-16 19-16t19 16v46z" fill="#ffd9e6" ${IK}/><path d="M43 66q7 5 14 0" fill="none" stroke="#f2a9c2" stroke-width="2.6"/><g transform="translate(50 94) scale(.74) translate(-50 -92)"><path d="M50 80l7 9h-3l5 8h-4l5 8H40l5-8h-4l5-8h-3z" fill="#2f9a52" stroke="#16381f" stroke-width="1.2" stroke-linejoin="round"/><rect x="48.4" y="105" width="3.2" height="4" fill="#8a5a2b"/><path d="M50 76.4l.9 2 2.1.3-1.6 1.4.5 2.1-1.9-1.1-1.9 1.1.5-2.1-1.6-1.4 2.1-.3z" fill="#ffd23a" stroke="#c98d0e" stroke-width=".5"/><circle cx="48" cy="87" r="1.7" fill="#f2c230" stroke="#b07c10" stroke-width=".6"/><circle cx="52.6" cy="91.4" r="1.7" fill="#f2c230" stroke="#b07c10" stroke-width=".6"/><circle cx="46" cy="95.6" r="1.7" fill="#f2c230" stroke="#b07c10" stroke-width=".6"/><circle cx="53.6" cy="99.6" r="1.7" fill="#f2c230" stroke="#b07c10" stroke-width=".6"/><circle cx="44.4" cy="103.4" r="1.7" fill="#f2c230" stroke="#b07c10" stroke-width=".6"/><circle cx="49.6" cy="102.6" r="1.7" fill="#f2c230" stroke="#b07c10" stroke-width=".6"/><circle cx="56" cy="103.6" r="1.7" fill="#f2c230" stroke="#b07c10" stroke-width=".6"/></g><path d="M31 126V80q0-14 13-15.6l-3 61.6zM69 126V80q0-14-13-15.6l3 61.6z" fill="#d6247e" ${IK}/><path d="M44 64.4l-6 12 4 3M56 64.4l6 12-4 3" fill="none" stroke="#a3155c" stroke-width="1.8" stroke-linejoin="round"/><path d="M33 112h6M61 112h6" stroke="#a3155c" stroke-width="1.6" stroke-linecap="round"/>
+  ${ilsePearls(50, 66, 12)}
+  
+  
+  <rect x="45" y="56" width="10" height="11" rx="4" fill="#f2cdb0" ${IK}/>
+  ${ilseHead(50, 36)}
+</svg>`;
 // ===== Opa: Eierkopf und große Nase wie Sören, nur älter; Glatze mit schmalem weißgrauem Haarkranz, breites Lachen, etwas fülliger =====
 // Kleidung (nicht vorgegeben): rot-braun kariertes Hemd mit Hosenträgern, braune Cordhose
 const OK = `stroke="#4a3728" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"`;
@@ -5315,12 +5329,12 @@ const LASSE_FEST = lasseBase("#ffffff", "#1d1f27", "#16181f",
   <circle cx="50" cy="70" r="1" fill="#c9ccd6" stroke="${INK}" stroke-width=".6"/>`, HAIR_STRUBBEL + LASSE_FEST_HUT);
 const lasseFesttag = (d = new Date()) => (d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1);
 const LOGO_LASSE = (typeof LASSE_CLASSIC !== "undefined" ? LASSE_CLASSIC : lasseFesttag() ? LASSE_FEST : LASSE.fussball).replace("<svg ", `<svg x="${280 - 96}" y="${318 - 186}" width="192" height="192" overflow="visible" `);
-const HERO_FEST = () => ({ SOEREN: SOEREN_FEST, ANNA: ANNA_FEST, OPA: softFill(OPA_FEST, LOGO_SOFT.OPA[1], LOGO_SOFT.OPA[2]) });
+const HERO_FEST = () => ({ SOEREN: SOEREN_FEST, ANNA: ANNA_FEST, OPA: softFill(OPA_FEST, LOGO_SOFT.OPA[1], LOGO_SOFT.OPA[2]), ILSE: ILSE_FEST });
 const heroFig = (name) => lasseFesttag() && HERO_FEST()[name] ? logoIds(HERO_FEST()[name]) : logoFig(name);
 const FAMILY_HERO = `<svg viewBox="${typeof COMIC_LOGO === "undefined" ? "34 54 506 270" : "34 36 506 288"}" role="img" aria-label="Lasse mit Familie und Freunden: Papa Sören, Mama Anna, Schwester Ida, Oma Ilse und Opa, Oma Gobi, Arne und Matze, Christian, Alex und Enni, Levi, Willem, Lucas, Miko und Ege">
   <ellipse cx="287" cy="318" rx="248" ry="9" fill="#2a3f8414"/>
   <!-- hinten links: Oma Gobi, daneben Oma Ilse und Opa als Paar -->
-  ${placeFull(logoFig("GOBI"), 96, 244, .84, "GOBI")}${placeFull(logoFig("ILSE"), 138, 246, .84, "ILSE")}${placeFull(heroFig("OPA"), 180, 248, .86, "OPA")}
+  ${placeFull(logoFig("GOBI"), 96, 244, .84, "GOBI")}${placeFull(heroFig("ILSE"), 138, 246, .84, "ILSE")}${placeFull(heroFig("OPA"), 180, 248, .86, "OPA")}
   <!-- hinten rechts: Arne und Matze, daneben Christian und Alex -->
   ${placeFull(logoFig("ARNE"), 382, 246, .86, "ARNE")}${placeFull(logoFig("MATZE"), 424, 244, .86, "MATZE")}
   ${placeFull(logoFig("CHRISTIAN"), 468, 248, .86, "CHRISTIAN")}${placeFull(logoFig("ALEX"), 510, 250, .86, "ALEX")}
