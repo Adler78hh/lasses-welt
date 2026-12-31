@@ -211,3 +211,4 @@ Opa trägt dann `OPA_FEST`: dunkelblauen Pullover mit Tannenbäumen und roten Ku
 Oma Ilse trägt dann `ILSE_FEST`: hellrosa T-Shirt mit Tannenbaum und goldenen Kugeln, fuchsiafarbene Jacke, rote Hose.
 Arne (`ARNE_FEST`: weißes Hemd mit Kirschen, schwarze Krawatte, schwarze Jacke, hellblaue Jeans) und Oma Gobi (`GOBI_FEST`: orange Jacke mit Mistelzweigen, silbernes Glitzer-T-Shirt, oranger Glitzerhut). Glitzer-Helfer (`funkelStern`, `glitzerPunkt`, `glitzerHut`) stehen vor `const LASSE = {`.
 Matze (`MATZE_FEST`: weißes Hemd, dunkelrote Jacke, dunkelgrüne Glitzerfliege, dunkelgrüner Glitzerhut statt Basecap).
+Christian (`CHRISTIAN_FEST`: weißes Hemd, goldener Glitzerhut) und Alex (`ALEX_FEST`: pinkes Glitzerkleid mit Puffärmeln).
