@@ -207,3 +207,4 @@ Paillettenkleid (Helfer `idaKleid`), pinke Strumpfhose, längere Haare und hat o
 am 31.12. (Geburtstag) und 1.1. auf dem Titelbild (`lasseFesttag()`), sonst der Fußballer. Nur Lasses Welt; Idas Welt nicht neu gebaut.
 Am 31.12. und 1.1. tragen auf dem Titelbild auch Anna (`ANNA_FEST`: goldenes Paillettenkleid, schwarze Strumpfhose, silberner Glitzerhut)
 und Sören (`SOEREN_FEST`: weißes Hemd, schwarze Glitzerfliege, schwarze Hosenträger, blauer Glitzerhut) Festliches (`heroFig`, `glitzerHut`).
+Opa trägt dann `OPA_FEST`: dunkelblauen Pullover mit Tannenbäumen und roten Kugeln (`HERO_FEST`).
