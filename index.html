@@ -108,6 +108,7 @@ h1.logo .s1 { left: -.1em; top: .05em; } h1.logo .s2 { right: -.16em; bottom: .1
 .title .hero { width: 120px; height: 120px; }
 .title .hero .body { transform-origin: 50% 92%; transform-box: view-box; animation: idle 1.6s ease-in-out infinite; }
 .title .hero.family { width: min(560px, 100%); height: auto; aspect-ratio: 506 / 270; position: relative; }
+.title .hero.family.fest { margin-top: 30px; } /* Silvester/Neujahr: Platz für die Partyhüte unter dem Vollbild-Knopf */
 .title .hero.family > svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .title .hero.family::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -1%; height: 5%; border-radius: 50%; background: #2a3f8418; z-index: -1; }
 .title .hero.family > img { width: 100%; height: 100%; display: block; }
@@ -3764,7 +3765,7 @@ const ALEX_FULL = `<svg viewBox="0 0 100 200">
 // Alex an Silvester/Neujahr: pinkes Glitzerkleid mit Puffärmeln
 const ALEX_FEST = `<svg viewBox="0 0 100 200">
   <ellipse cx="50" cy="196" rx="28" ry="4" fill="#00000018"/>
-  <path d="M41 150v36M59 150v36" stroke="#4a3728" stroke-width="9.4" stroke-linecap="round"/><path d="M41 150v36M59 150v36" stroke="#f6d2b4" stroke-width="5" stroke-linecap="round"/>
+  <path d="M41 150v36M59 150v36" stroke="#4a3728" stroke-width="9.4" stroke-linecap="round"/><path d="M41 150v36M59 150v36" stroke="#ff8cc6" stroke-width="5" stroke-linecap="round"/>
   <ellipse cx="40" cy="193" rx="9.4" ry="4.6" fill="#f4f4f4" ${XK}/><ellipse cx="60" cy="193" rx="9.4" ry="4.6" fill="#f4f4f4" ${XK}/>
   <path d="M30 74q-7 22-5 44M70 74q7 22 5 44" stroke="#4a3728" stroke-width="12.6" stroke-linecap="round" fill="none"/><path d="M30 74q-7 22-5 44M70 74q7 22 5 44" stroke="#f6d2b4" stroke-width="8" stroke-linecap="round" fill="none"/>
   <circle cx="25" cy="122" r="5.4" fill="#f6d2b4" ${XK}/><circle cx="75" cy="122" r="5.4" fill="#f6d2b4" ${XK}/>
@@ -3772,6 +3773,8 @@ const ALEX_FEST = `<svg viewBox="0 0 100 200">
   <path d="M43 68q7 6 14 0" stroke="#c22a78" stroke-width="2.4" fill="none"/>
   <rect x="45" y="58" width="10" height="10" rx="4" fill="#f6d2b4" ${XK}/>
   ${alexHead(50, 40)}
+  ${glitzerHut(50, 20, 22, 15, 0, ["#ff4fa3", "#c22a78", "#ffd1e8", "#ffd1e8", "#c22a78", "#ff8cc6", "#ffffff"])}
+  <!-- Propeller oben auf dem Hut, dreht sich --><path d="M50 4v-4" stroke="#4a3728" stroke-width="2.4" stroke-linecap="round"/><g transform="translate(50 0)"><g><animateTransform attributeName="transform" type="scale" values="1 1;.12 1;-1 1;.12 1;1 1" dur=".7s" repeatCount="indefinite"/><path d="M0 0q-5-3.4-10-1.4q-1 1.4 0 2.8q5 2 10-1.4z" fill="#3fc1e8" stroke="#4a3728" stroke-width="1.2" stroke-linejoin="round"/><path d="M0 0q5 3.4 10 1.4q1-1.4 0-2.8q-5-2-10 1.4z" fill="#ffd23a" stroke="#4a3728" stroke-width="1.2" stroke-linejoin="round"/></g><circle r="1.8" fill="#ff4fa3" stroke="#4a3728" stroke-width="1.1"/></g>
 </svg>`;
 // ===== Enni: Kleinkind, feine rotblonde Haare mit Büschel oben und Seitenpony, große blaue Augen, Pausbacken,
 // weißes Shirt mit bunten Sternchen, weiße Hose, Kordel mit gebasteltem Kartonmonster =====
@@ -6010,7 +6013,7 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
 let confirmDel = null;
 function renderPlayers() {
   const hero = document.getElementById("hero");
-  if (typeof FAMILY_HERO !== "undefined") { hero.classList.add("family"); hero.innerHTML = FAMILY_HERO; } else hero.innerHTML = LASSE.fussball;
+  if (typeof FAMILY_HERO !== "undefined") { hero.classList.add("family"); if (typeof lasseFesttag === "function" && lasseFesttag()) hero.classList.add("fest"); hero.innerHTML = FAMILY_HERO; } else hero.innerHTML = LASSE.fussball;
   const list = document.getElementById("player-list");
   list.innerHTML = store.players.map(p => `
     <div>

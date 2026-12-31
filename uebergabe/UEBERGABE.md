@@ -212,3 +212,4 @@ Oma Ilse trägt dann `ILSE_FEST`: hellrosa T-Shirt mit Tannenbaum und goldenen K
 Arne (`ARNE_FEST`: weißes Hemd mit Kirschen, schwarze Krawatte, schwarze Jacke, hellblaue Jeans) und Oma Gobi (`GOBI_FEST`: orange Jacke mit Mistelzweigen, silbernes Glitzer-T-Shirt, oranger Glitzerhut). Glitzer-Helfer (`funkelStern`, `glitzerPunkt`, `glitzerHut`) stehen vor `const LASSE = {`.
 Matze (`MATZE_FEST`: weißes Hemd, dunkelrote Jacke, dunkelgrüne Glitzerfliege, dunkelgrüner Glitzerhut statt Basecap).
 Christian (`CHRISTIAN_FEST`: weißes Hemd, goldener Glitzerhut) und Alex (`ALEX_FEST`: pinkes Glitzerkleid mit Puffärmeln).
+Alex an Silvester zusätzlich: pinke Strumpfhose, pinker Glitzerhut mit drehendem Propeller. Das Familienbild rückt an den Festtagen 30px nach unten (`.hero.family.fest`), damit die Hüte rechts nicht unter den Vollbild-Knopf geraten.
