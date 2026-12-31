@@ -214,3 +214,4 @@ Matze (`MATZE_FEST`: weißes Hemd, dunkelrote Jacke, dunkelgrüne Glitzerfliege,
 Christian (`CHRISTIAN_FEST`: weißes Hemd, goldener Glitzerhut) und Alex (`ALEX_FEST`: pinkes Glitzerkleid mit Puffärmeln).
 Alex an Silvester zusätzlich: pinke Strumpfhose, pinker Glitzerhut mit drehendem Propeller. Das Familienbild rückt an den Festtagen 30px nach unten (`.hero.family.fest`), damit die Hüte rechts nicht unter den Vollbild-Knopf geraten.
 Enni (`ENNI_FEST`: Regenbogen-Glitzerkleid, Regenbogen-Partyhut). Dazu fliegen an Silvester/Neujahr zwei Regenbogen-Einhörner über den Titelhimmel und pupsen Regenbogen (`EINHORN`, `einhornHimmel()`, CSS `.einhorn-himmel`; das Familienbild rückt dafür 64px nach unten). Damit hat die ganze Familie ihr Silvester-Outfit.
+Ausnahme 2026/27: `lasseFesttag()` gilt zusätzlich vom 31.12.2026 bis einschließlich 21.1.2027 (Festbild drei Wochen lang).
