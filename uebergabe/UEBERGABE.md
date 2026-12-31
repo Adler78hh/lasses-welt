@@ -198,3 +198,7 @@ Wrapper um `FX.step`/`FX.bump`; in Idas Welt über `werkzeug/t5-anim.js`). Lasse
 HTTP-Zwischenspeicher). Die Service-Worker-Zeile in `index.html` lädt die Seite bei `controllerchange` einmal neu, aber nie im Level
 (erst beim nächsten Tippen außerhalb). Die Zeile muss einzeilig bleiben (Vorschau-Dateien entfernen alle Zeilen mit „serviceWorker“) und
 mit `<script>if ("serviceWorker" in navigator)` beginnen (`build5.py` sucht danach). Eigene Zusatzblöcke nie in dieses Skript schreiben.
+
+**Ida in Lasses Welt (31.12.2026):** Lasses Schwester Ida (`IDA` Brustbild, `IDA_FULL` ganze Figur) trägt jetzt ein goldenes
+Paillettenkleid (Helfer `idaKleid`), pinke Strumpfhose, längere Haare und hat oben keine Schneidezähne. Idas Welt wurde dafür
+**nicht** neu gebaut (noch offen, ob sie es auch bekommen soll). Achtung: Beim nächsten `build5.py` übernimmt Idas Welt die neue Ida.
