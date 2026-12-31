@@ -205,3 +205,5 @@ Paillettenkleid (Helfer `idaKleid`), pinke Strumpfhose, längere Haare und hat o
 
 **Festlicher Lasse auf dem Titel (31.12.2026):** `LASSE_FEST` (weißes Hemd, schwarze Weste, goldene Glitzerfliege, goldener Glitzer-Partyhut `LASSE_FEST_HUT`) steht jedes Jahr
 am 31.12. (Geburtstag) und 1.1. auf dem Titelbild (`lasseFesttag()`), sonst der Fußballer. Nur Lasses Welt; Idas Welt nicht neu gebaut.
+Am 31.12. und 1.1. tragen auf dem Titelbild auch Anna (`ANNA_FEST`: goldenes Paillettenkleid, schwarze Strumpfhose, silberner Glitzerhut)
+und Sören (`SOEREN_FEST`: weißes Hemd, schwarze Glitzerfliege, schwarze Hosenträger, blauer Glitzerhut) Festliches (`heroFig`, `glitzerHut`).

@@ -3768,6 +3768,59 @@ const IDA_FULL = `<svg viewBox="128 -4 100 200">
     ${famArmF("M23 34q-4 8-4 14", "#f2c230").replace(/12\.6/, "8.4").replace(/"8"/, "4.6")}<circle cx="19" cy="49" r="3.2" fill="#ffd9bf" ${FFK} stroke-width="1.6"/>
   </g></g>
 </svg>`;
+// ===== Silvester/Neujahr auf dem Titelbild: Glitzer-Partyhüte, Anna im Goldkleid, Sören mit Fliege und Hosenträgern =====
+const funkelStern = (x, y, g, d, b, c = "#ffffff") => `<path d="M${x} ${y - g}l${g * .3} ${g * .7} ${g * .7} ${g * .3}-${g * .7} ${g * .3}-${g * .3} ${g * .7}-${g * .3}-${g * .7}-${g * .7}-${g * .3} ${g * .7}-${g * .3}z" fill="${c}" opacity="0"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.5;.72;1" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/></path>`;
+const glitzerPunkt = (x, y, r, c, i) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"><animate attributeName="opacity" values="1;.2;1" dur="${(1.1 + i % 3 * .35).toFixed(2)}s" begin="-${(i * .29).toFixed(2)}s" repeatCount="indefinite"/></circle>`;
+// spitzer Glitzerhut: Grundlinie mittig bei (cx, by), Breite w, Höhe h, Farben [Hut, dunkel, hell, Punkte...]
+const glitzerHut = (cx, by, w, h, rot, [c, dk, hl, ...pc]) => { const tx = cx, ty = by - h, dots = [];
+  for (let r = 1; r <= 4; r++) { const t = r / 5, y = ty + h * t, half = w / 2 * t * .8; for (let k = 0; k <= r; k++) dots.push([cx - half + (r ? 2 * half * k / r : 0), y]); }
+  return `<g transform="rotate(${rot} ${cx} ${by})"><path d="M${cx - w / 2} ${by}L${tx} ${ty}L${cx + w / 2} ${by}q${-w / 2} ${w * .17} ${-w} 0z" fill="${c}" ${FFK} stroke-width="2.2"/>
+    ${[.3, .55, .8].map(t => `<path d="M${cx - w / 2 * t} ${ty + h * t}q${w / 2 * t} ${w * .12 * t} ${w * t} 0" stroke="${dk}" stroke-width="1.6" fill="none"/>`).join("")}
+    ${dots.map(([x, y], i) => glitzerPunkt(x.toFixed(1), y.toFixed(1), (w / 24).toFixed(2), pc[i % pc.length], i)).join("")}
+    <circle cx="${tx}" cy="${ty - 1}" r="${(w / 6.4).toFixed(1)}" fill="${hl}" ${FFK} stroke-width="1.8"/><circle cx="${tx - 1}" cy="${ty - 2}" r="${(w / 20).toFixed(1)}" fill="#ffffff"/>
+    ${funkelStern(cx - w / 5, by - h * .45, w / 9, 2.2, 0)}${funkelStern(cx + w / 6, by - h * .2, w / 9, 2.2, 1.1)}${funkelStern(tx, ty - w / 6, w / 7, 2.8, .6)}</g>`; };
+const SOEREN_FEST = `<svg viewBox="20 -4 100 200"><ellipse cx="70" cy="192" rx="30" ry="4" fill="#00000018"/>
+  <g>
+    <path d="M52 118l-2 68h17l3-46 3 46h17l-2-68z" fill="#d9dde6" ${FFK}/>
+    <ellipse cx="58" cy="189" rx="11" ry="5" fill="#8b9bb4" ${FFK}/><ellipse cx="82" cy="189" rx="11" ry="5" fill="#8b9bb4" ${FFK}/>
+    ${famArmF("M49 72q-8 22-6 46", "#ffffff")}${famArmF("M91 72q8 22 6 46", "#ffffff")}
+    <circle cx="43" cy="122" r="6" fill="#f2c7a5" ${FFK}/><circle cx="97" cy="122" r="6" fill="#f2c7a5" ${FFK}/>
+    <path d="M48 124V80q0-18 22-18t22 18v44z" fill="#ffffff" ${FFK}/>
+    <path d="M60 62l10 12 10-12" fill="#ffffff" ${FFK}/><path d="M70 74v46" stroke="#d6dae2" stroke-width="2"/>
+    <circle cx="70" cy="86" r="1.8" fill="#c9ccd6"/><circle cx="70" cy="100" r="1.8" fill="#c9ccd6"/><circle cx="70" cy="114" r="1.8" fill="#c9ccd6"/>
+    <path d="M48 120h44" stroke="#4a3728" stroke-width="2.4"/>
+    <path d="M57 66l2 54M83 66l-2 54" stroke="#4a3728" stroke-width="7" stroke-linecap="round"/><path d="M57 66l2 54M83 66l-2 54" stroke="#1d1f27" stroke-width="4.4" stroke-linecap="round"/>
+    <rect x="55.6" y="114" width="6" height="5" rx="1" fill="#c9ccd6" stroke="#4a3728" stroke-width="1.2"/><rect x="78.4" y="114" width="6" height="5" rx="1" fill="#c9ccd6" stroke="#4a3728" stroke-width="1.2"/>
+    <rect x="64" y="50" width="12" height="14" rx="4" fill="#f2c7a5" ${FFK}/>
+    <path d="M70 66l-10-5.4v10.8zM70 66l10-5.4v10.8z" fill="#16181f" stroke="#4a3728" stroke-width="1.6" stroke-linejoin="round"/>${[[63, 63.4, "#ffffff"], [64.4, 67.8, "#c9ccd6"], [62.4, 66.6, "#e8e2ff"], [66.6, 65.2, "#ffffff"], [77, 63.4, "#ffffff"], [75.6, 67.8, "#e8e2ff"], [77.6, 66.6, "#c9ccd6"], [73.4, 65.2, "#ffffff"]].map(([x, y, c], i) => glitzerPunkt(x, y, .9, c, i)).join("")}<rect x="67.6" y="63.6" width="4.8" height="4.8" rx="1.4" fill="#2a2d36" stroke="#4a3728" stroke-width="1.2"/>${funkelStern(62.6, 64.4, 2.6, 1.8, 0)}${funkelStern(77.4, 67.6, 2.6, 1.8, .9)}${funkelStern(59, 61, 3, 2.6, .4)}${funkelStern(81, 70, 3, 2.6, 1.6)}
+    <ellipse cx="70" cy="32" rx="16" ry="22" fill="#f2c7a5" ${FFK}/>
+    <path d="M53 27q-2-18 11-19 4-7 11-3 9-3 12 6 7 5 2 16-4-7-7-5-4-5-9-4-5-3-11 2-5-2-9 7z" fill="#7a4a22" ${FFK}/>
+    ${[[56, 16], [62, 9], [71, 6], [80, 9], [86, 17]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#7a4a22" ${FFK} stroke-width="1.6"/>`).join("")}
+    <circle cx="64" cy="31" r="2.3" fill="#4a3728"/><circle cx="76" cy="31" r="2.3" fill="#4a3728"/>
+    <path d="M70 30q-7 13 0 17 6 2 8-2" fill="#e8b08c" ${FFK}/><path d="M64 47q6 4 12 0" fill="none" stroke="#4a3728" stroke-width="2.2" stroke-linecap="round"/>
+    ${glitzerHut(72, 8, 26, 30, 8, ["#3d7fd6", "#1f4f9e", "#8fc0ff", "#cfe4ff", "#1f4f9e", "#6fa8ff", "#ffffff"])}
+  </g>
+</svg>`;
+const ANNA_FEST = `<svg viewBox="120 -4 100 200"><ellipse cx="170" cy="192" rx="28" ry="4" fill="#00000018"/>
+  <g style="animation-delay:-.6s">
+    <path d="M150 90q-10-20-2-40-4-30 24-32 28 2 24 32 8 20-2 40" fill="#ffd54a" ${FFK}/>
+    <path d="M160 156v30M178 156v30" stroke="#4a3728" stroke-width="9.4" stroke-linecap="round"/><path d="M160 156v30M178 156v30" stroke="#1d1f27" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="158" cy="189" rx="9" ry="4.6" fill="#1d1f27" ${FFK}/><ellipse cx="180" cy="189" rx="9" ry="4.6" fill="#1d1f27" ${FFK}/>
+    ${idaKleid("anna-kl-r", "M152 114h36l10 44h-56z", FFK, 2.4, 4.4, 1.9, 142, 198, 116, 158, [[160, 128, 3.4], [184, 140, 3.4], [168, 150, 3.4]])}
+    ${famArmF("M152 72q-8 20-6 42", "#f2c230")}${famArmF("M188 72q8 20 6 42", "#f2c230")}
+    <circle cx="146" cy="118" r="5.6" fill="#ffd9bf" ${FFK}/><circle cx="194" cy="118" r="5.6" fill="#ffd9bf" ${FFK}/>
+    ${idaKleid("anna-kl-o", "M151 116V80q0-18 19-18t19 18v36z", FFK, 2.4, 4.4, 1.9, 151, 189, 64, 116, [[162, 84, 3.4], [180, 98, 3.4], [166, 108, 3.4]])}
+    <path d="M160 64q10 8 20 0" fill="none" stroke="#c98d0e" stroke-width="3"/>
+    <path d="M152 50q-9 12 0 24t0 24M188 50q9 12 0 24t0 24" stroke="#ffd54a" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M152 50q-9 12 0 24t0 24M188 50q9 12 0 24t0 24" stroke="#e8b830" stroke-width="2" fill="none" opacity=".6"/>
+    <rect x="164" y="52" width="12" height="12" rx="4" fill="#ffd9bf" ${FFK}/>
+    <circle cx="170" cy="36" r="19" fill="#ffd9bf" ${FFK}/>
+    <path d="M151 32q4-17 19-17t19 17q-7-9-19-9t-19 9z" fill="#ffd54a" ${FFK}/>
+    <path d="M161 35q3-4 6 0M173 35q3-4 6 0" stroke="#4a3728" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M160 43q10 11 20 0z" fill="#ffffff" ${FFK}/><ellipse cx="156" cy="42" rx="3.6" ry="2.4" fill="#ff8f8f" opacity=".6"/><ellipse cx="184" cy="42" rx="3.6" ry="2.4" fill="#ff8f8f" opacity=".6"/>
+    ${glitzerHut(172, 18, 24, 30, -10, ["#c9ccd6", "#8a8f9c", "#eef0f5", "#ffffff", "#8a8f9c", "#e8eaf0", "#aab0bc"])}
+  </g>
+</svg>`;
 // Gemeinsam genutzt von Teil 1 und Teil 2
 const partyHat = (cx, ty, c1 = "#3d7fd6", c2 = "#ffcc33") => `<g transform="rotate(10 ${cx} ${ty})"><path d="M${cx - 10} ${ty + 4}L${cx + 1} ${ty - 20}L${cx + 10} ${ty + 4}z" fill="${c1}" stroke="#4a3728" stroke-width="2" stroke-linejoin="round"/><path d="M${cx - 6} ${ty - 4}l12 0M${cx - 3} ${ty - 12}l7 0" stroke="${c2}" stroke-width="3"/><circle cx="${cx + 1}" cy="${ty - 21}" r="3.6" fill="${c2}" stroke="#4a3728" stroke-width="1.6"/></g>`;
 // ======================================================================
@@ -5248,6 +5301,7 @@ const LASSE_FEST = lasseBase("#ffffff", "#1d1f27", "#16181f",
   <circle cx="50" cy="70" r="1" fill="#c9ccd6" stroke="${INK}" stroke-width=".6"/>`, HAIR_STRUBBEL + LASSE_FEST_HUT);
 const lasseFesttag = (d = new Date()) => (d.getMonth() === 11 && d.getDate() === 31) || (d.getMonth() === 0 && d.getDate() === 1);
 const LOGO_LASSE = (typeof LASSE_CLASSIC !== "undefined" ? LASSE_CLASSIC : lasseFesttag() ? LASSE_FEST : LASSE.fussball).replace("<svg ", `<svg x="${280 - 96}" y="${318 - 186}" width="192" height="192" overflow="visible" `);
+const heroFig = (name) => lasseFesttag() && { SOEREN: SOEREN_FEST, ANNA: ANNA_FEST }[name] ? logoIds({ SOEREN: SOEREN_FEST, ANNA: ANNA_FEST }[name]) : logoFig(name);
 const FAMILY_HERO = `<svg viewBox="${typeof COMIC_LOGO === "undefined" ? "34 54 506 270" : "34 36 506 288"}" role="img" aria-label="Lasse mit Familie und Freunden: Papa Sören, Mama Anna, Schwester Ida, Oma Ilse und Opa, Oma Gobi, Arne und Matze, Christian, Alex und Enni, Levi, Willem, Lucas, Miko und Ege">
   <ellipse cx="287" cy="318" rx="248" ry="9" fill="#2a3f8414"/>
   <!-- hinten links: Oma Gobi, daneben Oma Ilse und Opa als Paar -->
@@ -5256,7 +5310,7 @@ const FAMILY_HERO = `<svg viewBox="${typeof COMIC_LOGO === "undefined" ? "34 54 
   ${placeFull(logoFig("ARNE"), 382, 246, .86, "ARNE")}${placeFull(logoFig("MATZE"), 424, 244, .86, "MATZE")}
   ${placeFull(logoFig("CHRISTIAN"), 468, 248, .86, "CHRISTIAN")}${placeFull(logoFig("ALEX"), 510, 250, .86, "ALEX")}
   <!-- Mitte hinten: Sören und Anna direkt hinter Lasse -->
-  ${placeFull(logoFig("SOEREN"), 238, 246, .92, "SOEREN")}${placeFull(logoFig("ANNA"), 322, 246, .92, "ANNA")}
+  ${placeFull(heroFig("SOEREN"), 238, 246, .92, "SOEREN")}${placeFull(heroFig("ANNA"), 322, 246, .92, "ANNA")}
   <!-- die fünf Freunde mit Partyhüten: hinten bei den Erwachsenen, aber vor ihnen -->
   ${placeKid(LOGO_KIDS[0], 88, 268, 1.12)}${placeKid(LOGO_KIDS[1], 134, 270, 1.12)}${placeKid(LOGO_KIDS[4], 180, 272, 1.12)}
   ${placeKid(LOGO_KIDS[2], 398, 270, 1.12)}${placeKid(LOGO_KIDS[3], 444, 272, 1.12)}
